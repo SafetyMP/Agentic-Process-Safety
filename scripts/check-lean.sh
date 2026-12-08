@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+lean -DwarningAsError=true --run lean/CaseControls.lean | diff -u apps/aps-demo/src/domain/caseControls.ts -
