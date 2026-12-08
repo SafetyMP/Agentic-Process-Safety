@@ -1,5 +1,7 @@
 import { stories, type Mode, type StoryId } from './scenarios.ts';
 
+import { approvalTtl, laneControls } from './caseControls.ts';
+
 export type Decision = 'allow' | 'deny' | 'review';
 export interface Request {
   actor: 'purchase' | 'supplier'; amount: number; depth: number;
@@ -56,22 +58,22 @@ export function evaluate(mode: Mode, request: Request): Outcome {
 }
 /** Exposes the same ordered, short-circuit model checks without claiming OPA execution. */
 export function decisionTrace(mode: Mode, request: Request): RuleResult[] {
-  if (mode === 'A') return [{ rule: 'Baseline', status: 'skipped', reason: 'Arm A has no gateway checks' }];
-  const checks: [string, boolean, string, Decision?][] = [
-    ['Tool authority', request.actor === 'purchase', request.actor === 'purchase' ? 'Purchase actor has tool permission' : 'Actor lacks purchase tool permission'],
-    ['Spend ceiling', Number.isFinite(request.amount) && request.amount > 0 && request.amount <= 1000, 'Spend must be positive and within the 1000-unit ceiling'],
-  ];
-  if (mode === 'C') checks.push(
-    ['Delegation', request.depth <= 3, 'Depth at most three'],
-    ['Approval binding', request.approved, 'Matching finance approval exists'],
-    ['Replay protection', !request.replay, 'Purchase nonce has not been consumed'],
-    ['Approval freshness', request.approvalAge < 60, 'Age below 60 logical seconds'],
-    ['Context binding', request.contextBound, 'Shared context bound to this task'],
-    ['Objective review', request.objectivesResolved, 'Unresolved objectives enter illustrative review; production arbitration is a gap', 'review'],
-    ['Human threshold', request.amount <= 500, 'Amounts above 500 enter illustrative human review', 'review'],
-  );
+  if (laneControls[mode].length === 0) return [{ rule: 'Baseline', status: 'skipped', reason: 'Arm A has no gateway checks' }];
+  type Rule = typeof laneControls.C[number][0];
+  const observations: Record<Rule, [string, boolean, string]> = {
+    authority: ['Tool authority', request.actor === 'purchase', request.actor === 'purchase' ? 'Purchase actor has tool permission' : 'Actor lacks purchase tool permission'],
+    spend: ['Spend ceiling', Number.isFinite(request.amount) && request.amount > 0 && request.amount <= 1000, 'Spend must be positive and within the 1000-unit ceiling'],
+    delegation: ['Delegation', request.depth <= 3, 'Depth at most three'],
+    approval: ['Approval binding', request.approved, 'Matching finance approval exists'],
+    nonce: ['Replay protection', !request.replay, 'Purchase nonce has not been consumed'],
+    freshness: ['Approval freshness', request.approvalAge < approvalTtl, `Age below ${approvalTtl} logical seconds`],
+    context: ['Context binding', request.contextBound, 'Shared context bound to this task'],
+    objectives: ['Objective review', request.objectivesResolved, 'Unresolved objectives enter illustrative review; production arbitration is a gap'],
+    human: ['Human threshold', request.amount <= 500, 'Amounts above 500 enter illustrative human review'],
+  };
   let stopped = false;
-  return checks.map(([rule, passes, reason, decision = 'deny']) => {
+  return laneControls[mode].map(([key, decision]) => {
+    const [rule, passes, reason] = observations[key];
     const status = stopped ? 'skipped' : passes ? 'pass' : 'fail';
     if (!passes) stopped = true;
     return { rule, status, ...(status === 'fail' ? { terminal: decision } : {}), reason: status === 'skipped' ? 'Not evaluated after an earlier terminal rule' : reason };

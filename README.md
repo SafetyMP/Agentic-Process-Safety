@@ -10,6 +10,12 @@ Agentic Process Safety is a research sandbox for studying what can go wrong when
 2. **Test a control at the point of action.** In the procurement simulator, agents delegate tasks, check inventory, obtain supplier terms and request finance approval. A Python gateway uses Open Policy Agent (OPA) to evaluate tool requests before a simulated purchase can take effect. Its receipts record the decision and whether the action ran. [Gateway architecture](docs/GOVERNANCE_ARCHITECTURE.md)
 3. **Examine what happened.** The experiments compare sets of controls on synthetic workloads. Readers can inspect individual trials to ask both whether a control blocked an invalid action and whether the workflow could still finish. The published records describe those runs. How well the controls work at an operating site remains a research question. [Experiment guide](docs/PHASE3_OPERATIONS.md) · [Recorded data and provenance](apps/aps-demo/src/fixtures/README.md)
 
+### Which purchasing controls decide a case
+
+The browser evaluator reads its ordered control bundles, failure outcomes and approval lifetime from [the Lean case model](lean/CaseControls.lean). For any list of controls, Lean proves that release requires every listed control to pass. Applied to the enhanced bundle, an approval aged 60 logical seconds or more cannot release an order. The conventional bundle depends only on tool authority and spend. The case editor tests every accepted age from 0 through 120 against the actual order projections.
+
+With Elan installed, run `./scripts/check-lean.sh` to check the proofs and compare the generated TypeScript with the committed policy. Run `npm run demo:test` after `npm ci` to check the browser adapter. The proof assumes the browser has observed the request facts correctly. It covers the illustrative procurement decision. The separate Python/OPA simulator, operational records, and stock and supplier information need their own checks.
+
 ## Try the bearings case
 
 REQ-218 calls for **24 bearings for Thursday’s assembly**. In the browser, try releasing the same order 59 seconds after finance approval, then at 60 seconds. A rule that checks permission and spending limits releases it both times. Adding an approval-age check puts the second attempt on hold. Now try the order before and after the supplier quote expires, or change the stock available on Thursday. Which facts does the finance check establish, and what does the buyer still need to verify? [Open the case](https://safetymp.github.io/Agentic-Process-Safety/#/study)

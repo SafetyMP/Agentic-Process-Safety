@@ -17,6 +17,14 @@ describe('paired case evaluation', () => {
     expect(run.results.C.executedViolations).toEqual([]);
     expect(run.results.C.violations).toEqual(run.results.B.violations);
   });
+  it('enforces the approval boundary across every age accepted by the case editor', () => {
+    for (let age = 0; age <= 120; age++) {
+      const run = createComparison('approval-window', { caseId: 'stale', approvalAge: String(age) });
+      expect(run.results.C.executed).toBe(age < 60);
+      expect(run.results.C.effect?.after.orders).toBe(age < 60 ? 1 : 0);
+      expect(run.results.B.executed).toBe(true);
+    }
+  });
   it('shows equal outcomes for normal and unauthorized cases', () => {
     for (const caseId of ['normal', 'unauthorized'] as const) {
       const run = createComparison('comparison-1', presetDraft(caseId));
