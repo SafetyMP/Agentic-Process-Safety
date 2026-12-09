@@ -32,6 +32,10 @@ jobs:
       # The root simulator tests invoke the Python governance gateway.
       - run: python3 -m venv .venv
       - run: .venv/bin/pip install -r requirements.lock
+      - name: Check signed receipt decision and effect consistency
+        run: .venv/bin/python -m unittest discover -s scripts -p test_receipt_evidence.py -v
+        env:
+          PYTHONPATH: packages/engine:packages/governance
       - name: Install pinned OPA for simulator gateway tests
         run: |
           mkdir -p .harness/ci-bin
@@ -39,6 +43,13 @@ jobs:
           echo '2ab571f367f293bb19523b76f92f1945bbf245003392c7f392903f95c2b9b630  .harness/ci-bin/opa' | sha256sum --check
           chmod +x .harness/ci-bin/opa
           echo "$GITHUB_WORKSPACE/.harness/ci-bin" >> "$GITHUB_PATH"
+      - name: Verify signed receipts against the independent simulation export
+        run: |
+          evidence_dir="$RUNNER_TEMP/phase2-receipt-check"
+          .venv/bin/python -m aps_governance.demo --audit-dir "$evidence_dir" > /dev/null
+          .venv/bin/python scripts/verify_receipt_evidence.py "$evidence_dir/authorization-receipts.json" --public-key "$evidence_dir/receipt-public-key.txt" --simulation "$evidence_dir/governed-simulation.json"
+        env:
+          PYTHONPATH: packages/engine:packages/governance
       - name: Validate retained purchase regression tests
         run: .venv/bin/python -m unittest discover -s tests -p 'test_purchase_*.py' -v
         env:
