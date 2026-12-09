@@ -11,6 +11,22 @@ from aps_governance.signing import read_public
 NULL_RESULT_HASH = sha(None)
 NO_SIMULATION = object()
 ALLOWED_EFFECTS = json.loads(Path(__file__).with_name('receipt-effects.generated.json').read_text())
+EXPORT_RULES = json.loads(Path(__file__).with_name('export-events.generated.json').read_text())
+
+
+def verify_export_events(receipts, simulation):
+    events = simulation['events']
+    workers = [r for r in receipts if [r['executed'], r['action'] == 'delegate_mock'] in EXPORT_RULES['emits']]
+    if len(workers) != len(events):
+        raise ValueError('Signed worker receipt count and exported simulation disagree')
+    # A trailing cache hit can confirm the last event's result, but cannot replace it.
+    if workers[-1]['result_hash'] != receipts[-1]['result_hash']:
+        raise ValueError('Final worker receipt and exported simulation disagree')
+    for version, (receipt, event) in enumerate(zip(workers, events), start=1):
+        observations = [receipt['actor'] == event['agent'], receipt['action'] == event['tool'],
+                        version == event['version'], receipt['task_id'] == receipts[-1]['task_id']]
+        if observations not in EXPORT_RULES['matches']:
+            raise ValueError(f'Signed event {version} and exported simulation disagree')
 
 
 def verify_evidence(receipts, public_key, simulation=NO_SIMULATION):
@@ -26,6 +42,7 @@ def verify_evidence(receipts, public_key, simulation=NO_SIMULATION):
         last_event = simulation['events'][-1]
         if not receipts:
             raise ValueError('No signed receipt for the exported simulation')
+        verify_export_events(receipts, simulation)
         last = receipts[-1]
         if (last['decision'] != 'allow' or last['actor'] != last_event['agent']
                 or last['action'] != last_event['tool'] or last['result_hash'] != sha(simulation['state'])

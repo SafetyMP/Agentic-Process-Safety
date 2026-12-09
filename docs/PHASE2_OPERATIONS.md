@@ -37,6 +37,8 @@ Keep `.aps-admin/key.json` outside the execution service's filesystem access. Gi
 
 Send `POST /v1/call` with `Content-Type: application/json` and `Authorization: Bearer <own-token>`. The request contract is `schemas/governance-request.schema.json`. Use a fresh random nonce and request ID per attempt. The orchestrator first calls `delegate_mock` with its depth 0, current version, target worker and value 0. A worker calls only its own `<agent>_mock` at depth 1 with the current state version, empty target, and value 0 except demand (the admitted demand input). The resource is `procurement:<task-id>`. Context is the opaque reference issued by trusted provisioning. See `demo.py` for a complete client flow, including all five worker calls.
 
+The offline export check compares every event with the signed fresh worker receipts for one task, in order. Delegations and cache hits contribute no worker event. Each exported version must advance from one, and the final state must still match the signed result digest. Intermediate state preimages and external execution are outside this evidence. [Lean rules](../lean/ExportEvents.lean) · [Verifier](../scripts/verify_receipt_evidence.py)
+
 The API returns a schema-valid `governance-response` containing signed decision receipt and an allowed state result. Denied/review-required calls return `state=null`. Transport problems return a non-authorizing `governance-error`; persistence problems return HTTP 503. Do not interpret HTTP 200 as permission: inspect the signed `decision` and `executed` fields.
 
 ## Human findings and policy promotion
