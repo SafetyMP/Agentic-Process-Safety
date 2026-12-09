@@ -1,4 +1,5 @@
 """Exercise the same signed-evidence entry point used by Phase 2 verification."""
+import copy
 import itertools
 import unittest
 
@@ -15,7 +16,7 @@ class SignedReceiptEffects(unittest.TestCase):
         self.key = new_key()
         self.public = self.key.public_key()
 
-    def receipt(self, decision, executed, cached, previous=None, state=None):
+    def receipt(self, decision, executed, cached, previous=None, state=None, **identity):
         digest = sha('test evidence')
         return sign(self.key, {
             'schema_version': '2.0', 'sequence': 1 if previous is None else previous['sequence'] + 1,
@@ -24,7 +25,7 @@ class SignedReceiptEffects(unittest.TestCase):
             'resource': 'record', 'action': 'fixture', 'policy_version': '1.0',
             'policy_digest': digest, 'decision': decision, 'reason': 'fixture',
             'executed': executed, 'cached': cached, 'result_hash': sha(state),
-            'issued_at': 1, 'key_id': sha(public_hex(self.public)),
+            'issued_at': 1, 'key_id': sha(public_hex(self.public)), **identity,
         })
 
     def test_all_signed_effect_combinations(self):
@@ -51,14 +52,29 @@ class SignedReceiptEffects(unittest.TestCase):
         simulation = {'schema_version': '1.0', 'sandbox': True, 'state': state,
                       'events': [{'agent': actor, 'tool': actor + '_mock', 'version': i + 1}
                                  for i, actor in enumerate(actors)]}
-        unsigned = self.receipt('allow', True, False, state=state)
-        del unsigned['signature']
-        record = sign(self.key, {**unsigned, 'actor': 'purchase', 'action': 'purchase_mock'})
-        self.assertEqual(verify_evidence([record], self.public, simulation), sha(record))
-        for key, value in [('result_hash', sha({'unrelated': 1})), ('actor', 'supplier'), ('action', 'wrong')]:
-            with self.subTest(field=key), self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
-                changed = sign(self.key, {**unsigned, 'actor': 'purchase', 'action': 'purchase_mock', key: value})
-                verify_evidence([changed], self.public, simulation)
+        def chain(changes=None):
+            records = []
+            for actor in actors:
+                for identity in [{'actor': 'coordinator', 'action': 'delegate_mock'},
+                                 {'actor': actor, 'action': actor + '_mock'}]:
+                    fields = {**identity, 'state': state}
+                    fields.update((changes or {}).get(len(records), {}))
+                    records.append(self.receipt('allow', True, False, previous=records[-1] if records else None, **fields))
+            return records
+
+        records = chain()
+        self.assertEqual(verify_evidence(records, self.public, simulation), sha(records[-1]))
+        for change in [{'actor': 'unexpected'}, {'action': 'unexpected'}, {'task_id': 'different'},
+                       {'action': 'delegate_mock'}]:
+            with self.subTest(early_receipt=change), self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
+                verify_evidence(chain({1: change}), self.public, simulation)
+        for key, value in [('agent', 'inventory'), ('tool', 'unspecified'), ('version', 3)]:
+            changed = copy.deepcopy(simulation)
+            changed['events'][0][key] = value
+            with self.subTest(early_export=key), self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
+                verify_evidence(records, self.public, changed)
+        with self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
+            verify_evidence(chain({9: {'state': {'unrelated': 1}}}), self.public, simulation)
 
     def test_signature_and_chain_are_still_checked(self):
         first = self.receipt('allow', True, False, state={'version': 1})
