@@ -3,6 +3,7 @@ import itertools
 import unittest
 
 from cryptography.exceptions import InvalidSignature
+from jsonschema.exceptions import ValidationError
 from aps_governance.contracts import sha
 from aps_governance.signing import new_key, public_hex, sign
 
@@ -66,6 +67,12 @@ class SignedReceiptEffects(unittest.TestCase):
             verify_evidence([changed], self.public)
         with self.assertRaisesRegex(ValueError, 'chain mismatch'):
             verify_evidence([first, first], self.public)
+
+    def test_null_export_cannot_skip_required_comparison(self):
+        record = self.receipt('allow', True, False, state={'version': 1})
+        self.assertEqual(verify_evidence([record], self.public), sha(record))
+        with self.assertRaises(ValidationError):
+            verify_evidence([record], self.public, None)
 
 
 if __name__ == '__main__':

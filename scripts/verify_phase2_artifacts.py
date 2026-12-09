@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from aps.core import validate as phase1_validate
-from aps_governance.contracts import sha, validate
+from aps_governance.contracts import sha, strict_loads, validate
 from verify_receipt_evidence import verify_evidence
 from aps_governance.signing import read_public
 from aps_governance.traceability import propose
@@ -20,9 +20,9 @@ assert len(trace['requirements']) == 16
 assert all(r['state'] == 'proposed' and r['review_signature'] is None for r in trace['requirements'])
 simulation = validate('policy-simulation', json.loads((p / 'policy-simulation.json').read_text()))
 assert simulation['passed'] and all(r['passed'] for r in simulation['results'])
-verify_evidence(json.loads((p / 'authorization-receipts.json').read_text()),
+verify_evidence(strict_loads((p / 'authorization-receipts.json').read_text()),
                 read_public((p / 'receipt-public-key.txt').read_text().strip()),
-                json.loads((p / 'governed-simulation.json').read_text()))
+                strict_loads((p / 'governed-simulation.json').read_text()))
 for name in ('enforcement-latency', 'integration-latency'):
     validate(name, json.loads((p / (name + '.json')).read_text()))
 

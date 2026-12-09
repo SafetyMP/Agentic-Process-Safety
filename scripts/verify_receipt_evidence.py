@@ -9,10 +9,11 @@ from aps_governance.signing import read_public
 
 
 NULL_RESULT_HASH = sha(None)
+NO_SIMULATION = object()
 ALLOWED_EFFECTS = json.loads(Path(__file__).with_name('receipt-effects.generated.json').read_text())
 
 
-def verify_evidence(receipts, public_key, simulation=None):
+def verify_evidence(receipts, public_key, simulation=NO_SIMULATION):
     if not isinstance(receipts, list):
         raise ValueError('Expected a receipt chain array')
     head = verify_receipts(receipts, public_key)
@@ -20,7 +21,7 @@ def verify_evidence(receipts, public_key, simulation=None):
         flags = [receipt['decision'], receipt['executed'], receipt['cached'], receipt['result_hash'] != NULL_RESULT_HASH]
         if flags not in ALLOWED_EFFECTS:
             raise ValueError(f"Inconsistent decision, effects or result at receipt {receipt['sequence']}")
-    if simulation is not None:
+    if simulation is not NO_SIMULATION:
         validate('simulation', simulation)
         last_event = simulation['events'][-1]
         if not receipts:
@@ -40,4 +41,4 @@ if __name__ == '__main__':
     parser.add_argument('--simulation', type=Path, help='Compare the final receipt with the Phase 2 simulation export')
     args = parser.parse_args()
     print(verify_evidence(strict_loads(args.file.read_text()), read_public(args.public_key.read_text().strip()),
-                          strict_loads(args.simulation.read_text()) if args.simulation else None))
+                          strict_loads(args.simulation.read_text()) if args.simulation else NO_SIMULATION))
