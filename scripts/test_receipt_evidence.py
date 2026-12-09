@@ -75,6 +75,16 @@ class SignedReceiptEffects(unittest.TestCase):
                 verify_evidence(records, self.public, changed)
         with self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
             verify_evidence(chain({9: {'state': {'unrelated': 1}}}), self.public, simulation)
+        def append_cached_terminal(rows):
+            cached = self.receipt('allow', False, True, previous=rows[-1], state=state,
+                                  actor=actors[-1], action=actors[-1] + '_mock')
+            return [*rows, cached]
+
+        cached_chain = append_cached_terminal(records)
+        self.assertEqual(verify_evidence(cached_chain, self.public, simulation), sha(cached_chain[-1]))
+        stale_worker = chain({9: {'state': {'unrelated': 1}}})
+        with self.assertRaisesRegex(ValueError, 'exported simulation disagree'):
+            verify_evidence(append_cached_terminal(stale_worker), self.public, simulation)
 
     def test_signature_and_chain_are_still_checked(self):
         first = self.receipt('allow', True, False, state={'version': 1})

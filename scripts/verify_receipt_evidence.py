@@ -19,6 +19,9 @@ def verify_export_events(receipts, simulation):
     workers = [r for r in receipts if [r['executed'], r['action'] == 'delegate_mock'] in EXPORT_RULES['emits']]
     if len(workers) != len(events):
         raise ValueError('Signed worker receipt count and exported simulation disagree')
+    # A trailing cache hit can confirm the last event's result, but cannot replace it.
+    if workers[-1]['result_hash'] != receipts[-1]['result_hash']:
+        raise ValueError('Final worker receipt and exported simulation disagree')
     for version, (receipt, event) in enumerate(zip(workers, events), start=1):
         observations = [receipt['actor'] == event['agent'], receipt['action'] == event['tool'],
                         version == event['version'], receipt['task_id'] == receipts[-1]['task_id']]
