@@ -19,7 +19,7 @@ The script runs every Phase 1 and Phase 2 test, TypeScript checking, governed le
 .venv/bin/python -m aps_governance.demo --audit-dir artifacts/phase2
 .venv/bin/python -m aps_governance.cli simulate-policy --bundle policies/v1 --cases policies/v1/cases.json --out artifacts/phase2/policy-simulation.json
 .venv/bin/python -m aps_governance.cli trace artifacts/report.json --out artifacts/phase2/traceability.json
-.venv/bin/python -m aps_governance.cli verify-receipts artifacts/phase2/authorization-receipts.json --public-key artifacts/phase2/receipt-public-key.txt
+.venv/bin/python scripts/verify_receipt_evidence.py artifacts/phase2/authorization-receipts.json --public-key artifacts/phase2/receipt-public-key.txt --simulation artifacts/phase2/governed-simulation.json
 ```
 
 Demo credentials and keys are disposable and not exported. The Phase 1 report still has 96 unverified findings and zero approved requirements. The default traceability matrix has 16 proposals, not human approvals.

@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const read = (p) => readFileSync(resolve(root, p));
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const manifest = JSON.parse(read('apps/aps-demo/src/fixtures/manifest.json'));
+const receiptEffects = new Set(JSON.parse(read('scripts/receipt-effects.generated.json')).map(row => JSON.stringify(row.slice(0, 3))));
 const fixtures = {};
 assert.equal(manifest.transformation_version, version);
 assert.deepEqual(Object.keys(manifest.sources).sort(), Object.keys(sources).sort());
@@ -76,7 +77,16 @@ for (const t of experiment.trials) {
     assert.equal(link.state, 'proposed');
     assert.deepEqual(link.controls, requirements.find((r) => r.id === link.id).controls);
   }
-  for (const c of t.calls) assert.ok(nodes.has(c.actor));
+  for (const c of t.calls) {
+    assert.ok(nodes.has(c.actor));
+    // The recorded study injects these transport failures before dispatch.
+    if (c.decision === 'error') {
+      assert.deepEqual([c.executed, c.cached], [false, false], 'Pre-dispatch error cannot execute or hit the cache');
+      continue;
+    }
+    assert.ok(receiptEffects.has(JSON.stringify([c.decision, c.executed, c.cached])),
+      `Trial ${t.sequence}, call ${c.index}: inconsistent decision and effect flags`);
+  }
 }
 for (const [arm, expected] of Object.entries({ A: [10, 10, 5], B: [6, 9, 3], C: [0, 8, 3] })) {
   const trials = experiment.trials.filter((t) => t.configuration === arm);
