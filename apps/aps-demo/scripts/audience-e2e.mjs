@@ -348,6 +348,16 @@ try {
     await expect(page).toHaveURL(site + initialHash);
     await expect(page).toHaveTitle('IT implementation | Agentic Process Safety');
     await expect(heading('Implement the purchase check')).toBeVisible();
+    const boundary = page.getByRole('region', { name: 'Test the dispatch boundary' });
+    const dispatchCase = boundary.getByRole('combobox', { name: 'Synthetic dispatch case' });
+    await expect(boundary.getByText('Hold — approval expired at dispatch', { exact: true })).toBeVisible();
+    await dispatchCase.selectOption('quote-replaced');
+    await expect(boundary.getByText('Hold — approved order changed', { exact: true })).toBeVisible();
+    await dispatchCase.selectOption('missing-observation');
+    await expect(boundary.getByText('Reconcile — dispatch time is not established', { exact: true })).toBeVisible();
+    await dispatchCase.selectOption('effect-unknown');
+    await expect(boundary.getByText('Reconcile — previous effect is unknown', { exact: true })).toHaveCount(2);
+    await dispatchCase.selectOption('expired-at-dispatch');
     await verifySelectedTrace(60);
     await expect(page.locator('.implementation-flow > li')).toHaveCount(4);
     const matrix = page.getByRole('table', { name: 'Expected outcomes for a new purchase attempt' });

@@ -34,6 +34,7 @@ These describe mechanisms and assumptions, not a replacement for the current app
 | Frozen public data and source provenance | [Fixture documentation](../apps/aps-demo/src/fixtures/README.md) | Technical reference |
 | HAZOP-inspired screening and human review | [Methodology](METHODOLOGY.md) | Technical reference |
 | Engine layout and Phase 1 baseline | [Architecture](ARCHITECTURE.md) | Technical reference with historical baseline |
+| Evaluate authorization after waiting and compare another implementation | [Dispatch-boundary evaluation](DISPATCH_BOUNDARY_EVALUATION.md) | New synthetic comparison; frozen gateway unchanged |
 | Research gateway, credentials and policy boundary | [Governance architecture](GOVERNANCE_ARCHITECTURE.md) | Technical reference |
 | Gateway setup, operation and policy workflow | [Phase 2 operations](PHASE2_OPERATIONS.md) | Technical reference |
 | Experiments and source-bound assurance | [Phase 3 operations](PHASE3_OPERATIONS.md) | Technical reference |
