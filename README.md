@@ -4,6 +4,9 @@ Agentic Process Safety is a research sandbox for studying what can go wrong when
 
 [Explore the interactive case](https://safetymp.github.io/Agentic-Process-Safety/#/study) · [Read the research questions](docs/VISION.md) · [Browse the documentation](docs/README.md)
 
+
+**Evaluate a control, not just the approval screen.** The [dispatch-boundary study](docs/DISPATCH_BOUNDARY_EVALUATION.md) compares a check at admission with a check at dispatch on the same synthetic cases. It includes a reproducible frozen-gateway probe and a scorer for results from another implementation. It does not enable live purchases or change the original research gateway.
+
 ## How APS investigates a workflow
 
 1. **Identify what could go wrong.** The screening engine applies hazard and operability study (HAZOP) guide words such as *LATE* to each step in a workflow. It traces how a deviation at one step could affect other agents. A reviewer decides whether a proposed hazard applies, assesses the risk and can approve a control as a requirement. [Screening method](docs/METHODOLOGY.md) · [Example workflow](examples/procurement.json)

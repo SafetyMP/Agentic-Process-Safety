@@ -847,3 +847,13 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
   .case-process li:not(:last-child)::after { content: ''; position: absolute; left: 12px; top: 25px; bottom: 0; border-left: 1px solid var(--line); }
   .case-process strong { margin-top: 0; }
 }
+
+.buyer-packet { display: grid; gap: .35rem; width: fit-content; max-width: 100%; font-weight: 650; margin: .75rem 0; }
+.buyer-packet select { max-width: 100%; min-height: 44px; font: inherit; }
+.buyer-actions { min-width: 0; display: flex; flex-wrap: wrap; gap: .55rem; }
+.buyer-actions legend { font-weight: 650; margin-bottom: .4rem; }
+.buyer-actions button, .buyer-result button { min-height: 44px; padding: .45rem .65rem; border: 1px solid currentColor; cursor: pointer; }
+.buyer-actions button[aria-pressed="true"] { font-weight: 750; outline: 2px solid currentColor; outline-offset: 1px; }
+.buyer-result { margin-top: .9rem; border-block: 1px solid currentColor; padding-block: .6rem; }
+.buyer-result dl { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
+.buyer-result dt { font-weight: 650; }

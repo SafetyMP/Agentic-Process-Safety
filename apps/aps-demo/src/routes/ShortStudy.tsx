@@ -4,6 +4,7 @@ import type { useBearingsSelection } from '../components/useBearingsSelection.ts
 import { workspaceLink } from '../domain/workspaceLink.ts';
 import { orderWork, valueScenarios } from '../domain/orderInvestment.ts';
 import { getCase } from '../domain/cases.ts';
+import { BuyerHandoff } from '../components/BuyerHandoff.tsx';
 import { OrderJourney } from '../components/OrderJourney.tsx';
 import { bearingsOrder, quoteAttempts } from '../domain/audience.ts';
 
@@ -18,7 +19,7 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
       <div>
         <p className="eyebrow">A purchasing case</p>
         <h1 id="case-opening" tabIndex={-1}>The bearings are due Thursday.</h1>
-        <p>Finance has approved the purchase. The request is waiting for a software agent to send it to the supplier. What can change between approval and release?</p>
+        <p>The supplier revised the quote after Finance approved the order. Before the request goes out, the buyer must decide whether the approval still covers it.</p>
       </div>
       <dl className="case-order" aria-label="Purchase request">
         <div><dt>Material needed</dt><dd>24 bearings</dd></div>
@@ -26,6 +27,8 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
         <div><dt>Order value</dt><dd>{purchase.amount} simulated spend units</dd></div>
       </dl>
     </header>
+
+    <BuyerHandoff/>
 
     <section className="case-chapter" aria-labelledby="case-workflow">
       <h2 id="case-workflow" tabIndex={-1}>How the bearings reach the line</h2>

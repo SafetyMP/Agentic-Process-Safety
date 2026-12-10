@@ -19,7 +19,7 @@ describe('interactive purchasing case', () => {
   it('keeps the opening request and a common decision visible without selecting a role', () => {
     render(<ShortStudy/>);
     const story = screen.getByRole('article', { name: 'The bearings are due Thursday.' });
-    expect(within(story).getAllByRole('heading', { level: 2 }).map(item => item.id)).toEqual(['case-workflow', 'case-problem', 'case-hazop', 'case-evidence', 'case-decision', 'case-choice']);
+    expect(within(story).getAllByRole('heading', { level: 2 }).map(item => item.id)).toEqual(['buyer-decision-title', 'case-workflow', 'case-problem', 'case-hazop', 'case-evidence', 'case-decision', 'case-choice']);
     expect(within(story).getByText('24 bearings')).toBeTruthy();
     expect(within(story).getByText('300 simulated spend units')).toBeTruthy();
     expect(within(story).getByRole('link', { name: 'See how to implement the check' }).getAttribute('href')).toBe('#/overview?age=60&quote=13%3A55&stock=unknown&trial=15');
@@ -134,4 +134,19 @@ describe('interactive purchasing case', () => {
     choose('Run a shadow pilot');
     expect(screen.getByText(/buyers keep authority/)).toBeTruthy();
   });
+});
+
+it('holds the revised quote and clears the result when the buyer changes evidence', () => {
+  render(<ShortStudy/>);
+  const buyer = within(screen.getByRole('region', { name: 'Can the order go out on the revised quote?' }));
+  expect(buyer.getByText(/Finance approved quote A/)).toBeTruthy();
+  expect(buyer.queryByRole('button', { name: 'Download buyer handoff' })).toBeNull();
+  fireEvent.click(buyer.getByRole('button', { name: 'Hold for fresh approval' }));
+  expect(buyer.getByText('Hold and return to the buyer.')).toBeTruthy();
+  expect(buyer.getByText('Eligible under the earlier check')).toBeTruthy();
+  expect(buyer.getByRole('button', { name: 'Download buyer handoff' })).toBeTruthy();
+  fireEvent.change(buyer.getByRole('combobox', { name: 'Evidence to compare' }), { target: { value: 'unknown' } });
+  expect(buyer.queryByRole('button', { name: 'Download buyer handoff' })).toBeNull();
+  fireEvent.click(buyer.getByRole('button', { name: 'Check the supplier record first' }));
+  expect(buyer.getByText('Reconcile the earlier attempt.')).toBeTruthy();
 });

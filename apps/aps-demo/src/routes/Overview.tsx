@@ -1,3 +1,4 @@
+import { DispatchBoundaryLab } from '../components/DispatchBoundaryLab.tsx';
 import { ImplementationEvidence } from '../components/ImplementationEvidence.tsx';
 import { SelectedPurchaseTrace } from '../components/SelectedPurchaseTrace.tsx';
 import { workspaceLink, type BearingsSelection } from '../domain/workspaceLink.ts';
@@ -11,6 +12,8 @@ export function Overview({ order, onTrialChange }: { order: BearingsSelection; o
       <h1 id="implementation-title">Implement the purchase check</h1>
       <p>Follow the bearings request from the purchasing agent to the order adapter. Then compare its decision with two recorded research trials.</p>
     </header>
+
+    <DispatchBoundaryLab/>
 
     <SelectedPurchaseTrace order={order} sourceRoot={sourceRoot}/>
     <ImplementationEvidence sourceRoot={sourceRoot} run={order.run} trialNumber={order.trial}
