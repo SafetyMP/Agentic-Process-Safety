@@ -82,6 +82,37 @@ try {
     assert.ok(await view.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Horizontal page overflow at ' + view.url());
   }
 
+  await check('changed-quote buyer handoff', async () => {
+    for (const width of [375, 1280]) {
+      const ctx = await context({ viewport: { width, height: 900 } });
+      const visit = await ctx.newPage();
+      await visit.goto(site);
+      const buyer = visit.getByRole('region', { name: 'Can the order go out on the revised quote?' });
+      const note = buyer.getByRole('button', { name: 'Download buyer handoff' });
+      await expect(note).toHaveCount(0);
+      await buyer.getByRole('button', { name: 'Hold for fresh approval' }).press('Enter');
+      for (const [packet, action, finding, evidence] of [
+        ['revised', null, /Hold and return to the buyer/, /Approved: quote-A.*At dispatch: quote-B/],
+        ['unknown', 'Check the supplier record first', /Reconcile the earlier attempt/, /earlier attempt has no reliable result/],
+        ['unchanged', 'Continue checking the approved terms', /Continue the purchasing checks/, /Approved: quote-A.*At dispatch: quote-A/],
+      ]) {
+        if (action) {
+          await buyer.getByLabel('Evidence to compare').selectOption(packet);
+          await expect(note).toHaveCount(0);
+          await buyer.getByRole('button', { name: action }).click();
+        }
+        const saving = visit.waitForEvent('download');
+        await note.click();
+        const text = await readFile(await (await saving).path(), 'utf8');
+        assert.match(text, finding);
+        assert.match(text, evidence);
+        assert.match(text, /No order placement, supplier acceptance, or Thursday delivery is established/);
+      }
+      await fitsViewport(visit);
+      await ctx.close();
+    }
+  });
+
   await check('opening-and-scope', async () => {
     await page.goto(site);
     await expect(heading('The bearings are due Thursday.')).toBeVisible();
