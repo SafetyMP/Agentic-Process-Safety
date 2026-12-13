@@ -1,45 +1,34 @@
 # APS documentation map
 
-[Read the bearings case](https://safetymp.github.io/Agentic-Process-Safety/#/study) · [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview)
-
-Requisition REQ-218 calls for 24 bearings by Thursday at 08:00. Follow the planner, buyer and receiving team to see how a late order can lose its quoted terms or finance approval. Try a release and a hold, then use the buyer’s remaining work to judge whether a change would earn its cost. The IT workspace carries the same request into a policy check and compares the result with a recorded trial.
-
-**Status key:** **Current guide** describes how to use or contribute to the present project. **Technical reference** describes a retained implementation contract or research method; results still need source-bound verification. **Historical record** preserves a dated plan, checkpoint or acceptance boundary and does not establish the current release state. **Integrity contract** is an active machine-readable preservation boundary, not a document to refresh by rewriting its evidence.
+[Project README](../README.md) · [Open the bearings case](https://safetymp.github.io/Agentic-Process-Safety/#/study) · [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview)
 
 ## Start by intent
 
-| Intent | Start here | Status |
-| --- | --- | --- |
-| Understand the project and run it locally | [Project README](../README.md) | Current guide |
-| Review the assumptions behind the investment decision | [Business-case worksheet](BUSINESS_CASE.md) | Current guide |
-| Explore the interactive case or implementation guide | [User guide](USER_GUIDE.md) | Current guide |
-| Discuss the case with a sponsor, shift team or class | [Shared discussion prompts](AUDIENCE_WALKTHROUGHS.md) | Moderator guide |
-| Understand the problem, scope and unanswered research questions | [Vision](VISION.md) | Current guide |
-| Navigate all documentation | [Documentation map](README.md) | Current guide |
-| Verify the published REQ-218 case | [Deployment and historical releases](#browser-design-and-release-history) | Release evidence |
-| Develop or verify a change | [Development reference](DEVELOPMENT_REFERENCE.md) | Current workflow with separately retained historical notes |
-| Contribute, report a bug or request help | [Contributing](../CONTRIBUTING.md) · [Support](../SUPPORT.md) · [PR template](../.github/PULL_REQUEST_TEMPLATE.md) | Current guides |
-| Use a coding agent or cite the project | [Agent guide](../AGENTS.md) · [Citation metadata](../CITATION.cff) | Current repository metadata |
-| Understand community and security expectations | [Code of conduct](../CODE_OF_CONDUCT.md) · [Security reporting](../SECURITY.md) | Current policies |
-| Inspect publication and repository governance | [Open-source readiness](open-source-readiness.md) | Current guidance and dated observations; see its explicit limits |
-| Inspect search and agent discovery | [Search visibility](SEO.md) | Current guide |
+| Goal | Read first |
+| --- | --- |
+| Compare an order before and after approval expires | [User guide](USER_GUIDE.md) · [Decision models and receipts](DECISION_MODELS.md) |
+| Evaluate the investment or lead a discussion | [Business-case worksheet](BUSINESS_CASE.md) · [Discussion prompts](AUDIENCE_WALKTHROUGHS.md) |
+| Identify research questions and limits | [Vision](VISION.md) · [Dispatch study](DISPATCH_BOUNDARY_EVALUATION.md) |
+| Run or modify APS | [Local setup](../README.md#run-locally) · [Development reference](DEVELOPMENT_REFERENCE.md) · [Contributing](../CONTRIBUTING.md) |
+| Check a past release or research milestone | [Browser history](#browser-design-and-release-history) · [Research history](#research-implementation-history) · [Integrity contracts](#integrity-contracts-and-visual-evidence) |
+
+### Project information
+
+- [Support](../SUPPORT.md) · [Code of conduct](../CODE_OF_CONDUCT.md) · [Security reporting](../SECURITY.md)
+- [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md) · [Agent guide](../AGENTS.md) · [Citation metadata](../CITATION.cff)
+- [Open-source readiness](open-source-readiness.md) · [Search visibility](SEO.md) · [Documentation map](README.md)
 
 ## Research and implementation references
 
-These describe mechanisms and assumptions, not a replacement for the current app guide. The Phase 1/2/3 names identify research implementation layers.
+Follow the browser model or the separate research implementation. For a recorded run, check its source and assumptions before applying the findings elsewhere.
 
-| Topic | Document | Status |
-| --- | --- | --- |
-| Browser comparison, session and evidence contracts | [Browser domain](../apps/aps-demo/src/domain/README.md) | Technical reference |
-| Frozen public data and source provenance | [Fixture documentation](../apps/aps-demo/src/fixtures/README.md) | Technical reference |
-| HAZOP-inspired screening and human review | [Methodology](METHODOLOGY.md) | Technical reference |
-| Engine layout and Phase 1 baseline | [Architecture](ARCHITECTURE.md) | Technical reference with historical baseline |
-| Evaluate authorization after waiting and compare another implementation | [Dispatch-boundary evaluation](DISPATCH_BOUNDARY_EVALUATION.md) | New synthetic comparison; frozen gateway unchanged |
-| Research gateway, credentials and policy boundary | [Governance architecture](GOVERNANCE_ARCHITECTURE.md) | Technical reference |
-| Gateway setup, operation and policy workflow | [Phase 2 operations](PHASE2_OPERATIONS.md) | Technical reference |
-| Experiments and source-bound assurance | [Phase 3 operations](PHASE3_OPERATIONS.md) | Technical reference |
-| Assumed adversary, assets and remaining gaps | [Threat model](THREAT_MODEL.md) | Technical reference |
-| Generated hazard/control/test mappings | [Traceability matrix](TRACEABILITY_MATRIX.md) | Technical reference; generated mappings do not imply approval |
+| Topic | Reference |
+| --- | --- |
+| Browser comparisons and session state | [Browser domain](../apps/aps-demo/src/domain/README.md) · [Frozen data and provenance](../apps/aps-demo/src/fixtures/README.md) |
+| Phase 1 screening and human review | [HAZOP methodology](METHODOLOGY.md) · [Engine architecture](ARCHITECTURE.md) |
+| Phase 2 gateway and policy workflow | [Governance architecture](GOVERNANCE_ARCHITECTURE.md) · [Operations](PHASE2_OPERATIONS.md) |
+| Phase 3 experiments and verification | [Experiments](PHASE3_OPERATIONS.md) · [Dispatch evaluation](DISPATCH_BOUNDARY_EVALUATION.md) |
+| Assumptions and proposed controls | [Threat model](THREAT_MODEL.md) · [Traceability matrix](TRACEABILITY_MATRIX.md) |
 
 ## Browser design and release history
 
@@ -47,16 +36,19 @@ The published REQ-218 case includes shareable comparisons of the modeled request
 
 An earlier guided experience was deployed through [PR #32](https://github.com/SafetyMP/Agentic-Process-Safety/pull/32) on 2026-11-14. [Run 43645203614](https://github.com/SafetyMP/Agentic-Process-Safety/actions/runs/43645203614) binds that deployment to commit `3ddc4ae9a0dc42c5af98fa7818121cf18a1b364f`. This is a dated release reference; later changes need their own verification.
 
-All entries in the following table are **historical records**. Read their failures, limitations and original approval state in context. Older statements such as “deployment unverified” or instructions for timer controls and the saved decision-brief interface describe those revisions, not the present guided app.
+The [browser history folder](history/browser/) contains previous designs and their results. The original static demo handoffs stay alongside their machine-readable records. Use the [user guide](USER_GUIDE.md) for the current interface.
+
+<details>
+<summary>Earlier designs, acceptance records and handoffs</summary>
 
 | Record | What it preserves |
 | --- | --- |
-| [Guided investigation improvements](APS_GUIDED_INVESTIGATION.md) | Earlier guided interaction implementation and its local acceptance scope |
-| [Experience redesign plan](APS_EXPERIENCE_REDESIGN_PLAN.md) | Comparison, causal path and human-reasoning design proposal |
-| [Redesign implementation](APS_REDESIGN_IMPLEMENTATION.md) | Original implementation receipt, including its then-unresolved checks |
-| [Redesign release candidate](APS_REDESIGN_RELEASE.md) | Reconciliation and preservation requirements for that candidate |
-| [Audience experience plan](AUDIENCE_EXPERIENCE_PLAN.md) | Earlier executive/technical journey design |
-| [Continuity and saved decision briefs](CONTINUITY_IMPLEMENTATION.md) | Earlier PR #28 interface and its distinct saved-brief behavior |
+| [Guided investigation improvements](history/browser/APS_GUIDED_INVESTIGATION.md) | Earlier guided interaction implementation and its local acceptance scope |
+| [Experience redesign plan](history/browser/APS_EXPERIENCE_REDESIGN_PLAN.md) | Comparison, causal path and human-reasoning design proposal |
+| [Redesign implementation](history/browser/APS_REDESIGN_IMPLEMENTATION.md) | Original implementation receipt, including its then-unresolved checks |
+| [Redesign release candidate](history/browser/APS_REDESIGN_RELEASE.md) | Reconciliation and preservation requirements for that candidate |
+| [Audience experience plan](history/browser/AUDIENCE_EXPERIENCE_PLAN.md) | Earlier executive/technical journey design |
+| [Continuity and saved decision briefs](history/browser/CONTINUITY_IMPLEMENTATION.md) | Earlier PR #28 interface and its distinct saved-brief behavior |
 | [Static demo plan](STATIC_DEMO_PLAN.md) | Initial browser scope and inspection |
 | [Static demo acceptance](STATIC_DEMO_ACCEPTANCE.md) · [JSON record](STATIC_DEMO_ACCEPTANCE.json) | Incomplete acceptance state of that earlier work unit |
 | [Static UI progress](STATIC_DEMO_UI_PROGRESS.md) | Partial initial interface implementation |
@@ -65,39 +57,46 @@ All entries in the following table are **historical records**. Read their failur
 | [Linux CI handoff](STATIC_DEMO_CI_HANDOFF.md) | Earlier CI route and prerequisite state |
 | [Publication handoff](STATIC_DEMO_PUBLICATION_HANDOFF.md) | Earlier remote publication prerequisites and observations |
 
+</details>
+
 ## Research implementation history
 
-All entries in this table are **historical records**. Their code may remain part of the research implementation, but a checkpoint is not evidence that a new source revision has passed its tests or that a pilot was completed.
+The [research history folder](history/research/) preserves plans and checkpoint records for the original revisions. A fresh release needs its own verification.
+
+<details>
+<summary>Screening, gateway and experiment milestones</summary>
 
 | Record | Topic |
 | --- | --- |
-| [Phase 1 implementation](IMPLEMENTATION_PLAN.md) | Screening engine implementation and acceptance |
-| [Phase 2 plan](PHASE2_PLAN.md) | Gateway design and inspected baseline |
-| [Phase 2 acceptance](PHASE2_ACCEPTANCE.md) | Bounded gateway acceptance |
-| [Phase 3 plan](PHASE3_PLAN.md) | Experiment and assurance milestones |
-| [Evidence foundation](PHASE3_EVIDENCE.md) | Evidence primitive and initial limits |
-| [Seeded workloads](PHASE3_WORKLOADS.md) | Reproducible input generation |
-| [Runtime pilot](PHASE3_RUNTIME_PILOT.md) | Matched benign execution foundation |
-| [Replacement checkpoint](PHASE3_REPLACEMENT_CHECKPOINT.md) | Dependency and timeout investigation |
-| [Replacement step 2](PHASE3_REPLACEMENT_STEP2.md) | Trace correspondence checks |
-| [Wheelhouse checkpoint](PHASE3_WHEELHOUSE_CHECKPOINT.md) | Offline dependency evidence |
-| [Test attestation](PHASE3_TEST_ATTESTATION.md) | Local subprocess provenance |
-| [Scope and context](PHASE3_SCOPE_CONTEXT.md) | Scope/context runtime milestone |
-| [Response observation](PHASE3_OBSERVATION_CHECKPOINT.md) | Request-linked monotonic observations |
-| [Approval expiry](PHASE3_APPROVAL_EXPIRY.md) | Expiry checkpoint |
-| [Recursive delegation](PHASE3_RECURSIVE_DELEGATION.md) | Delegation checkpoint |
-| [Pilot metrics](PHASE3_METRICS.md) | Evidence-derived metric boundaries |
-| [Offline dashboard](PHASE3_DASHBOARD.md) | Retained evidence inspection |
-| [Acceptance gate](PHASE3_ACCEPTANCE.md) | Executable evidence acceptance milestone |
-| [Change regression](PHASE3_CHANGE_REGRESSION.md) | Content-triggered regression |
-| [Goal conflict](PHASE3_GOAL_CONFLICT.md) | Bounded budget-conflict work unit |
-| [Duplicate action](PHASE3_DUPLICATE_ACTION.md) | Duplicate purchase runtime adapter |
-| [Technical report](PHASE3_REPORT.md) | Evidence-derived report generation |
-| [Latency step](PHASE3_LATENCY_STEP1.md) | Focused timing measurement |
-| [Outage checkpoint](PHASE3_OUTAGE_CHECKPOINT.md) | Matched local outage work unit |
-| [Race checkpoint](PHASE3_RACE_CHECKPOINT.md) | Same-version purchase race |
-| [Assurance recheck](PHASE3_ASSURANCE_RECHECK.md) | Retained failure and subsequent recheck |
-| [Telemetry boundary](PHASE3_TELEMETRY.md) | Optional OpenTelemetry integration and limits |
+| [Phase 1 implementation](history/research/IMPLEMENTATION_PLAN.md) | Screening engine implementation and acceptance |
+| [Phase 2 plan](history/research/PHASE2_PLAN.md) | Gateway design and inspected baseline |
+| [Phase 2 acceptance](history/research/PHASE2_ACCEPTANCE.md) | Bounded gateway acceptance |
+| [Phase 3 plan](history/research/PHASE3_PLAN.md) | Experiment and assurance milestones |
+| [Evidence foundation](history/research/PHASE3_EVIDENCE.md) | Evidence primitive and initial limits |
+| [Seeded workloads](history/research/PHASE3_WORKLOADS.md) | Reproducible input generation |
+| [Runtime pilot](history/research/PHASE3_RUNTIME_PILOT.md) | Matched benign execution foundation |
+| [Replacement checkpoint](history/research/PHASE3_REPLACEMENT_CHECKPOINT.md) | Dependency and timeout investigation |
+| [Replacement step 2](history/research/PHASE3_REPLACEMENT_STEP2.md) | Trace correspondence checks |
+| [Wheelhouse checkpoint](history/research/PHASE3_WHEELHOUSE_CHECKPOINT.md) | Offline dependency evidence |
+| [Test attestation](history/research/PHASE3_TEST_ATTESTATION.md) | Local subprocess provenance |
+| [Scope and context](history/research/PHASE3_SCOPE_CONTEXT.md) | Scope/context runtime milestone |
+| [Response observation](history/research/PHASE3_OBSERVATION_CHECKPOINT.md) | Request-linked monotonic observations |
+| [Approval expiry](history/research/PHASE3_APPROVAL_EXPIRY.md) | Expiry checkpoint |
+| [Recursive delegation](history/research/PHASE3_RECURSIVE_DELEGATION.md) | Delegation checkpoint |
+| [Pilot metrics](history/research/PHASE3_METRICS.md) | Evidence-derived metric boundaries |
+| [Offline dashboard](history/research/PHASE3_DASHBOARD.md) | Retained evidence inspection |
+| [Acceptance gate](history/research/PHASE3_ACCEPTANCE.md) | Executable evidence acceptance milestone |
+| [Change regression](history/research/PHASE3_CHANGE_REGRESSION.md) | Content-triggered regression |
+| [Goal conflict](history/research/PHASE3_GOAL_CONFLICT.md) | Bounded budget-conflict work unit |
+| [Duplicate action](history/research/PHASE3_DUPLICATE_ACTION.md) | Duplicate purchase runtime adapter |
+| [Technical report](history/research/PHASE3_REPORT.md) | Evidence-derived report generation |
+| [Latency step](history/research/PHASE3_LATENCY_STEP1.md) | Focused timing measurement |
+| [Outage checkpoint](history/research/PHASE3_OUTAGE_CHECKPOINT.md) | Matched local outage work unit |
+| [Race checkpoint](history/research/PHASE3_RACE_CHECKPOINT.md) | Same-version purchase race |
+| [Assurance recheck](history/research/PHASE3_ASSURANCE_RECHECK.md) | Retained failure and subsequent recheck |
+| [Telemetry boundary](history/research/PHASE3_TELEMETRY.md) | Optional OpenTelemetry integration and limits |
+
+</details>
 
 ## Integrity contracts and visual evidence
 

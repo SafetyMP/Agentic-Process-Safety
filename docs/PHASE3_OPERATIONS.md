@@ -66,15 +66,11 @@ Paths below are relative to that directory; keep the sibling layout intact:
   ledger test_attestation event. Compare source snapshots, commands, run identity,
   clocks, statuses and log digests; sibling execution files retain original runs.
 
-Prior verified evidence is retained at
-[report](../artifacts/phase3/acceptance-k1FQQ67v/report.md),
-[dashboard](../artifacts/phase3/acceptance-k1FQQ67v/dashboard/index.html) and
-[acceptance](../artifacts/phase3/acceptance-k1FQQ67v/acceptance.json).
-[Historical recheck](PHASE3_ASSURANCE_RECHECK.md) documents `acceptance-sf99nFBL`.
-These are historical observations: after this report-template edit they do not
-establish current source-bound freshness. Artifacts may be local/ignored; use a
-fresh full command to regenerate. Independent prior seed-29 validation is already
-recorded; this handoff creates no new experimental results or timing estimates.
+The original run wrote `report.md`, `dashboard/index.html` and `acceptance.json`
+under `artifacts/phase3/acceptance-k1FQQ67v/`. Those local artifacts are excluded
+from the public checkout. The [historical recheck](history/research/PHASE3_ASSURANCE_RECHECK.md)
+documents a separate run, `acceptance-sf99nFBL`. Both records apply only to their
+original revisions. Use the full command above to generate fresh evidence.
 
 ## Seed controls and interpretation
 

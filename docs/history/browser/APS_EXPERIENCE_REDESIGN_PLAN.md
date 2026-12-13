@@ -29,7 +29,7 @@ The frozen `000-stale_approval` trials are especially suitable evidence: A/B/C s
 
 The evidence connection is **same fault family and control**, not identity between a newly edited browser request and the historical experiment. The broader REF-008 quotation-validity hazard is only partially addressed by authorization expiry. A fresh approval cannot establish that a price, forecast or stock record is true.
 
-Sources: [browser rules](../apps/aps-demo/src/domain/simulation.ts), [recorded trials](../apps/aps-demo/src/fixtures/experiment.json), [purchase pilot boundary](pilot-readiness/pilot-charter.md), [gateway architecture](GOVERNANCE_ARCHITECTURE.md), [traceability matrix](TRACEABILITY_MATRIX.md).
+Sources: [browser rules](../../../apps/aps-demo/src/domain/simulation.ts), [recorded trials](../../../apps/aps-demo/src/fixtures/experiment.json), purchase pilot boundary (`pilot-readiness/pilot-charter.md` in the original plan, unavailable in this checkout), [gateway architecture](../../GOVERNANCE_ARCHITECTURE.md), [traceability matrix](../../TRACEABILITY_MATRIX.md).
 
 ## The first five minutes
 

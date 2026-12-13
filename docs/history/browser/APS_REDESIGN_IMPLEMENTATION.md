@@ -46,7 +46,7 @@ Used the production build through the supported computer-use browser at `http://
 - Exercised all nine browser cases. Normal and unauthorized requests produce equal B/C outcomes; stale approval produces B execution and C denial; objective conflict remains review pending. Unmodeled effects remain labeled as such.
 - Confirmed empty age disables execution, reset preserves history, and keyboard Enter runs the comparison with focus moved to its result heading.
 - Followed case/hazard/control/evidence views with retained case context. The stale-evidence link opens recorded experiments, showing the same-time B/C purchase difference at logical time 1000061.
-- Checked every route at 375, 768 and 1440 pixels in light and dark themes: no horizontal page overflow in all 30 observations. See [layout observations](verification-evidence/aps-redesign-20261114/browser-layout-checks.json).
+- Checked every route at 375, 768 and 1440 pixels in light and dark themes: no horizontal page overflow in all 30 observations. See [layout observations](../../verification-evidence/aps-redesign-20261114/browser-layout-checks.json).
 - Visually inspected paired results in both mobile themes, opening cards in both tablet themes, mobile hazard/control layouts, desktop charts and the topology. Optional A remains below the paired B/C cards on narrow screens.
 - Fixed a discovered hidden-container topology sizing issue; rebuilt and confirmed a readable graph immediately on reveal, keyboard entity selection, and preserved selection after closing/reopening. Also confirmed the mobile case selector now spans the available width.
 - Browser console inspection found no errors. Reduced-motion rules were inspected in CSS; preference emulation was not performed. The static guard passed; a browser network-request capture and cross-browser/Linux run were not performed.
@@ -61,8 +61,8 @@ Reviewers did not author the reviewed implementations. Review establishes the bo
 
 ## Visual receipts
 
-![Paired comparison and visible failure path](verification-evidence/aps-redesign-20261114/comparison-desktop.jpg)
+![Paired comparison and visible failure path](../../verification-evidence/aps-redesign-20261114/comparison-desktop.jpg)
 
-[Mobile comparison](verification-evidence/aps-redesign-20261114/comparison-mobile.jpg) · [Failure path](verification-evidence/aps-redesign-20261114/failure-path.jpg) · [Readable topology after reveal](verification-evidence/aps-redesign-20261114/topology.jpg)
+[Mobile comparison](../../verification-evidence/aps-redesign-20261114/comparison-mobile.jpg) · [Failure path](../../verification-evidence/aps-redesign-20261114/failure-path.jpg) · [Readable topology after reveal](../../verification-evidence/aps-redesign-20261114/topology.jpg)
 
 To inspect locally, use `npm run demo:dev`; for the verified build use `npm run demo:preview`. The existing public site has not been updated by this work.
