@@ -1,12 +1,14 @@
 # Agentic Process Safety (APS)
 
-A purchasing agent has permission to buy 24 bearings. Can it still place the order if finance approval expires while it waits? APS is a research sandbox for testing how software agents handle changing conditions between handoffs.
+You buy parts for an assembly line that needs 24 bearings by Thursday. Finance approved the supplier’s first quote. A revised quote arrives while a software agent waits to send the order. **Can the agent still commit the plant to the purchase?** A delay could stop the line. Sending too soon could lock in terms nobody approved.
 
 **[Try the bearings case](https://safetymp.github.io/Agentic-Process-Safety/#/study)** · [Run locally](#run-locally) · [Research questions](docs/VISION.md) · [Documentation](docs/README.md)
 
 ## Try the bearings case
 
-Open requisition **REQ-218** and compare the same order at 59 and 60 seconds after approval. The basic rule releases it both times. The rule that also checks approval age holds it at 60 seconds. No account or installation is required. The browser models a decision without calling the research gateway or buying anything.
+APS is a research sandbox for testing what must still be true when an agent acts. Start as the buyer on **REQ-218**. Choose a next step, then switch the evidence to the original quote and see whether the same choice holds. The browser uses fictional records and places no orders. No account or installation is required.
+
+Next, compare the same request at 59 and 60 seconds after approval. The basic rule releases it both times. The rule that also checks approval age holds it at 60 seconds. Quote identity and approval age are separate checks.
 
 [![Opening of the REQ-218 case showing the bearings order for Thursday’s assembly.](docs/assets/req-218-case.jpg)](https://safetymp.github.io/Agentic-Process-Safety/#/study)
 
