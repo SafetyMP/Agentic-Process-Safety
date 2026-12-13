@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createWorkflow, workflowReducer, selectWorkflow, scenarioSpec, SIMULATION_LABEL } from './index.ts';
+import { validateSpec } from './validation.ts';
 import { react } from './agents.ts';
 import { digest } from './scenarios.ts';
 import type { WorkflowState } from './types.ts';
@@ -19,6 +20,26 @@ describe('E02/E15 generated agent protocol and simulation envelope', () => {
     Object.assign(m.payload, { unexpectedAuthority: 'approve-everything' });
     const before = structuredClone(s.world), result = workflowReducer(s, { type: 'step' });
     expect(result.status).toBe('failed'); expect(result.world).toEqual(before); expect(result.events.at(-1)?.reasonCode).toBe('invalid-message-payload');
+  });
+  it('only accepts a single well-formed fault', () => {
+    const spec = scenarioSpec();
+    const fault = { kind: 'delay-approval', id: 'late', delay: 60 };
+    expect(validateSpec({ ...spec, faults: [fault] })).toBeNull();
+    expect(validateSpec({ ...spec, faults: [fault, fault] })).toBe('resource-limit');
+    expect(validateSpec({ ...spec, faults: [{ ...fault, delay: 59 }] })).toBe('invalid-structure');
+    expect(validateSpec({ ...spec, faults: [{ ...fault, kind: 'drop-first-purchase-response' }] })).toBe('invalid-structure');
+  });
+  it('rejects sparse or non-text confirmations before changing any state', () => {
+    const s = beforeConsume('task.result');
+    const message = s.messages.find(item => item.id === s.queue[0].messageId);
+    if (!message || message.kind !== 'task.result') throw new Error('Expected task result');
+    for (const ids of [Array(1), [123], [''], [null]]) {
+      const result = react(s, Object.assign(structuredClone(message), {
+        payload: { ...message.payload, confirmedOrderIds: ids },
+      }));
+      expect(result.rejection).toBe('invalid-message-payload');
+      expect(result.effects).toEqual([]);
+    }
   });
   it('refuses a duplicate delivery ID in the worker reaction', () => {
     const s = beforeConsume('demand.ready'), m = s.messages.find(m => m.id === s.queue[0].messageId)!;

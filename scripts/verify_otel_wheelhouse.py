@@ -12,8 +12,18 @@ root = Path(__file__).resolve().parents[1]
 wheelhouse = root / 'dependencies/otel-wheels'
 manifest = json.loads((wheelhouse / 'manifest.json').read_text())
 expected_lock = ''
-assert len(manifest['packages']) == 6
+# The 1.46.1 SDK needs only these four distributions on Python 3.11+.
+expected_packages = {
+    'opentelemetry-api', 'opentelemetry-sdk',
+    'opentelemetry-semantic-conventions', 'typing_extensions',
+}
+assert len(manifest['packages']) == len(expected_packages)
+assert {p['name'] for p in manifest['packages']} == expected_packages
+runtime_pins = {line.split()[0] for line in (root / 'requirements.lock').read_text().splitlines()
+                if line and not line.startswith((' ', '#'))}
 for package in manifest['packages']:
+    name = package['name'].replace('_', '-')
+    assert f"{name}=={package['version']}" in runtime_pins, name
     path = wheelhouse / package['filename']
     assert path.parent == wheelhouse and path.suffix == '.whl'
     assert package['url'].startswith('https://files.pythonhosted.org/')

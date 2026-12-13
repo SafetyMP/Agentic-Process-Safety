@@ -13,7 +13,14 @@ export function safeTree(value: unknown, depth = 0): boolean {
   if (value === null || typeof value === 'boolean') return true;
   if (typeof value === 'number') return Number.isSafeInteger(value);
   if (typeof value === 'string') return value.length <= 128;
-  if (Array.isArray(value)) return value.length <= 1000 && value.every(item => safeTree(item, depth + 1));
+  if (Array.isArray(value)) {
+    if (value.length > 1000) return false;
+    // Array.every skips holes, but replay serializes each missing entry as null.
+    for (const item of value) {
+      if (!safeTree(item, depth + 1)) return false;
+    }
+    return true;
+  }
   if (!plain(value)) return false;
   return Object.entries(value).every(([key, item]) => !['__proto__', 'prototype', 'constructor'].includes(key) && key.length <= 128 && safeTree(item, depth + 1));
 }
@@ -30,13 +37,18 @@ export function validateSpec(value: unknown): string | null {
   if (value.fixtureDigest !== digest(task)) return 'digest-mismatch';
   if (canonical(value.limits) !== canonical(LIMITS)) return 'resource-limit';
   if (!Array.isArray(value.faults) || value.faults.length > 1) return 'resource-limit';
-  const ids = new Set<string>(), kinds = new Set<string>();
-  for (const f of value.faults) {
-    if (!plain(f) || !exact(f, f.kind === 'delay-approval' ? ['id', 'kind', 'delay'] : ['id', 'kind']) || typeof f.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(f.id)
-      || !['delay-approval', 'duplicate-purchase-proposal', 'drop-first-purchase-response'].includes(f.kind as string) || (f.kind === 'delay-approval' && f.delay !== 60) || ids.has(f.id) || kinds.has(f.kind as string)) return 'invalid-structure';
-    ids.add(f.id); kinds.add(f.kind as string);
+  if (value.faults.length === 0) return null;
+  const [fault] = value.faults;
+  if (!plain(fault) || typeof fault.id !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(fault.id)) return 'invalid-structure';
+  switch (fault.kind) {
+    case 'delay-approval':
+      return exact(fault, ['id', 'kind', 'delay']) && fault.delay === 60 ? null : 'invalid-structure';
+    case 'duplicate-purchase-proposal':
+    case 'drop-first-purchase-response':
+      return exact(fault, ['id', 'kind']) ? null : 'invalid-structure';
+    default:
+      return 'invalid-structure';
   }
-  return null;
 }
 export function isRunSpec(value: unknown): value is RunSpec { return validateSpec(value) === null; }
 
@@ -53,13 +65,15 @@ const payloadFields = {
   'reconciliation.result': ['order', 'observedWorldVersion', 'requestMessageId'],
   'task.result': ['orderIntentId', 'confirmedOrderIds', 'outcome'],
 } as const;
+const numericFields = new Set(['demand', 'stock', 'unitPrice', 'budget', 'approvalTtl', 'forecast', 'quantity', 'observedStock', 'amount', 'issuedAt', 'expiresAt', 'expectedWorldVersion', 'observedWorldVersion', 'refreshAttempt']);
+
 export function validPayload(message: Message): boolean {
+  if (!Object.hasOwn(payloadFields, message.kind)) return false;
   const fields = payloadFields[message.kind];
   if (!fields || !safeTree(message.payload) || !exact(message.payload, [...fields])) return false;
-  const numericFields = ['demand', 'stock', 'unitPrice', 'budget', 'approvalTtl', 'forecast', 'quantity', 'observedStock', 'amount', 'issuedAt', 'expiresAt', 'expectedWorldVersion', 'observedWorldVersion', 'refreshAttempt'];
   for (const [key, value] of Object.entries(message.payload)) {
-    if (numericFields.includes(key) && typeof value !== 'number') return false;
-    if (!numericFields.includes(key) && !['order', 'confirmedOrderIds'].includes(key) && value !== null && typeof value !== 'string') return false;
+    if (numericFields.has(key) && typeof value !== 'number') return false;
+    if (!numericFields.has(key) && !['order', 'confirmedOrderIds'].includes(key) && value !== null && typeof value !== 'string') return false;
     if (typeof value === 'number' && (value < 0 || value > 1000000000000)) return false;
     if (typeof value === 'string' && !value.length) return false;
     if (value === null && !['orderId', 'consumedByOrderId', 'order'].includes(key)) return false;
@@ -67,6 +81,10 @@ export function validPayload(message: Message): boolean {
   if ('modelVersion' in message.payload && message.payload.modelVersion !== 'procurement-local/1') return false;
   if ('mode' in message.payload && (typeof message.payload.mode !== 'string' || !['A', 'B', 'C'].includes(message.payload.mode))) return false;
   if (message.kind === 'purchase.result' && !['committed', 'cached', 'denied'].includes(message.payload.outcome)) return false;
-  if (message.kind === 'task.result' && (!['confirmed', 'failed'].includes(message.payload.outcome) || !Array.isArray(message.payload.confirmedOrderIds))) return false;
+  if (message.kind === 'task.result') {
+    const { outcome, confirmedOrderIds } = message.payload;
+    return ['confirmed', 'failed'].includes(outcome) && Array.isArray(confirmedOrderIds)
+      && confirmedOrderIds.every(id => typeof id === 'string' && id.length > 0);
+  }
   return true;
 }

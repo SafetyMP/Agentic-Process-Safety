@@ -13,6 +13,7 @@ const additionsPath = 'docs/STATIC_DEMO_PRODUCTION_ADDITIONS.json';
 const inspection = JSON.parse(readFileSync(resolve(source, inspectionPath)));
 const additions = JSON.parse(readFileSync(resolve(source, additionsPath)));
 const baselineFile = 'packages/governance/aps_governance/gateway.py';
+const dependencyFiles = ['pyproject.toml', 'requirements.lock'];
 const addedFiles = Object.keys(additions.files);
 const sha = value => createHash('sha256').update(value).digest('hex');
 
@@ -32,13 +33,17 @@ function editJSON(root, path, change) {
   writeFileSync(full, JSON.stringify(value, null, 2) + '\n');
 }
 
-test('accepts the preserved original baseline and exact three test additions', t => {
+test('accepts the baseline with two updated Python pins and three exact test additions', t => {
   const result = verifyProductionBoundary(fixture(t));
   assert.equal(result.baselineFiles, 70);
   assert.equal(result.addedFiles, 3);
+  assert.equal(result.dependencyFiles, 2);
+  for (const path of dependencyFiles) {
+    assert.notEqual(sha(readFileSync(resolve(source, path))), inspection.production_files[path]);
+  }
 });
 
-for (const path of [baselineFile, ...addedFiles]) {
+for (const path of [baselineFile, ...dependencyFiles, ...addedFiles]) {
   test(`rejects changed protected bytes: ${path}`, t => {
     const root = fixture(t);
     writeFileSync(resolve(root, path), 'replacement');
@@ -109,7 +114,7 @@ test('rejects a missing additions manifest', t => {
   assert.throws(() => verifyProductionBoundary(root), /ENOENT/);
 });
 
-for (const path of [baselineFile, addedFiles[0], additionsPath]) {
+for (const path of [baselineFile, ...dependencyFiles, addedFiles[0], additionsPath]) {
   test(`rejects symlink substitution with identical bytes: ${path}`, t => {
     const root = fixture(t);
     const full = resolve(root, path);
