@@ -20,7 +20,7 @@ export function DispatchReview() {
   const changed = result.rows.filter(r => r.movement !== 'kept');
   return <section className="dispatch-review" aria-labelledby="case-runs">
     <h3 id="case-runs" tabIndex={-1}>Did the fix move the failure?</h3>
-    <p>The purchasing team tested two versions of its order check. In the starting example, each would let one order through by mistake.
+    <p>These examples use prewritten results for two versions of an order check. In the starting example, each would let one order through by mistake.
       As the reviewer, decide whether to send the new version back to engineering. Try another candidate on the same 11 synthetic orders.</p>
     <label>Candidate run
       <select value={variant} onChange={event => select(event.target.value as keyof typeof variants)}>
@@ -41,6 +41,6 @@ export function DispatchReview() {
     </ul>
     <p>Eligible means the rule would let the order through. No supplier was contacted. These examples are separate from your order above.</p>
     <button type="button" className="button primary" onClick={() => downloadText(JSON.stringify(pair, null, 2) + '\n', 'dispatch-runs.json', 'application/json')}>Download paired review</button>
-    <p>The JSON contains both runs as inputs. Use the <a href="https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs">local comparison command</a> to replay this file or compare two sets of results from your own tests.</p>
+    <p>The JSON contains both examples. A match checks the supplied answers. It cannot verify that an outside system actually ran. Use the <a href="https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs">local comparison command</a> to replay this file or compare two sets of results from your own tests.</p>
   </section>;
 }
