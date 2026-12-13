@@ -22,6 +22,7 @@ describe('interactive purchasing case', () => {
     expect(within(story).getAllByRole('heading', { level: 2 }).map(item => item.id)).toEqual(['buyer-decision-title', 'case-workflow', 'case-problem', 'case-hazop', 'case-evidence', 'case-decision', 'case-choice']);
     expect(within(story).getByText('24 bearings')).toBeTruthy();
     expect(within(story).getByText('300 simulated spend units')).toBeTruthy();
+    expect(within(story).getByRole('link', { name: 'Review the order' }).getAttribute('href')).toBe('#/study?section=buyer-decision-title');
     expect(within(story).getByRole('link', { name: 'See how to implement the check' }).getAttribute('href')).toBe('#/overview?age=60&quote=13%3A55&stock=unknown&trial=15');
   });
 

@@ -10,7 +10,7 @@ export function Overview({ order, onTrialChange }: { order: BearingsSelection; o
     <header className="implementation-intro">
       <p className="eyebrow">Technical workspace</p>
       <h1 id="implementation-title">Implement the purchase check</h1>
-      <p>Follow the bearings request from the purchasing agent to the order adapter. Then compare its decision with two recorded research trials.</p>
+      <p>Thursday’s assembly run needs 24 bearings. Test what happens if approval expires or the supplier changes its quote while the order waits. Compare a check when the agent queues the order with a second check just before it sends.</p>
     </header>
 
     <DispatchBoundaryLab/>

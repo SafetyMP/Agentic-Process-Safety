@@ -15,11 +15,12 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
   const { run, setRun, quoteAttempt, setQuoteAttempt, available, setAvailable } = order;
   const work = orderWork(run, quoteAttempt, available);
   return <article className="case-story" aria-labelledby="case-opening">
-    <header className="case-opening">
+    <header className="case-opening" data-case-opening="aps">
       <div>
-        <p className="eyebrow">A purchasing case</p>
+        <p className="eyebrow">North assembly · Fictional purchasing case</p>
         <h1 id="case-opening" tabIndex={-1}>The bearings are due Thursday.</h1>
-        <p>The supplier revised the quote after Finance approved the order. Before the request goes out, the buyer must decide whether the approval still covers it.</p>
+        <p className="case-brief">You buy parts for the assembly line. The supplier changed its quote while your software agent waited to send the order. A delay could stop the line. Does Finance’s approval cover the new terms?</p>
+        <a className="button primary" href="#/study?section=buyer-decision-title">Review the order <span aria-hidden="true">↓</span></a>
       </div>
       <dl className="case-order" aria-label="Purchase request">
         <div><dt>Material needed</dt><dd>24 bearings</dd></div>

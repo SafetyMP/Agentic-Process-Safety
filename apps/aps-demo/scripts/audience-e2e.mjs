@@ -87,6 +87,10 @@ try {
       const ctx = await context({ viewport: { width, height: 900 } });
       const visit = await ctx.newPage();
       await visit.goto(site);
+      const review = visit.getByRole('link', { name: 'Review the order' });
+      await expect(review).toBeInViewport({ ratio: 1 });
+      await review.press('Enter');
+      await expect(visit.locator('#buyer-decision-title')).toBeFocused();
       const buyer = visit.getByRole('region', { name: 'Can the order go out on the revised quote?' });
       const note = buyer.getByRole('button', { name: 'Download buyer handoff' });
       await expect(note).toHaveCount(0);

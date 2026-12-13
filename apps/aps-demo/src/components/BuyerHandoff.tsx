@@ -35,7 +35,7 @@ export function BuyerHandoff() {
   return <div className="case-chapter buyer-handoff" role="region" aria-labelledby="buyer-decision-title">
     <p className="eyebrow">Before the next supplier contact · {bearingsOrder.id} · Synthetic</p>
     <h2 id="buyer-decision-title" tabIndex={-1}>Can the order go out on the revised quote?</h2>
-    <p>Finance approved quote A for {bearingsOrder.quantity} bearings. {packet === 'revised' ? 'The supplier has sent quote B while that approval is still fresh.' : packet === 'unchanged' ? 'In this comparison, the supplier kept those terms.' : 'In this comparison, quote B arrived and the earlier attempt has no reliable result.'} Thursday’s assembly crew is counting on these parts. As the buyer, decide what must happen before any commitment.</p>
+    <p>Finance approved quote A for {bearingsOrder.quantity} bearings. {packet === 'revised' ? 'The supplier has sent quote B while that approval is still fresh.' : packet === 'unchanged' ? 'In this comparison, the supplier kept those terms.' : 'In this comparison, quote B arrived and the earlier attempt has no reliable result.'}</p>
     <label className="buyer-packet">Evidence to compare
       <select value={packet} onChange={event => { setPacket(event.currentTarget.value as keyof typeof packets); setChoice(null); }}>
         {Object.entries(packets).map(([key, entry]) => <option key={key} value={key}>{entry.label}</option>)}
