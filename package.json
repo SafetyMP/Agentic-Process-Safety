@@ -28,6 +28,7 @@
     "@types/node": "^26.6.5",
     "typescript": "5.9.3"
   },
+  "overrides": { "@typescript-eslint/typescript-estree": { "minimatch": "11.0.13" } },
   "engines": {
     "node": ">=22.18"
   },

@@ -7,6 +7,13 @@ import { resolve, relative, sep } from 'node:path';
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const baselineDigest = '3577671495d2080cef3db985b3d30b3735750e2de894e481a6c0f52e70e24497';
 const additionsDigest = 'be807d0c0945152dbbd1adeffda79c49c17eab3f8257cab7ced4fdc6052c7fdf';
+// Keep the original inspection immutable. Only the two Python dependency files
+// move to new exact pins for the cryptography and OpenTelemetry security fixes.
+// The original bytes are no longer accepted for either file.
+const dependencyPins = {
+  'pyproject.toml': 'fa967f3e71e206cd71b286cc2a931e2494ce83e71e7f73276ec7797d5ccf6f88',
+  'requirements.lock': '9ab223d76be54561ac40fb7cbaddb01b5fd535b418a184bcb5304310d4329485',
+};
 const trees = ['packages/engine', 'packages/governance', 'packages/simulator', 'policies', 'schemas', 'tests'];
 const sha = (v) => createHash('sha256').update(v).digest('hex');
 const originalScripts = {
@@ -53,7 +60,7 @@ export function verifyProductionBoundary(repositoryRoot = root) {
   const additions = JSON.parse(additionsBytes);
   assert.equal(additions.schema_version, 1);
   assert.equal(additions.baseline_production_digest, baselineDigest);
-  const expected = { ...baseline };
+  const expected = { ...baseline, ...dependencyPins };
   for (const [path, entry] of Object.entries(additions.files)) {
     assert.ok(!Object.hasOwn(baseline, path), `Addition overlaps original protected file: ${path}`);
     assert.ok(trees.some(tree => path.startsWith(tree + '/')), `Addition outside protected trees: ${path}`);
@@ -84,10 +91,10 @@ export function verifyProductionBoundary(repositoryRoot = root) {
   trees.forEach(path => walk(checkedPath(path)));
   const scripts = JSON.parse(read('package.json')).scripts;
   for (const [key, value] of Object.entries(originalScripts)) assert.equal(scripts[key], value, `Original script changed: ${key}`);
-  return { baselineFiles: Object.keys(baseline).length, addedFiles: Object.keys(additions.files).length, baselineDigest, additionsDigest };
+  return { baselineFiles: Object.keys(baseline).length, dependencyFiles: Object.keys(dependencyPins).length, addedFiles: Object.keys(additions.files).length, baselineDigest, additionsDigest };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = verifyProductionBoundary();
-  console.log(`Production boundary: ${result.baselineFiles} original files match pinned mapping ${result.baselineDigest}; ${result.addedFiles} exact test additions match pinned extension ${result.additionsDigest}; original scripts preserved.`);
+  console.log(`Production boundary: ${result.baselineFiles - result.dependencyFiles} original files match pinned mapping ${result.baselineDigest}; ${result.dependencyFiles} Python manifests match the security update; ${result.addedFiles} exact test additions match pinned extension ${result.additionsDigest}; original scripts preserved.`);
 }
