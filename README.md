@@ -15,6 +15,10 @@ Next, compare the same request at 59 and 60 seconds after approval. The basic ru
 - **Trace a decision.** Compare a [release at 59 seconds](https://safetymp.github.io/Agentic-Process-Safety/#/overview?age=59&quote=14%3A05&stock=0&trial=14) with a [hold at 61 seconds](https://safetymp.github.io/Agentic-Process-Safety/#/overview?age=61&quote=13%3A55&stock=24&trial=15). The technical workspace places each illustration beside a separate recorded trial. [User guide](docs/USER_GUIDE.md)
 - **Decide what to change.** Would the site keep buyer-led purchasing, add an approval rule or fund a shadow pilot? Estimate the time savings needed to cover first-year costs in the [business-case worksheet](docs/BUSINESS_CASE.md). [Discussion prompts](docs/AUDIENCE_WALKTHROUGHS.md)
 
+## Compare two versions of an order check
+
+[Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). Both versions incorrectly release one order. Which failure did the change fix, and which order now needs attention? Download the two synthetic runs or [score your own results locally](docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs). The comparison highlights regressions, missing observations and valid orders held unnecessarily.
+
 ## Run locally
 
 Use **Node.js 22.18+** and npm. Run all commands from the repository root after cloning.
