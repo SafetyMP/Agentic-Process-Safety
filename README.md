@@ -15,6 +15,10 @@ Next, compare the same request at 59 and 60 seconds after approval. The basic ru
 - **Trace a decision.** Compare a [release at 59 seconds](https://safetymp.github.io/Agentic-Process-Safety/#/overview?age=59&quote=14%3A05&stock=0&trial=14) with a [hold at 61 seconds](https://safetymp.github.io/Agentic-Process-Safety/#/overview?age=61&quote=13%3A55&stock=24&trial=15). The technical workspace places each illustration beside a separate recorded trial. [User guide](docs/USER_GUIDE.md)
 - **Decide what to change.** Would the site keep buyer-led purchasing, add an approval rule or fund a shadow pilot? Estimate the time savings needed to cover first-year costs in the [business-case worksheet](docs/BUSINESS_CASE.md). [Discussion prompts](docs/AUDIENCE_WALKTHROUGHS.md)
 
+## What if approval expires while the system is checking the order?
+
+[Compare three recorded tests](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-timing). The buyer needs to know whether to ask Finance for a new approval or investigate a possible commitment first. In the two-second wait, the gateway recorded one mock order. A proposed second check would hold the request. Download the selected comparison for engineering or [reproduce the gateway tests](docs/DISPATCH_BOUNDARY_EVALUATION.md#what-was-measured-in-the-existing-code).
+
 ## Compare two versions of an order check
 
 [Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). Both versions incorrectly release one order. Which failure did the change fix, and which order now needs attention? Download the two synthetic runs or [score your own results locally](docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs). The comparison highlights regressions, missing observations and valid orders held unnecessarily.

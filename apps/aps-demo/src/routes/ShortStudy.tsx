@@ -4,6 +4,7 @@ import type { useBearingsSelection } from '../components/useBearingsSelection.ts
 import { workspaceLink } from '../domain/workspaceLink.ts';
 import { orderWork, valueScenarios } from '../domain/orderInvestment.ts';
 import { getCase } from '../domain/cases.ts';
+import { OrderTiming } from '../components/OrderTiming.tsx';
 import { DispatchReview } from '../components/DispatchReview.tsx';
 import { BuyerHandoff } from '../components/BuyerHandoff.tsx';
 import { OrderJourney } from '../components/OrderJourney.tsx';
@@ -81,6 +82,7 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
       <p>At the selected release time, APS checks the age of finance approval for {bearingsOrder.id}. In this model its lifetime is 60 logical seconds. Vary how long ago finance approved the request.</p>
       <ApprovalExhibit quoteAttempt={quoteAttempt} available={available} run={run} onRunChange={setRun}/>
       <a className="case-technical-link" href={workspaceLink(order)}>See how to implement the check</a>
+      <OrderTiming/>
       <DispatchReview/>
     </section>
 

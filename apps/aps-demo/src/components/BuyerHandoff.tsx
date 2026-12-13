@@ -54,6 +54,7 @@ export function BuyerHandoff() {
         `Earlier check: ${previous}. Before sending: ${current.title}`,
         `Need: ${bearingsOrder.quantity} bearings for ${bearingsOrder.needBy}.`, current.next, limit, '',
       ].join('\n'), 'aps-synthetic-buyer-handoff.txt', 'text/plain;charset=utf-8')}>Download buyer handoff</button>
+      <a className="case-technical-link timing-link" href="#/study?section=case-timing">What if approval expires while the order waits?</a>
     </div>}
   </div>;
 }

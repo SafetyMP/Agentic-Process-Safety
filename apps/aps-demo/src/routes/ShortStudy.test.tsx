@@ -151,3 +151,18 @@ it('holds the revised quote and clears the result when the buyer changes evidenc
   fireEvent.click(buyer.getByRole('button', { name: 'Check the supplier record first' }));
   expect(buyer.getByText('Reconcile the earlier attempt.')).toBeTruthy();
 });
+
+it('lets a buyer hand timing to engineering without changing the original quote finding', () => {
+  render(<ShortStudy/>);
+  choose('Hold for fresh approval');
+  const target = screen.getByRole('link', { name: 'What if approval expires while the order waits?' });
+  expect(target.getAttribute('href')).toBe('#/study?section=case-timing');
+  const timing = within(screen.getByRole('region', { name: 'Can an approved order go out too late?' }));
+  expect(timing.getByRole('heading').id).toBe('case-timing');
+  choose('No wait');
+  expect(timing.getByText('Eligible')).toBeTruthy();
+  expect(screen.getByText('Hold and return to the buyer.')).toBeTruthy();
+  choose('Wait 2 sec');
+  expect(timing.getByText('Hold')).toBeTruthy();
+  expect(timing.getByText('1 mock order')).toBeTruthy();
+});

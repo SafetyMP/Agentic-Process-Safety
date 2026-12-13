@@ -1,0 +1,29 @@
+[
+  {
+    "case": "eligible before boundary",
+    "admission_minus_expiry_s": -1,
+    "effect_boundary_minus_expiry_s": -1,
+    "decision": "allow",
+    "mock_adapter_executed": true,
+    "mock_orders": 1,
+    "external_effect": "not tested"
+  },
+  {
+    "case": "expired at admission",
+    "admission_minus_expiry_s": 0,
+    "effect_boundary_minus_expiry_s": 0,
+    "decision": "deny",
+    "mock_adapter_executed": false,
+    "mock_orders": 0,
+    "external_effect": "not tested"
+  },
+  {
+    "case": "expires during policy evaluation",
+    "admission_minus_expiry_s": -1,
+    "effect_boundary_minus_expiry_s": 1,
+    "decision": "allow",
+    "mock_adapter_executed": true,
+    "mock_orders": 1,
+    "external_effect": "not tested"
+  }
+]

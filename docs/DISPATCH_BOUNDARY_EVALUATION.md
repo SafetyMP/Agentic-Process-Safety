@@ -29,7 +29,15 @@ Reproduce from the repository root with the dependencies installed as described 
 PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py
 ```
 
-Interpretation: the observed allow and mock order establish an admission-time limitation in this synthetic run. The historical receipt is not relabeled as external success or as proof of a dispatch-time recheck. No frozen research path, manifest, policy, or historical fixture was changed.
+The [buyer timeline](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-timing) uses [saved output](../apps/aps-demo/src/domain/admissionProbe.json) from the [pinned probe](https://github.com/SafetyMP/Agentic-Process-Safety/blob/b70a57c4459a45217ea7d48c29748726cf2f5435/research/probe_admission.py). Compare a fresh run with that file from the repository root.
+
+```sh
+PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py | cmp - apps/aps-demo/src/domain/admissionProbe.json
+```
+
+Select a test and open **Engineering handoff and test inputs** to save `order-timing.json`. The `gateway` field includes the recorded test and source revision. The [browser calculation](../apps/aps-demo/src/domain/orderTiming.ts) adds each offset to an illustrative expiry at 60 seconds, holds the terms constant and assumes no prior order. The `proposal` field contains those inputs and a modeled decision. Only the timing comes from the probe. A proposed hold cannot undo a recorded order. This experiment is separate from the eleven-case answer comparison and the REQ-218 teaching case.
+
+The observed allow and mock order establish an admission-time limitation in this synthetic run. The historical receipt is not relabeled as external success or as proof of a dispatch-time recheck. No frozen research path, manifest, policy, or historical fixture was changed.
 
 ## What is new in the evaluation
 

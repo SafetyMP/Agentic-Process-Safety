@@ -880,3 +880,37 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
   .dispatch-review ul { grid-template-columns: 1fr; }
   .case-opening .dispatch-link { display: block; width: fit-content; margin: 16px 0 0; }
 }
+
+.timing-link { display: block; margin-top: 16px; }
+.case-chapter > .order-timing { grid-column: 1 / -1; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.order-timing h3 { font: 500 clamp(26px, 3vw, 35px)/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 14px; }
+.order-timing p { max-width: 75ch; }
+.timing-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.timing-choices button { min-height: 44px; font-size: 15px; border-color: var(--muted); }
+.timing-choices button[aria-pressed=true] { color: var(--panel); background: var(--teal); border-color: var(--teal); }
+.timing-clock { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 28px 0 18px; }
+.timing-clock li { border-top: 2px solid var(--muted); margin: 0; padding: 14px 8px 0 0; position: relative; }
+.timing-clock li::before { content: ''; position: absolute; top: -8px; left: 0; border-radius: 50%; width: 14px; height: 14px; background: var(--bg); border: 2px solid var(--muted); }
+.timing-clock li.timing-event::before { background: var(--teal); border-color: var(--teal); }
+.timing-clock li:nth-child(2)::before { border-radius: 0; transform: rotate(45deg); }
+.timing-clock span { display: block; font-weight: 600; color: var(--teal); }
+.timing-results { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--line); }
+.timing-results > div { padding: clamp(12px, 2vw, 22px); }
+.timing-results > div + div { border-left: 1px solid var(--line); }
+.timing-results dt { font-size: 14px; color: var(--muted); }
+.timing-results dd:first-of-type { font: 500 clamp(23px, 2.4vw, 30px)/1.1 Georgia, serif; margin: 8px 0; }
+.timing-results dd + dd { font-size: 15px; margin: 0; }
+.case-story .timing-advice { background: var(--soft); padding: 16px; margin: 0; max-width: none; }
+.timing-advice strong { display: block; }
+.order-timing details { border: 0; font-size: 16px; }
+.order-timing details a { text-decoration: underline; }
+.order-timing summary { margin-bottom: 10px; }
+@media (max-width: 540px) {
+  .timing-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .timing-choices button { padding: 8px 4px; font-size: 14px; text-wrap: balance; }
+  .timing-clock { display: block; margin: 22px 0 20px 8px; }
+  .timing-clock li { padding: 0 0 12px 18px; border: 0; border-left: 2px solid var(--muted); }
+  .timing-clock li:last-child { padding-bottom: 0; }
+  .timing-clock li::before { top: 4px; left: -8px; }
+  .timing-clock span { display: inline-block; margin-left: 8px; }
+}
