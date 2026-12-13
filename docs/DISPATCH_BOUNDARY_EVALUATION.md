@@ -43,6 +43,26 @@ Against the eleven authored cases, admission-only marked three held cases eligib
 
 To compare another implementation, export one JSON array of records like `[{"id":"valid-quick","outcome":"eligible"}]`. Use the IDs and inputs emitted by the benchmark; outcome is one of `eligible`, `hold`, `reconcile`, or `already-recorded`. Map the real implementation’s observations without filling in missing cases. Call `node --experimental-strip-types research/dispatch-benchmark.ts --observed FILE.json` to score. Unobserved cases are counted separately. Bad IDs and duplicate rows fail instead of biasing the score. The shared technical demo lets reviewers inspect the two model decisions for the same inputs.
 
+## Compare two runs
+
+[Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). The original check marks an expired order eligible. Its replacement holds that order but allows a changed quote. Both have one incorrect release. The [paired scorer](../apps/aps-demo/src/domain/dispatchReview.ts) reports the individual repair and regression side by side. The examples are authored for teaching and independent of the buyer’s selected case.
+
+Use Node 22.18+ from the repository root. **Download paired review** saves the two inputs as `dispatch-runs.json`. To generate the default example locally instead, redirect the first command below to a new file. Use the second command to replay either file.
+
+```sh
+node --experimental-strip-types research/compare-dispatch.ts --example > dispatch-runs.json
+node --experimental-strip-types research/compare-dispatch.ts dispatch-runs.json
+```
+
+To compare other controls, run both against the inputs from `research/dispatch-benchmark.ts`. Replace both lists with actual normalized results. Keep the file local. Do not include supplier records, credentials or operational IDs.
+
+- Supply exactly two objects, `baseline` and `candidate`. Give each a distinct `run` label (1–64 ASCII characters, beginning with a letter or digit and continuing with letters, digits, dots, underscores or hyphens), `benchmark` equal to `aps-dispatch-boundary-v1`, and an `observed` array. Use a regular UTF-8 JSON file up to 32,000 bytes.
+- Each observation has just the suite `id` and `outcome` described above. Omit unobserved rows. An explicit `reconcile` is an observed decision. The scorer rejects unknown or repeated case IDs, extra fields, duplicate JSON keys and unsupported suite names.
+- Each report row includes the fixed input, target, both outcomes and movement. A row may be correct in both runs, repaired, newly wrong, still wrong in the same way, wrong in two different ways or unpaired. A missing observation appears as null. Coverage takes priority over a pass, even when the candidate itself is complete.
+- By default, exit 0 means a report was produced. Add `--gate` after the filename to return 2 for missing coverage or any candidate mismatch. Exit 1 means invalid input or a read failure. No result grants permission to order.
+
+The scorer trusts the operator to map runs to the right version, execute the same inputs and preserve observations. It checks labels and case IDs without authenticating the underlying execution. For independent assessment, use unseen cases and compare with your own evaluation logs. [Inspect’s sample dataframes](https://inspect.aisi.org.uk/dataframe.html) offer one way to track individual outcomes.
+
 ## What would falsify the value proposition
 
 - Run exported, held-out cases through an existing approval workflow and a locally instrumented implementation. A good provider-native approval workflow may already make every distinction and cost less to maintain. If so, integrate or publish the fixtures rather than extending APS into an approval gateway.

@@ -4,6 +4,7 @@ import type { useBearingsSelection } from '../components/useBearingsSelection.ts
 import { workspaceLink } from '../domain/workspaceLink.ts';
 import { orderWork, valueScenarios } from '../domain/orderInvestment.ts';
 import { getCase } from '../domain/cases.ts';
+import { DispatchReview } from '../components/DispatchReview.tsx';
 import { BuyerHandoff } from '../components/BuyerHandoff.tsx';
 import { OrderJourney } from '../components/OrderJourney.tsx';
 import { bearingsOrder, quoteAttempts } from '../domain/audience.ts';
@@ -21,6 +22,7 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
         <h1 id="case-opening" tabIndex={-1}>The bearings are due Thursday.</h1>
         <p className="case-brief">You buy parts for the assembly line. The supplier changed its quote while your software agent waited to send the order. A delay could stop the line. Does Finance’s approval cover the new terms?</p>
         <a className="button primary" href="#/study?section=buyer-decision-title">Review the order <span aria-hidden="true">↓</span></a>
+        <a className="dispatch-link" href="#/study?section=case-runs">Compare two test runs</a>
       </div>
       <dl className="case-order" aria-label="Purchase request">
         <div><dt>Material needed</dt><dd>24 bearings</dd></div>
@@ -79,6 +81,7 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
       <p>At the selected release time, APS checks the age of finance approval for {bearingsOrder.id}. In this model its lifetime is 60 logical seconds. Vary how long ago finance approved the request.</p>
       <ApprovalExhibit quoteAttempt={quoteAttempt} available={available} run={run} onRunChange={setRun}/>
       <a className="case-technical-link" href={workspaceLink(order)}>See how to implement the check</a>
+      <DispatchReview/>
     </section>
 
     <section className="case-chapter" aria-labelledby="case-decision">

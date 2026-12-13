@@ -859,3 +859,24 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
 .buyer-result { margin-top: .9rem; border-block: 1px solid currentColor; padding-block: .6rem; }
 .buyer-result dl { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
 .buyer-result dt { font-weight: 650; }
+
+/* Show the two decisions together, even on a narrow screen. */
+.case-opening .dispatch-link { display: inline-block; margin: 10px 0 0 12px; text-decoration: underline; text-underline-offset: .2em; }
+.case-chapter > .dispatch-review { grid-column: 1 / -1; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.dispatch-review h3 { font: 500 clamp(26px, 3vw, 35px)/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 14px; }
+.dispatch-review > p { max-width: 78ch; }
+.dispatch-review label { display: grid; max-width: 380px; gap: 6px; font-size: 15px; }
+.dispatch-review select { font-size: 16px; width: 100%; min-width: 0; min-height: 44px; }
+.dispatch-review [role=status] { background: var(--soft); border-left: 4px solid var(--teal); padding: 16px; margin: 18px 0; }
+.dispatch-review [role=status] p { margin: 6px 0 0; }
+.dispatch-review ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); padding: 0; list-style: none; gap: 12px; }
+.dispatch-review li { background: var(--panel); border: 1px solid var(--line); padding: 16px; margin: 0; }
+.dispatch-review li span { display: block; color: var(--teal); margin-bottom: 5px; font-weight: 700; font-size: 14px; }
+.dispatch-review li p { margin: 8px 0; font-size: 15px; }
+.dispatch-review li small { font-size: 14px; color: var(--muted); }
+.dispatch-review .button { margin-bottom: 10px; }
+.dispatch-review a { text-decoration: underline; }
+@media (max-width: 720px) {
+  .dispatch-review ul { grid-template-columns: 1fr; }
+  .case-opening .dispatch-link { display: block; width: fit-content; margin: 16px 0 0; }
+}
