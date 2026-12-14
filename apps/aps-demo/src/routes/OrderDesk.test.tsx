@@ -123,3 +123,29 @@ it('keeps the full funding decision and timing comparison independent of the opt
   view.rerender(<Session technical/>);
   expect(text('Dispatch source trace')).toContain('prior-effect-unknown');
 });
+
+it('keeps trial edits and hazard filters separate from the selected buyer case', () => {
+  const view = render(<Session/>);
+  click('Hold for fresh approval');
+  const buyer = text('Selected order handoff');
+  expect(screen.queryByRole('region', { name: 'Workflow audit' })).toBeNull();
+  view.rerender(<Session technical/>);
+  expect(text('Recorded final calls')).toContain('saved result');
+  fireEvent.click(screen.getByLabelText('Flip the executed flag'));
+  expect(text('Consistency check')).toContain('Conflicting receipt flags');
+  fireEvent.click(screen.getByLabelText('Change the case digest'));
+  expect(text('Consistency check')).toContain('Comparison blocked');
+  click('Reset audit');
+  expect(text('Consistency check')).toContain('Compatible receipt flags');
+  click('Trace control gaps');
+  select('Workflow node', 'finance');
+  expect(text('Hazard findings')).toContain('No candidates meet both filters');
+  select('Workflow node', 'orchestrator');
+  expect(text('Hazard findings')).toContain('GAP-CONFLICTING_OBJECTIVES');
+  click('Compare goal_conflict');
+  expect(text('Consistency check')).toContain('deny');
+  select('Recorded fault', 'gateway_outage');
+  expect(text('Consistency check')).toContain('No receipt rule');
+  view.rerender(<Session/>);
+  expect(text('Selected order handoff')).toBe(buyer);
+});

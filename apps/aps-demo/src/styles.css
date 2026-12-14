@@ -1126,3 +1126,46 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
 .aps-research-links strong { display: block; font-size: 14px; }
 .aps-research .aps-research-links a { display: inline-block; max-width: 100%; margin: 0 14px 0 0; padding-block: 6px; text-decoration: underline; font: 13px/1.4 ui-monospace, monospace; }
 @media(max-width: 670px) { .aps-research .aps-research-controls, .aps-research-links { grid-template-columns: 1fr; } }
+
+/* Technical-only audit of a recorded example, independent of buyer inputs. */
+.aps-audit, .implementation-guide > .aps-audit {
+  background:var(--panel); color:var(--text); border:1px solid var(--line); border-top:4px solid var(--teal);
+  padding:clamp(12px,2vw,22px); margin:16px 0; font-size:15px; overflow-wrap:anywhere;
+}
+.aps-audit .audit-switch, .audit-sources { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.aps-audit .audit-switch button { scroll-margin-top:12px; padding:8px 12px; font-size:14px; margin:0; }
+.aps-audit .audit-switch [aria-pressed=true] { background:var(--teal); color:var(--panel); }
+.aps-audit .audit-switch button:last-child { margin-left:auto; }
+.aps-audit p, .implementation-guide .aps-audit p { font-size:14px; line-height:1.45; margin:9px 0; }
+.aps-audit label { color:var(--text); font-size:14px; min-width:0; }
+.aps-audit select { width:100%; font-size:15px; text-overflow:ellipsis; padding:8px; }
+.audit-intro, .audit-filters, .audit-chain, .audit-columns { display:grid; gap:16px; margin-block:14px; }
+.audit-intro { grid-template-columns:minmax(225px,1fr) minmax(0,2fr); align-items:end; }
+.audit-filters, .audit-chain { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.audit-chain > div { border-left:3px solid var(--teal); padding-left:12px; }
+.audit-columns { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); }
+.aps-audit .audit-columns table { table-layout:fixed; margin-top:8px; }
+.aps-audit .audit-columns :is(td,th) { text-align:left; vertical-align:middle; position:static; padding:7px 6px; font-size:14px; }
+.aps-audit .audit-columns th:first-child { width:17%; }
+.aps-audit .audit-columns th:nth-child(2) { width:39%; }
+.aps-audit .audit-columns td span { display:block; font-size:12px; color:var(--muted); }
+.audit-check { background:var(--soft); padding:14px; }
+.aps-audit .audit-check label { flex-direction:row; min-height:36px; align-items:center; cursor:pointer; }
+.audit-check div { padding-top:8px; border-top:1px solid var(--teal); }
+.aps-audit code { font-size:13px; line-height:1.5; }
+.audit-check code { display:block; margin-top:5px; }
+.audit-findings > strong { color:var(--teal); }
+.audit-sources { gap:2px 18px; }
+.aps-audit .audit-sources a { font-size:14px; font-weight:600; line-height:1.5; padding-block:5px; text-decoration:underline; }
+@media(max-width:810px) {
+  .audit-columns, .audit-intro, .audit-chain, .audit-filters { grid-template-columns:1fr; gap:8px; }
+  .aps-audit .audit-switch button { padding:7px 8px; }
+  .aps-audit .audit-switch button:last-child { margin-left:0; }
+}
+@media(max-width:500px) {
+  .aps-audit .audit-columns :is(td,th) { padding:5px 2px; font-size:12px; }
+  .aps-audit .audit-columns th:nth-child(2) { width:35%; }
+  .aps-audit .audit-columns th:nth-child(3) { width:26%; }
+  .aps-audit .audit-columns td span { font-size:11px; }
+  .aps-audit .audit-check { padding:10px; }
+}
