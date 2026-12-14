@@ -1,3 +1,4 @@
+import { EvidenceAudit } from '../components/EvidenceAudit.tsx';
 import { ResearchExplorer } from '../components/ResearchExplorer.tsx';
 import { DispatchBoundaryLab } from '../components/DispatchBoundaryLab.tsx';
 import { ImplementationEvidence } from '../components/ImplementationEvidence.tsx';
@@ -14,6 +15,7 @@ export function Overview({ order, onTrialChange, onChange }: { order: BearingsSe
       <p>Thursday’s assembly run needs 24 bearings. Test what happens if approval expires or the supplier changes its quote while the order waits. Compare a check when the agent queues the order with a second check just before it sends.</p>
     </header>
 
+    <EvidenceAudit/>
     <ResearchExplorer/>
     <DispatchBoundaryLab/>
 
