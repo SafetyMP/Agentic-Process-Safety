@@ -4,9 +4,9 @@ import { afterEach, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { OrderDesk } from './OrderDesk.tsx';
 
-function Session() {
+function Session({ technical = false }: { technical?: boolean }) {
   const [decision, decide] = useState<string | null>(null);
-  return <OrderDesk openStudy={!!decision} decision={decision} onDecision={decide}/>;
+  return <OrderDesk technical={technical} openStudy={!!decision} decision={decision} onDecision={decide}/>;
 }
 afterEach(cleanup);
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
@@ -37,7 +37,7 @@ it('elicits a decision before advice and distinguishes the two deadlines from a 
 });
 
 it('tests a copy without overwriting the original handoff, score, stock or sponsor decision', () => {
-  render(<Session/>);
+  render(<Session technical/>);
   click('Hold for fresh approval');
   click('Recheck before sending');
   click('24 reserved');
@@ -73,4 +73,53 @@ it('ties the sponsor decision to live purchasing outcomes and keeps the SafetyMP
   expect(link.getAttribute('href')).toBe('https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md');
   expect(link.getAttribute('target')).toBe('_blank');
   expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+});
+
+it('traces the edited attempt into the model and links the separate research implementation', () => {
+  render(<Session technical/>);
+  click('Hold for fresh approval');
+  const trace = screen.getByRole('region', { name: 'Dispatch source trace' });
+  const repo = 'https://github.com/SafetyMP/Agentic-Process-Safety';
+  const links = [...trace.querySelectorAll('a')];
+  expect(links.map(a => a.getAttribute('href'))).toEqual([repo, ...[
+    'apps/aps-demo/src/domain/dispatchBoundary.ts',
+    'apps/aps-demo/src/domain/dispatchBoundary.test.ts',
+    'research/probe_admission.py',
+    'policies/v1/procurement.rego',
+    'tests/test_purchase_expiry.py',
+  ].map(path => repo + '/blob/main/' + path)]);
+  for (const link of links) {
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener noreferrer');
+  }
+  select('Dispatch quote', 'quote-A/24/revision-1');
+  select('Dispatch time', '60');
+  expect(trace.textContent).toContain('dispatchAt = 60 · expiresAt = 60');
+  expect(trace.textContent).toContain('hold → approval-expired-at-dispatch');
+  select('Prior commitment', 'unknown');
+  expect(trace.textContent).toContain('reconcile → prior-effect-unknown');
+  click('Reset technical inputs');
+  expect(trace.textContent).toContain('hold → subject-changed-before-dispatch');
+});
+
+it('keeps the full funding decision and timing comparison independent of the opt-in technical trace', () => {
+  const view = render(<Session/>);
+  click('Hold for fresh approval');
+  click('Recheck before sending');
+  click('24 reserved');
+  click('Test AI in shadow mode');
+  click('No wait');
+  expect(text('Can an approved order go out too late?')).toContain('Eligible');
+  expect(screen.queryByRole('region', { name: 'Dispatch source trace' })).toBeNull();
+  expect(screen.queryByRole('region', { name: 'Selected run' })).toBeNull();
+  expect(screen.queryByText('Engineering handoff and test inputs')).toBeNull();
+  view.rerender(<Session technical/>);
+  select('Prior commitment', 'unknown');
+  expect(text('Dispatch source trace')).toContain('prior-effect-unknown');
+  view.rerender(<Session/>);
+  expect(screen.queryByRole('region', { name: 'Recomputed decisions' })).toBeNull();
+  expect(text('Selected order handoff')).toContain('24 reserved');
+  expect(text('Should the plant delegate purchasing to AI?')).toContain('Buyers alone release orders');
+  view.rerender(<Session technical/>);
+  expect(text('Dispatch source trace')).toContain('prior-effect-unknown');
 });

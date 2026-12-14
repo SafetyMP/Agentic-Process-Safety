@@ -94,7 +94,7 @@ function PilotEstimate({ policy, stock }: { policy: Control; stock: number | nul
     <section className="desk-plan" aria-labelledby="desk-plan">
       <p className="desk-label">03 / Sponsor decision</p>
       <h2 id="desk-plan" tabIndex={-1}>Should the plant delegate purchasing to AI?</h2>
-      <p>Price a rule in your existing purchasing system (ERP) first. If it catches the same changes at lower cost, what work would an AI buyer still improve?</p>
+      <p>First price a rule in your existing purchasing system (ERP). If it catches the same changes at lower cost, what would AI add? In shadow mode, AI recommends an action while a buyer decides.</p>
       <div role="group" aria-label="Sponsor decision">
         {plans.map(([id, name]) => <button type="button" key={id} aria-pressed={plan === id} onClick={() => choose(id)}>{name}</button>)}
       </div>
@@ -112,8 +112,8 @@ function PilotEstimate({ policy, stock }: { policy: Control; stock: number | nul
   </>;
 }
 
-export function OrderDesk({ openStudy, decision, onDecision }: {
-  openStudy: boolean; decision: string | null; onDecision: (summary: string | null) => void;
+export function OrderDesk({ openStudy, decision, onDecision, technical }: {
+  technical: boolean; openStudy: boolean; decision: string | null; onDecision: (summary: string | null) => void;
 }) {
   return <article className="order-desk" data-case-opening="aps" aria-labelledby="desk-title">
     <header>
@@ -125,11 +125,11 @@ export function OrderDesk({ openStudy, decision, onDecision }: {
       <Bearing/>
     </header>
     <BuyerHandoff onDecision={onDecision}/>
-    {openStudy && <RuleStudy decision={decision}/>}
+    {openStudy && <RuleStudy decision={decision} technical={technical}/>}
   </article>;
 }
 
-function RuleStudy({ decision }: { decision: string | null }) {
+function RuleStudy({ decision, technical }: { decision: string | null; technical: boolean }) {
   const [policy, select] = useState<Control>('entry');
   const [stock, setStock] = useState<number | null>(null);
   const [index, inspect] = useState(4);
@@ -186,7 +186,7 @@ function RuleStudy({ decision }: { decision: string | null }) {
     <section className="desk-record" aria-label="Selected order" aria-live="polite" aria-atomic="true">
       <div>
         <p className="desk-label">Test order {number(index)} / {after === expected ? 'Match' : 'Mismatch'}</p>
-        <h2>{label}</h2>
+        <h2 id="desk-detail" tabIndex={-1}>{label}</h2>
         <p>Finance approved quote A for {input.expiresAt} seconds. At entry ({input.admittedAt}s) the agent saw quote {input.admissionSubject === input.approvedSubject ? 'A' : 'B'}. At release ({input.dispatchAt === null ? 'time missing' : input.dispatchAt + 's'}) the quote was {input.dispatchSubject === input.approvedSubject ? 'A' : 'B'}.
           {input.priorEffect === 'recorded' ? ' An order was already recorded.' : input.priorEffect === 'unknown' ? ' An earlier attempt has no confirmed result.' : ''}</p>
       </div>
@@ -230,7 +230,7 @@ function RuleStudy({ decision }: { decision: string | null }) {
       </section>
       <PilotEstimate policy={policy} stock={stock}/>
     </div>
-    <section className="desk-engineering" aria-labelledby="desk-evidence">
+    <section className="desk-engineering" hidden={!technical} aria-labelledby="desk-evidence">
       <p className="desk-label">04 / Technical evidence</p>
       <h2 id="desk-evidence" tabIndex={-1}>Technical workspace · Inspect the selected run</h2>
       <div className="trace-inspection" role="region" aria-label="Selected run" aria-live="polite">
@@ -246,12 +246,14 @@ function RuleStudy({ decision }: { decision: string | null }) {
         <p>{decision ? 'Separate buyer file · ' + decision : 'No initial buyer decision recorded on this direct link.'}</p>
       </div>
       <DispatchWorkbench key={index} input={input}/>
-      <h3>Compare the original 11 decisions</h3>
-      <p>Changing the order resets the stock assumption and the technical inputs.</p>
+    </section>
+    <section className="desk-comparisons" aria-labelledby="desk-comparisons">
+      <h2 id="desk-comparisons">Compare the original 11 decisions</h2>
+      <p>Choose an order to review it. Changing orders clears the reserved stock estimate{technical ? ' and technical inputs' : ''}.</p>
       <div className="run-inspector" role="group" aria-label="Compare all 11 decisions">
         {rows.map((row, i) => <button key={row.id} type="button" aria-pressed={i === index} onClick={() => {
           chooseOrder(i);
-          const heading = document.getElementById('desk-evidence');
+          const heading = document.getElementById(technical ? 'desk-evidence' : 'desk-detail');
           heading?.focus({ preventScroll: true });
           heading?.scrollIntoView?.({ block: 'start' });
         }}>
@@ -259,8 +261,10 @@ function RuleStudy({ decision }: { decision: string | null }) {
           <span>Rule · {actions[row.after!]}</span><span>Expected · {actions[row.expected]}</span>
         </button>)}
       </div>
-      <OrderTiming id="desk-clock"/>
-      <a href="#/study?section=desk-controls">Back to release rules</a>
     </section>
+    <div className="desk-timing">
+      <OrderTiming id="desk-clock" engineering={technical}/>
+      <a href="#/study?section=desk-controls">Back to release rules</a>
+    </div>
   </>;
 }

@@ -6,7 +6,7 @@ export const documents = [
   'README.md', 'AGENTS.md', '.github/CONTRIBUTING.md', '.github/CODE_OF_CONDUCT.md', '.github/SECURITY.md', '.github/SUPPORT.md',
   'docs/README.md', 'docs/history/README.md', 'docs/guides/AUDIENCE_WALKTHROUGHS.md',
   'docs/guides/BUSINESS_CASE.md', 'docs/reference/DECISION_MODELS.md', 'docs/reference/TRACEABILITY_MATRIX.md',
-  'docs/reference/PHASE2_OPERATIONS.md', 'docs/PHASE3_OPERATIONS.md', 'docs/DISPATCH_BOUNDARY_EVALUATION.md',
+  'docs/reference/PHASE2_OPERATIONS.md', 'docs/PHASE3_OPERATIONS.md', 'docs/reference/PHASE3_OPERATIONS.md', 'docs/reference/DISPATCH_BOUNDARY_EVALUATION.md',
   'docs/guides/VISION.md', 'docs/guides/USER_GUIDE.md', 'docs/maintenance/SEO.md', 'docs/assets/README.md',
   'docs/guides/DEVELOPMENT_REFERENCE.md', 'docs/reference/ARCHITECTURE.md', 'docs/reference/METHODOLOGY.md',
   'docs/reference/GOVERNANCE_ARCHITECTURE.md', 'docs/reference/THREAT_MODEL.md', 'docs/maintenance/open-source-readiness.md',

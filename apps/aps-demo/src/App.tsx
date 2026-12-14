@@ -117,7 +117,7 @@ export function App() {
     </header>
     <div className="main-shell">
       <main id="main-content" tabIndex={-1}>
-        <div hidden={!desk}><OrderDesk openStudy={openStudy} decision={decision} onDecision={reviewBuyer}/></div>
+        <div hidden={!desk}><OrderDesk technical={chapter === 'desk-evidence'} openStudy={openStudy} decision={decision} onDecision={reviewBuyer}/></div>
         <div hidden={!study || desk}><ShortStudy order={order}/></div>
         {!study && <Overview order={order} onTrialChange={chooseTrial} onChange={selection => {
           setSelection(selection);

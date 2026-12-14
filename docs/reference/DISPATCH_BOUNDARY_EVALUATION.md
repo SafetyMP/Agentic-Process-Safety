@@ -23,19 +23,19 @@ The frozen gateway samples time inside its admission transaction and evaluates t
 | Boundary control | At expiry | At expiry | Deny; no simulated order |
 | Advance logical clock after OPA | 1 second before | 1 second after | Allow; one simulated order |
 
-Reproduce from the repository root with the dependencies installed as described in the README:
+Reproduce from the repository root with the dependencies installed in the [research setup](../guides/DEVELOPMENT_REFERENCE.md#research-commands).
 
 ```sh
 PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py
 ```
 
-The [buyer timeline](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) uses [saved output](../apps/aps-demo/src/domain/admissionProbe.json) from the [pinned probe](https://github.com/SafetyMP/Agentic-Process-Safety/blob/b70a57c4459a45217ea7d48c29748726cf2f5435/research/probe_admission.py). Compare a fresh run with that file from the repository root.
+The [buyer timeline](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) uses [saved output](../../apps/aps-demo/src/domain/admissionProbe.json) from the [pinned probe](https://github.com/SafetyMP/Agentic-Process-Safety/blob/b70a57c4459a45217ea7d48c29748726cf2f5435/research/probe_admission.py). Compare a fresh run with that file from the repository root.
 
 ```sh
 PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py | cmp - apps/aps-demo/src/domain/admissionProbe.json
 ```
 
-Select a test and open **Engineering handoff and test inputs** to save `order-timing.json`. The `gateway` field includes the recorded test and source revision. The [browser calculation](../apps/aps-demo/src/domain/orderTiming.ts) adds each offset to an illustrative expiry at 60 seconds, holds the terms constant and assumes no prior order. The `proposal` field contains those inputs and a modeled decision. Only the timing comes from the probe. A proposed hold cannot undo a recorded order. This experiment is separate from the eleven-case answer comparison and the REQ-218 teaching case.
+Select a test and open **Engineering handoff and test inputs** to inspect the recorded decision, mock effect, timing and model reason in place. The [browser calculation](../../apps/aps-demo/src/domain/orderTiming.ts) adds each offset to an illustrative expiry at 60 seconds, holds the terms constant and assumes no prior order. Only the timing comes from the probe. A proposed hold cannot undo a recorded order. This experiment is separate from the eleven-case answer comparison and the REQ-218 teaching case.
 
 The observed allow and mock order establish an admission-time limitation in this synthetic run. The historical receipt is not relabeled as external success or as proof of a dispatch-time recheck. No frozen research path, manifest, policy, or historical fixture was changed.
 
@@ -53,7 +53,7 @@ To compare another implementation, export one JSON array of records like `[{"id"
 
 ## Compare two runs
 
-[Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). The original check marks an expired order eligible. Its replacement holds that order but allows a changed quote. Both have one incorrect release. The [paired scorer](../apps/aps-demo/src/domain/dispatchReview.ts) reports the individual repair and regression side by side. The examples are authored for teaching and independent of the buyer’s selected case.
+[Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). The original check marks an expired order eligible. Its replacement holds that order but allows a changed quote. Both have one incorrect release. The [paired scorer](../../apps/aps-demo/src/domain/dispatchReview.ts) reports the individual repair and regression side by side. The examples are authored for teaching and independent of the buyer’s selected case.
 
 Choose **Inspect all 11 pairs** in the browser to compare the selected results in place. For independent reproduction with Node 22.18+, generate and replay the default example from the repository root.
 

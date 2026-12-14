@@ -1,3 +1,4 @@
+import { DispatchSourceTrace } from './DispatchSourceTrace.tsx';
 import { useState } from 'react';
 import { runDispatchBenchmark } from '../domain/dispatchBoundary.ts';
 
@@ -31,6 +32,7 @@ export function DispatchBoundaryLab() {
         <dt>Check again at dispatch</dt><dd>{reason[row.recheckResult.reason] ?? row.recheckResult.status}</dd></dl>
     </div>
     <p>A modeled eligibility result does not place or confirm an order. Unknown outcomes belong with the person who can reconcile the supplier or receiving record, not an automatic retry.</p>
+    <DispatchSourceTrace attempt={row.input} result={row.recheckResult}/>
     <p>In {suite.cases.length} authored cases, admission-only marked {suite.admission.falseRelease} held cases eligible; dispatch recheck marked {suite.recheck.falseRelease}. Cases marked eligible despite unresolved evidence: {suite.admission.unresolvedRelease} and {suite.recheck.unresolvedRelease}. Valid-case holds: {suite.admission.falseHold} and {suite.recheck.falseHold}. These are fixture checks, not a benchmark against another implementation.</p>
   </section>;
 }

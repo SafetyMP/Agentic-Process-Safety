@@ -29,6 +29,8 @@ artifacts/*
 /tmp*/
 
 # Recreated from the committed OpenTelemetry hash lock.
+/research/otel-wheels/*.whl
+# Keep prior local copies out of version control after updating.
 /dependencies/otel-wheels/*.whl
 
 # Local Playwright review output is retained separately as a CI artifact.

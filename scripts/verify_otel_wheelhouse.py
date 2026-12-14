@@ -9,7 +9,7 @@ import textwrap
 import venv
 
 root = Path(__file__).resolve().parents[1]
-wheelhouse = root / 'dependencies/otel-wheels'
+wheelhouse = root / 'research/otel-wheels'
 manifest = json.loads((wheelhouse / 'manifest.json').read_text())
 expected_lock = ''
 # The 1.46.1 SDK needs only these four distributions on Python 3.11+.

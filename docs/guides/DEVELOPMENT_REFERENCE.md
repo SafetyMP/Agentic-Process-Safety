@@ -50,7 +50,7 @@ npm run typecheck
 npm run demo
 ```
 
-Use [Phase 2 operations](../reference/PHASE2_OPERATIONS.md) for policy and gateway commands, [Phase 3 operations](../PHASE3_OPERATIONS.md) for finite experiments and attested assurance, and [methodology](../reference/METHODOLOGY.md) for human review boundaries. These are research workflows, separate from the browser's illustrative comparisons. Full `scripts/verify.sh` and Phase 3 commands include broader research work; inspect their scope before running them for a documentation or presentation-only change.
+Use [Phase 2 operations](../reference/PHASE2_OPERATIONS.md) for policy and gateway commands, [Phase 3 operations](../reference/PHASE3_OPERATIONS.md) for finite experiments and attested assurance, and [methodology](../reference/METHODOLOGY.md) for human review boundaries. These are research workflows, separate from the browser's illustrative comparisons. Full `scripts/verify.sh` and Phase 3 commands include broader research work; inspect their scope before running them for a documentation or presentation-only change.
 
 ## Release and evidence maintenance
 
@@ -146,7 +146,7 @@ An auditable, deterministic HAZOP screening engine and sandbox procurement swarm
 
 Phase 2 adds an independent OPA/Rego gateway, scoped identities, policy-gated simulated adapters, atomic transaction controls, signed authorization receipts, and a human-controlled traceability/policy workflow. Start with [governance architecture](../reference/GOVERNANCE_ARCHITECTURE.md), [threat model](../reference/THREAT_MODEL.md), and [operator commands](../reference/PHASE2_OPERATIONS.md). The default demo now runs through this gateway.
 
-Phase 3 adds finite adversarial A/B/C experiments, evidence-bound detection and containment measurements, paired OPA policy enforcement ablation, real OpenTelemetry SDK export, an offline dashboard, technical reports, content-triggered regression and source-bound test execution attestation. Start with [Phase 3 operations](../PHASE3_OPERATIONS.md) for complete fresh assurance, evidence inspection and residual limits. Historical checkpoints describe earlier partial states; their missing-adapter lists are not current gaps.
+Phase 3 adds finite adversarial A/B/C experiments, evidence-bound detection and containment measurements, paired OPA policy enforcement ablation, real OpenTelemetry SDK export, an offline dashboard, technical reports, content-triggered regression and source-bound test execution attestation. Start with [Phase 3 operations](../reference/PHASE3_OPERATIONS.md) for complete fresh assurance, evidence inspection and residual limits. Historical checkpoints describe earlier partial states; their missing-adapter lists are not current gaps.
 
 The initially empty repository is now a TypeScript/Python monorepo. See [architecture](../reference/ARCHITECTURE.md) for inspection findings and component boundaries, and [methodology](../reference/METHODOLOGY.md) for guidewords, review gates, identity rules, risk conventions and limitations.
 
@@ -176,16 +176,16 @@ Outputs include 96 initially unverified findings, cascade paths, 16 curated refe
 
 ## Phase 3 verification
 
-After setup, [prepare the pinned wheels](../../dependencies/otel-wheels/README.md) before running the following commands from the repository root. The wheelhouse guide also gives a standalone SDK check for a fresh checkout.
+After setup, [prepare the pinned wheels](../../research/otel-wheels/README.md) before running the following commands from the repository root. The wheelhouse guide also gives a standalone SDK check for a fresh checkout.
 
 ```sh
-.venv/bin/python -m pip install --no-index --find-links dependencies/otel-wheels --require-hashes -r dependencies/otel-wheels/requirements.lock
+.venv/bin/python -m pip install --no-index --find-links research/otel-wheels --require-hashes -r research/otel-wheels/requirements.lock
 bash scripts/verify.sh
 bash scripts/verify-otel-wheelhouse.sh
 bash scripts/verify-phase3.sh
 ```
 
-`verify-phase3.sh` is the primary complete fresh attested assurance workflow. It prints a new `artifacts/phase3/acceptance-*` directory with logs, acceptance, report, dashboard and the run ledger. See [operations](../PHASE3_OPERATIONS.md) for prerequisites, inspection, seed controls and limitations.
+`verify-phase3.sh` is the primary complete fresh attested assurance workflow. It prints a new `artifacts/phase3/acceptance-*` directory with logs, acceptance, report, dashboard and the run ledger. See [operations](../reference/PHASE3_OPERATIONS.md) for prerequisites, inspection, seed controls and limitations.
 
 ## Human review example
 

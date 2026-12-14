@@ -25,7 +25,7 @@ Use a branch and explain the concrete problem and resulting behavior in a pull r
 | Browser app | `npm run demo:lint`, `npm run demo:typecheck`, `npm run demo:test`, `npm run demo:build`, `npm run demo:static:check` |
 | Browser interaction or presentation | The browser checks above, then `npm run demo:e2e` with the pinned Playwright browser; inspect relevant desktop/mobile screenshots |
 | Frozen data or research boundaries | `npm run demo:fixtures:check`, `npm run demo:fixtures:audit`, `npm run demo:production:check`; explain any missing raw originals |
-| Research engine, simulator or policy | Research prerequisites, `npm test`, `npm run typecheck`, `bash scripts/verify.sh`; consult [Phase 3 operations](../docs/PHASE3_OPERATIONS.md) before `bash scripts/verify-phase3.sh` |
+| Research engine, simulator or policy | Research prerequisites, `npm test`, `npm run typecheck`, `bash scripts/verify.sh`; consult [Phase 3 operations](../docs/reference/PHASE3_OPERATIONS.md) before `bash scripts/verify-phase3.sh` |
 | Release evidence or workflows | Existing predeployment/postdeployment rejection tests and the applicable source-bound verification procedure |
 
 See the [development reference](../docs/guides/DEVELOPMENT_REFERENCE.md#current-development-workflow) for browser installation. Report exact commands, failures and missing prerequisites. A passing local test is not a deployment receipt. UI changes should include safe visual evidence and checks of focus, keyboard use, responsive layouts and both themes where affected. Obtain independent review before merging substantial changes.

@@ -4,7 +4,7 @@ Agentic Process Safety (APS) starts with a job a site already does. The site mus
 
 ## Where APS fits
 
-The [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) provides interruption and resumption for human approval. [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) provides a general evaluation framework. APS offers a procurement-specific test that teams can reuse alongside such tools. The [release simulator](USER_GUIDE.md) keeps order inputs fixed, compares early approval with a second check, and accounts separately for missing evidence, valid orders delayed and unresolved earlier purchases. Its [scorer](../DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) accepts paired outcomes from other implementations. No integration or comparative performance advantage is implied.
+The [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) provides interruption and resumption for human approval. [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) provides a general evaluation framework. APS offers a procurement-specific test that teams can reuse alongside such tools. The [release simulator](USER_GUIDE.md) keeps order inputs fixed, compares early approval with a second check, and accounts separately for missing evidence, valid orders delayed and unresolved earlier purchases. Its [scorer](../reference/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) accepts paired outcomes from other implementations. No integration or comparative performance advantage is implied.
 
 ## One case, one recommendation
 
