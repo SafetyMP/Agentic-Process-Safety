@@ -1,9 +1,9 @@
-import { bearingsOrder } from '../domain/audience.ts';
-import type { BearingsSelection } from '../domain/workspaceLink.ts';
+import { bearingsOrder, quoteAttempts } from '../domain/audience.ts';
+import { timingRuns, type BearingsSelection } from '../domain/workspaceLink.ts';
 
 const rule = 'deny contains "approval_invalid" if { input.action == "purchase_mock"; not input.approval_ok }';
 
-export function SelectedPurchaseTrace({ order, sourceRoot }: { order: BearingsSelection; sourceRoot: string }) {
+export function SelectedPurchaseTrace({ order, sourceRoot, onChange }: { onChange: (selection: BearingsSelection) => void; order: BearingsSelection; sourceRoot: string }) {
   const { run, quoteAttempt, available } = order;
   const result = run.results.C;
   const freshness = result.checks.find(check => check.rule === 'Approval freshness')!;
@@ -24,7 +24,27 @@ export function SelectedPurchaseTrace({ order, sourceRoot }: { order: BearingsSe
     <h2 id="selected-trace-title">Trace {bearingsOrder.id} through APS</h2>
     <p><strong>{result.executed ? 'Released' : 'Held'} at {quoteAttempt.time}.</strong> The buyer needs {bearingsOrder.quantity} bearings for {bearingsOrder.needBy}.
       {' '}{bearingsOrder.quote} is {quoteAttempt.current ? 'current' : 'expired'}. {available === null ? 'Thursday stock is unknown.' : `The selected Thursday record shows ${available} of ${bearingsOrder.quantity} available.`}
-      {' '}The buyer verifies supplier terms and stock separately. <a href="#/study?section=case-evidence">Change the release timing</a></p>
+      {' '}The buyer verifies supplier terms and stock separately.</p>
+    <details className="trace-options">
+      <summary>Change the release timing</summary>
+      <div>
+        <label>Approval age
+          <select value={run.id} onChange={event => onChange({ ...order, run: timingRuns.find(item => item.id === event.target.value)! })}>
+            {timingRuns.map(item => <option key={item.id} value={item.id}>{item.request.approvalAge} seconds</option>)}
+          </select>
+        </label>
+        <label>Quote time
+          <select value={quoteAttempt.clock} onChange={event => onChange({ ...order, quoteAttempt: quoteAttempts.find(item => item.clock === event.target.value)! })}>
+            {quoteAttempts.map(item => <option key={item.clock} value={item.clock}>{item.time}</option>)}
+          </select>
+        </label>
+        <label>Thursday stock
+          <select value={available ?? 'unknown'} onChange={event => onChange({ ...order, available: event.target.value === 'unknown' ? null : Number(event.target.value) })}>
+            <option value="unknown">Unknown</option><option value="0">No bearings</option><option value="24">24 bearings</option>
+          </select>
+        </label>
+      </div>
+    </details>
     <ol className="purchase-stages" aria-label="Selected purchase trace">
       <li>
         <h3>Request</h3>

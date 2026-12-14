@@ -1,6 +1,6 @@
 # APS vision and research questions
 
-Agentic Process Safety (APS) starts with a job a site already does. The site must get the right parts to the assembly line by their need date and buy them under current authority. The bearings case follows the buyer-led process from a request for material to receipt. Readers then examine what a purchasing agent inherits from earlier handoffs, what can change while it waits, and how to find out whether the site has a problem worth addressing. [Read the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
+Agentic Process Safety (APS) starts with a job a site already does. The site must get the right parts to the assembly line by their need date and buy them under current authority. The bearings case follows the buyer-led process from a request for material to receipt. Readers then examine what a purchasing agent inherits from earlier handoffs, what can change while it waits, and how to find out whether the site has a problem worth addressing. [Read the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-order)
 
 ## Where APS fits
 
@@ -8,7 +8,7 @@ The [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/blob/main
 
 ## One case, one recommendation
 
-Change the time at release and observe the effect of checking approval. Change the minutes saved and see when a proposed agent could cover its first-year costs. The same question closes the case for every reader. Would you keep the current process, add an approval rule or run a shadow pilot? The three alternatives carry different costs and leave different questions for the site to answer. [Investment assumptions and sources](BUSINESS_CASE.md) · [Discussion prompts](AUDIENCE_WALKTHROUGHS.md)
+Change the rule and compare dispatch against the original approval on the same orders. Check whether the planner has enough stock, vary the assumed hold rate and see when a proposed agent could cover its first-year costs. The same question closes the case for every reader. Would you keep the current process, add an approval rule or run a shadow pilot? The three alternatives carry different costs and leave different questions for the site to answer. [Sponsor decision](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-plan) · [Investment assumptions and sources](BUSINESS_CASE.md) · [Discussion prompts](AUDIENCE_WALKTHROUGHS.md)
 
 ## Where the research begins
 

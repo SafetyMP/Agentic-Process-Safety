@@ -1,5 +1,9 @@
 # Discuss the purchasing case
 
+Start in the [simulator](https://safetymp.github.io/Agentic-Process-Safety/). Compare the entry check and dispatch recheck on order 05. Ask who handles changed terms, who can confirm the bearings are available and what evidence would justify funding an agent over the same check in the existing purchasing system.
+
+## Extended teaching case
+
 Use the same decision in a team meeting or a class. Before showing the timing exhibit, ask the group to explain how the site normally gets the parts and what could go wrong during the wait. [Explore the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
 
 1. **Establish the problem.** A request for 24 bearings is waiting. What did finance authorize? What does the assembly planner still need to know? Which records could show that a late handoff caused a missed need date?

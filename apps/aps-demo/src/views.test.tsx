@@ -225,7 +225,7 @@ describe('public routes and retained evidence components', () => {
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Implement the purchase check');
       expect(window.location.hash).toBe('#/overview?age=60&quote=13%3A55&stock=unknown&trial=15');
       expect(screen.queryByRole('button', { name: 'Run comparison' })).toBeNull();
-      expect(screen.getByRole('link', { name: 'Return to case' })).toBeTruthy();
+      expect(screen.getByRole('link', { name: 'Back to simulator' })).toBeTruthy();
     }
   });
   it('keeps exact browser labels usable for malformed hazard links and filters', () => {

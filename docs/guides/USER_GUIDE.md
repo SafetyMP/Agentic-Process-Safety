@@ -10,7 +10,17 @@
 
 **Download modeled runs** exports the entry rule and selected rule in the [paired comparison format](../DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs). Both use the browser model. The mix deliberately tests exceptions and provides no estimate of real order volumes or savings.
 
-## Follow one order through the plant
+## Decide whether to delegate
+
+Keep your release rule and inspect a numbered order. The [buyer handoff](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-order) separates purchasing authority from physical availability. Set the reserved stock to 0 or 24. Changing orders resets that hypothetical stock record. The buyer owns exceptions, Finance approves changed terms and Planning checks coverage for Thursday.
+
+In the [pilot estimate](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-pilot), vary the assumed site hold rate independently of the eleven edge cases. The example breaks even at 50% held. Choose a [sponsor decision](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-plan), then change the rule, stock or hold rate to check the recommendation. In a shadow pilot, buyers keep release authority.
+
+[Technical evidence](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) pairs a replayable model export with a separate gateway experiment. Switch from **No wait** to **Wait 2 sec**. A mock order went through as the approval expired. The proposed check would have held it. The links here focus sections and start with default examples when opened in a new tab. The simulator does not save your choices on reload.
+
+## Earlier teaching case and bookmarks
+
+Earlier links to REQ-218 continue to open the corresponding lesson. Use **Back to simulator** to return directly to the purchasing simulation. The following sections describe the extended lesson.
 
 Requisition **REQ-218** calls for 24 bearings by Thursday at 08:00. Follow the planner, buyer and finance approver as they establish the need, supplier terms and spending authority. Then examine what happens when someone else releases the order later. [Open the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
 
@@ -38,7 +48,7 @@ The final decision recalls the order outcome, finance approval age, quotation, T
 
 ## For IT implementation
 
-The workspace opens at **Trace REQ-218 through APS** with the approval age, quote time and Thursday stock record selected in the case. Follow the modeled purchase request, the freshness check and the unsigned receipt excerpt. At 59 seconds the adapter creates one illustrative order and records 300 simulated spend units. At 60 or 61 seconds the check denies the purchase and spend stays at zero. **Change the release timing** takes you back to try another age.
+The [technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview) begins with the dispatch benchmark. Its separate **Trace REQ-218 through APS** example uses the timing, quote and stock from the extended lesson or a copied technical link. The simulator’s stock choice applies only to its selected test. Follow the modeled purchase request, the freshness check and the unsigned receipt excerpt. At 59 seconds the adapter creates one illustrative order and records 300 simulated spend units. At 60 or 61 seconds the check denies the purchase and spend stays at zero. Expand **Change the release timing** to adjust age, quote and stock in place. **Back to simulator** returns to the business decision.
 
 Under **Inspect the recorded purchase calls**, switch between **B · Trial 14** and **C · Trial 15**. The table keeps the selected browser case beside each trial’s recorded approval age, decision and adapter execution. Both trials used an approval age of 61 seconds. The record details identify their shared case digest and each trial’s record hash. The published trial data omit raw signed receipts.
 

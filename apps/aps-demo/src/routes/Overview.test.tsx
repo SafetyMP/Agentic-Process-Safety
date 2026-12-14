@@ -11,7 +11,8 @@ import { quoteAttempts } from '../domain/audience.ts';
 
 function TrialView({ order = defaultWorkspace }: { order?: BearingsSelection }) {
   const [trial, setTrial] = useState(order.trial);
-  return <Overview order={{ ...order, trial }} onTrialChange={setTrial}/>;
+  const [changed, setChanged] = useState<BearingsSelection>();
+  return <Overview order={{ ...(changed ?? order), trial }} onTrialChange={setTrial} onChange={setChanged}/>;
 }
 
 afterEach(cleanup);

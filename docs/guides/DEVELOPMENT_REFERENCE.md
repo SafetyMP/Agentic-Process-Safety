@@ -11,7 +11,7 @@ npm ci
 npm run demo:dev
 ```
 
-Open the Vite URL at `/` or `#/study` for the purchasing rule simulator. Use `#/study?section=case-opening` to follow the bearings order. The compact implementation workspace at `#/overview` links to the research gateway, policy and verification sources. The browser app runs locally and makes no calls to the research gateway, OPA or a procurement service. [Browser model](../../apps/aps-demo/src/domain/README.md)
+Open the Vite URL at `/` or `#/study` for the purchasing rule simulator. Use `#/study?section=desk-order`, `desk-pilot`, `desk-plan` or `desk-evidence` for simulator sections. Earlier lesson bookmarks remain available. The compact implementation workspace at `#/overview` links to the research gateway, policy and verification sources. The browser app runs locally and makes no calls to the research gateway, OPA or a procurement service. [Browser model](../../apps/aps-demo/src/domain/README.md)
 
 Run the checks appropriate to frontend changes:
 

@@ -113,8 +113,55 @@ try {
         await capture('case-mobile-dark', null, true);
         await theme.selectOption('light');
       }
-      await link('Follow the bearings order').press('Enter');
+      // Keep every business decision on the same page and preserve it on return.
+      const buyer = page.getByRole('region', { name: 'Will Thursday’s line have parts?' });
+      const estimate = page.getByRole('region', { name: 'Would an agent pay for itself?' });
+      const plan = page.getByRole('region', { name: 'Should the plant delegate purchasing to AI?' });
+      await expect(page.locator('.order-desk a[href*="section=case-"]')).toHaveCount(0);
+      await button('0 reserved').press('Enter');
+      await expect(buyer).toContainText('24 bearings short');
+      await button('24 reserved').click();
+      await expect(buyer).toContainText('All 24 bearings covered');
+      await button('100% held').click();
+      await expect(estimate).toContainText('$2,400 shortfall');
+      await button('Keep buyers in charge').click();
+      await expect(plan).toContainText('Measure the current process');
+      await button('Add an ERP rule').click();
+      await expect(plan).toContainText('Price the rule separately');
+      await button('Test AI in shadow mode').click();
+      await expect(plan).toContainText('do not exceed costs');
+      await expect(plan).toContainText('Entry checks miss three invalid orders');
+      await button('0% held').click();
+      await expect(estimate).toContainText('$2,400 above cost');
+      await expect(plan).toContainText('Test the assumed surplus');
+      await button('Recheck before sending').click();
+      await expect(plan).toContainText('Rechecking matches all 11');
+      await expect(plan).toContainText('verify allocation');
+      await page.getByRole('button', { name: /^Order 09,/ }).click();
+      await expect(buyer).toContainText('Supply unconfirmed');
+      const timing = page.getByRole('region', { name: 'Can an approved order go out too late?' });
+      await button('No wait').click();
+      await expect(timing).toContainText('Eligible');
+      await button('Wait 2 sec').click();
+      await expect(timing).toContainText('Expired during the wait');
+      await expect(page).toHaveURL(site + hash);
+      await fitsViewport(page);
+      await link('Technical workspace').click();
+      await expect(heading('Implement the purchase check')).toBeVisible();
+      await expect(page.locator('.implementation-guide a[href*="section=case-"]')).toHaveCount(0);
+      await link('Back to simulator').click();
+      await expect(button('Recheck before sending')).toHaveAttribute('aria-pressed', 'true');
+      await expect(plan).toContainText('Test the assumed surplus');
+      for (const id of ['desk-order', 'desk-pilot', 'desk-plan', 'desk-evidence']) {
+        await page.goto(site + '#/study?section=' + id);
+        await expect(page.locator('#' + id)).toBeFocused();
+        await expect(heading('Which orders can the agent send?')).toBeVisible();
+      }
+      await page.goto(site + '#/study?section=case-opening');
       await expect(heading('The bearings are due Thursday.')).toBeFocused();
+      await link('Back to simulator').click();
+      await expect(heading('Which orders can the agent send?')).toBeVisible();
+      await page.reload();
     }
     await page.setViewportSize({ width: 1440, height: 960 });
   });
@@ -488,7 +535,7 @@ try {
   await check('chapter-return', async () => {
     // Compare both sides of expiry against the same frozen 61-second purchase.
     for (const age of [59, 61]) {
-      await selectedTrace.getByRole('link', { name: 'Change the release timing' }).click();
+      await link('Return to case').click();
       await expect(heading('One second changes the order')).toBeFocused();
       await button(age + ' seconds').click();
       await link('See how to implement the check').click();
@@ -530,23 +577,26 @@ try {
       await expect(reopened.getByRole('button', { name: 'B · Trial 14' })).toHaveAttribute('aria-pressed', 'true');
       await reopened.getByRole('button', { name: 'Copy comparison link' }).click();
       await expect(reopened.locator('html')).toHaveAttribute('data-copied-url', sharedUrl);
-      await reopened.getByRole('link', { name: 'Change the release timing' }).click();
-      const returnLink = reopened.getByRole('link', { name: 'See how to implement the check' });
-      await expect(returnLink).toHaveAttribute('href', new URL(sharedUrl).hash);
-      await reopened.getByRole('button', { name: '61 seconds' }).click();
-      await reopened.getByRole('button', { name: 'Tuesday 13:55' }).click();
-      await reopened.getByRole('button', { name: '24 bearings available', exact: true }).click();
+      const trace = traceOn(reopened);
+      await trace.getByText('Change the release timing', { exact: true }).click();
+      await expect(reopened).toHaveURL(sharedUrl);
+      await trace.getByLabel('Approval age').selectOption({ label: '61 seconds' });
+      await trace.getByLabel('Quote time').selectOption('13:55');
+      await trace.getByLabel('Thursday stock').selectOption('24');
       const heldHash = workspaceHash(61, '13:55', 24, 14);
-      await expect(returnLink).toHaveAttribute('href', heldHash);
-      await returnLink.click();
+      await expect(reopened).toHaveURL(site + heldHash);
       await reopened.reload();
       await expect(reopened).toHaveURL(site + heldHash);
       await expect(traceOn(reopened)).toContainText(/Q-82.{0,20}current/i);
       await expect(traceOn(reopened)).toContainText('24 of 24');
       await verifyTrialComparison(14, 61, reopened);
+      await reopened.getByRole('link', { name: 'Back to simulator' }).click();
+      await expect(reopened.getByRole('heading', { name: 'Which orders can the agent send?' })).toBeVisible();
       await reopened.goBack();
-      await expect(reopened.getByRole('heading', { name: 'One second changes the order' })).toBeVisible();
+      await expect(reopened).toHaveURL(site + heldHash);
       await reopened.goForward();
+      await expect(reopened.getByRole('heading', { name: 'Which orders can the agent send?' })).toBeVisible();
+      await reopened.goBack();
       await expect(reopened).toHaveURL(site + heldHash);
       await verifyTrialComparison(14, 61, reopened);
     } finally {

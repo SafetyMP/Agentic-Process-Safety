@@ -29,7 +29,7 @@ Reproduce from the repository root with the dependencies installed as described 
 PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py
 ```
 
-The [buyer timeline](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-timing) uses [saved output](../apps/aps-demo/src/domain/admissionProbe.json) from the [pinned probe](https://github.com/SafetyMP/Agentic-Process-Safety/blob/b70a57c4459a45217ea7d48c29748726cf2f5435/research/probe_admission.py). Compare a fresh run with that file from the repository root.
+The [buyer timeline](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) uses [saved output](../apps/aps-demo/src/domain/admissionProbe.json) from the [pinned probe](https://github.com/SafetyMP/Agentic-Process-Safety/blob/b70a57c4459a45217ea7d48c29748726cf2f5435/research/probe_admission.py). Compare a fresh run with that file from the repository root.
 
 ```sh
 PYTHONPATH=packages/engine:packages/governance .venv/bin/python research/probe_admission.py | cmp - apps/aps-demo/src/domain/admissionProbe.json
