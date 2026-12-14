@@ -15,25 +15,45 @@ const advice = {
   'already-recorded': 'An earlier order is on file. Track that order with the supplier instead of sending a duplicate.',
 };
 const findings = {
-  entry: 'The agent could commit to a different quote or act too late. Try checking the order again before sending.',
+  entry: 'Three orders could lock in new terms or go out after approval expires. Try a second check before the agent sends them.',
   dispatch: 'This check stops three invalid orders and keeps both valid orders moving. Buyers can test it before delegating purchases.',
   stop: 'Both valid orders now wait. A blanket hold also misses three investigations and one earlier order.',
 };
 const number = (index: number) => String(index + 1).padStart(2, '0');
 
 function Bearing() {
-  return <svg viewBox="0 0 240 176" aria-hidden="true" className="bearing-print" fill="none" stroke="currentColor">
-    <g transform="translate(105 88)">
-      {[74, 69, 63, 38, 33, 28].map(r => <circle key={r} r={r} strokeWidth={r === 74 || r === 28 ? 2 : 1}/>)}
+  return <svg viewBox="0 0 400 218" aria-hidden="true" className="bearing-print" fill="none" stroke="currentColor">
+    <defs>
+      <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M16 0H0V16" strokeOpacity=".24"/>
+      </pattern>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0V5" strokeWidth="1.6"/>
+      </pattern>
+    </defs>
+    <path d="M0 0H400V218H0Z" fill="url(#grid)"/>
+    <g transform="translate(115 109) scale(1.2)">
+      <path d="M-74 0a74 74 0 1 0 148 0a74 74 0 1 0 -148 0M-63 0a63 63 0 1 0 126 0a63 63 0 1 0 -126 0" fill="url(#hatch)" fillRule="evenodd"/>
+      {[74, 63, 38, 33, 28].map(r => <circle key={r} r={r} strokeWidth={r === 74 || r === 28 ? 1.6 : 1}/>)}
       <circle r="50.5" strokeDasharray="2 4"/>
       {Array.from({ length: 12 }, (_, i) => <g key={i} transform={'rotate(' + i * 30 + ') translate(0 -50.5)'}>
-        <circle r="12.5" strokeWidth="1.5" fill="var(--bg)"/><path d="M-8 2 A8 8 0 0 1 2 -8" />
+        <circle r="12.5" strokeWidth="1.5" fill="var(--blueprint)"/><path d="M-8 2 A8 8 0 0 1 2 -8" />
       </g>)}
-      <path d="M-95 0H95 M0 -87V87" strokeDasharray="12 3 2 3"/>
-      <path d="M36 -36L81 -72H127 M50 50L76 76H127" />
-      <circle cx="36" cy="-36" r="3" fill="currentColor"/><circle cx="50" cy="50" r="3" fill="currentColor"/>
+      <path d="M-88 0H88 M0 -85V85" strokeDasharray="12 3 2 3"/>
+      <path d="M48 -48L73 -73H125 M0 0L78 78H125" />
+      <circle cx="48" cy="-48" r="3" fill="currentColor"/><circle r="3" fill="currentColor"/>
     </g>
-    <text x="190" y="11" stroke="none" fill="currentColor" fontFamily="monospace" fontSize="12">24 PCS</text>
+    <g transform="translate(263 49)">
+      <path d="M0 0H94V120H0Z M0 40H94 M0 80H94" fill="var(--blueprint)"/>
+      <g fill="currentColor" stroke="none" fontFamily="Menlo, Consolas, monospace">
+        <g fontSize="10" letterSpacing="1.5"><text x="10" y="14">PART</text><text x="10" y="54">QUANTITY</text><text x="10" y="94">DUE</text></g>
+        <g fontSize="15" fontWeight="bold"><text x="10" y="31">BEARING</text><text x="10" y="71">24 PCS</text><text x="10" y="111">THU 08:00</text></g>
+      </g>
+    </g>
+    <g stroke="none" fill="currentColor" fontFamily="Menlo, Consolas, monospace" fontSize="12" letterSpacing="1">
+      <text x="274" y="26">OUTER RACE</text><text x="274" y="202">BORE</text>
+    </g>
+    <path d="M8 18V8H18 M382 8H392V18 M392 200V210H382 M8 200V210H18" />
   </svg>;
 }
 
@@ -47,7 +67,7 @@ export function OrderDesk() {
       <div>
         <p className="desk-label">North assembly / Purchasing simulation</p>
         <h1 id="desk-title">Which orders can the agent send?</h1>
-        <p>You lead purchasing. The line needs 24 bearings by Thursday. An AI agent could save time, but the supplier revised its quote after Finance signed off. Which rule protects the budget without delaying assembly?</p>
+        <p>You lead purchasing. The line needs <strong>24 bearings by Thursday.</strong> The supplier changed its quote after Finance signed off. If your AI agent sends the order, you could owe a higher price. If it waits, assembly could stop.</p>
       </div>
       <Bearing/>
     </header>

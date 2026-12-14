@@ -59,13 +59,13 @@ function verifyPage(html, page) {
   assert.match(html, /<link rel="sitemap" type="application\/xml" href="\.\/sitemap.xml">/);
   assert.match(html, /<link rel="image_src" href="\.\/social-preview\.jpg">/);
   for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
-    assert.ok(html.includes(`<meta ${attribute} content="${canonical}social-preview.jpg?v=order-desk">`), 'Inconsistent local social image');
+    assert.ok(html.includes(`<meta ${attribute} content="${canonical}social-preview.jpg?v=blueprint">`), 'Inconsistent local social image');
   }
   assert.ok(html.includes('<meta property="og:image:width" content="1440">'), 'Incorrect preview width');
   assert.ok(html.includes('<meta property="og:image:height" content="960">'), 'Incorrect preview height');
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   for (const attribute of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
-    assert.ok(html.includes(`<meta ${attribute} content="The purchasing simulator compares release rules on 11 synthetic orders. Checking only at entry allows three invalid orders.">`), 'Missing truthful image alternative');
+    assert.ok(html.includes(`<meta ${attribute} content="A bearing blueprint accompanies the purchasing simulator. Checking only at entry allows three invalid orders among 11 test cases.">`), 'Missing truthful image alternative');
   }
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(json, 'Missing structured data');
