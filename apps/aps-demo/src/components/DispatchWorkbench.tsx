@@ -1,3 +1,4 @@
+import { DispatchSourceTrace } from './DispatchSourceTrace.tsx';
 import { useState } from 'react';
 import { evaluateDispatch, type Attempt } from '../domain/dispatchBoundary.ts';
 
@@ -51,6 +52,7 @@ export function DispatchWorkbench({ input }: { input: Attempt }) {
       </dl>
       <p>{guidance[check.status]}</p>
     </div>
+    <DispatchSourceTrace attempt={test} result={check}/>
     <button type="button" onClick={() => change(input)}>Reset technical inputs</button>
     <a href="#/study?section=desk-order">Back to buyer note</a>
   </section>;

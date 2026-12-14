@@ -1095,3 +1095,15 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
 @media (max-width:350px) { .desk-edition .case-masthead .brand small { display: none; } }
 
 .desk-plan .case-source a { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding-block: 8px; }
+
+.dispatch-source { margin-block: 18px 6px; border-block: 1px solid var(--line); padding-block: 10px; overflow-wrap: anywhere; }
+.dispatch-source-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
+.dispatch-source .dispatch-source-title h3 { margin: 0; font-size: 18px; }
+.dispatch-source-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-top: 8px; }
+.dispatch-source-grid > div { border-left: 3px solid var(--teal); padding-left: 14px; }
+.dispatch-source-grid > div + div { border-color: var(--muted); }
+.dispatch-source .dispatch-source-grid p { font-size: 14px; line-height: 1.5; margin: 6px 0; }
+.dispatch-source code { font-size: 13px; }
+.dispatch-source-call { padding: 9px 12px; background: var(--hover); }
+.dispatch-source .dispatch-source-grid a, .dispatch-source .dispatch-source-title a { display: inline-block; margin: 0 15px 0 0; padding-block: 8px; font: 600 14px/1.45 ui-monospace, monospace; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) { .dispatch-source-grid { grid-template-columns: 1fr; } }

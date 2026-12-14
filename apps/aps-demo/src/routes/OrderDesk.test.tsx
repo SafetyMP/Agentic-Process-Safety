@@ -74,3 +74,30 @@ it('ties the sponsor decision to live purchasing outcomes and keeps the SafetyMP
   expect(link.getAttribute('target')).toBe('_blank');
   expect(link.getAttribute('rel')).toBe('noopener noreferrer');
 });
+
+it('traces the edited attempt into the model and links the separate research implementation', () => {
+  render(<Session/>);
+  click('Hold for fresh approval');
+  const trace = screen.getByRole('region', { name: 'Dispatch source trace' });
+  const repo = 'https://github.com/SafetyMP/Agentic-Process-Safety';
+  const links = [...trace.querySelectorAll('a')];
+  expect(links.map(a => a.getAttribute('href'))).toEqual([repo, ...[
+    'apps/aps-demo/src/domain/dispatchBoundary.ts',
+    'apps/aps-demo/src/domain/dispatchBoundary.test.ts',
+    'research/probe_admission.py',
+    'policies/v1/procurement.rego',
+    'tests/test_purchase_expiry.py',
+  ].map(path => repo + '/blob/main/' + path)]);
+  for (const link of links) {
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toBe('noopener noreferrer');
+  }
+  select('Dispatch quote', 'quote-A/24/revision-1');
+  select('Dispatch time', '60');
+  expect(trace.textContent).toContain('dispatchAt = 60 · expiresAt = 60');
+  expect(trace.textContent).toContain('hold → approval-expired-at-dispatch');
+  select('Prior commitment', 'unknown');
+  expect(trace.textContent).toContain('reconcile → prior-effect-unknown');
+  click('Reset technical inputs');
+  expect(trace.textContent).toContain('hold → subject-changed-before-dispatch');
+});
