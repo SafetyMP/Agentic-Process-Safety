@@ -35,7 +35,7 @@ PLAYWRIGHT_BROWSERS_PATH=.harness/playwright TMPDIR="$PWD/.harness/tmp" npx play
 APS_BROWSER=chromium PLAYWRIGHT_BROWSERS_PATH=.harness/playwright npm run demo:e2e
 ```
 
-The browser checks exercise the modeled release rules, exported runs, approval age, financial assumptions, recommendation choices and the IT workspace. Inspect results on desktop and mobile and test the controls by keyboard. Browser installation and launch may need host permissions. Run `npm run demo:preview` to inspect a production build at the printed local address.
+The browser checks exercise the modeled release rules, inline decisions and editable technical inputs, approval age, financial assumptions, recommendation choices and the IT workspace. Inspect results on desktop and mobile and test the controls by keyboard. Browser installation and launch may need host permissions. Run `npm run demo:preview` to inspect a production build at the printed local address.
 
 ## Research commands
 

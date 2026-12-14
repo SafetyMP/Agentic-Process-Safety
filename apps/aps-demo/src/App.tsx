@@ -6,7 +6,7 @@ import { ShortStudy } from './routes/ShortStudy.tsx';
 import { useBearingsSelection } from './components/useBearingsSelection.ts';
 import { defaultWorkspace, readWorkspace, workspaceLink } from './domain/workspaceLink.ts';
 
-const deskSections = new Set(['desk-order', 'desk-pilot', 'desk-plan', 'desk-evidence']);
+const deskSections = new Set(['desk-controls', 'desk-order', 'desk-pilot', 'desk-plan', 'desk-evidence']);
 const formerPerspectiveSections = new Set(['case-roles', 'case-executive', 'case-manager', 'case-educator']);
 
 function caseLink(section?: string) {
@@ -34,10 +34,19 @@ export function App() {
   const [location, setLocation] = useState(locationState);
   const order = useBearingsSelection(location.workspace);
   const { setSelection } = order;
+  const [decision, setDecision] = useState<string | null>(null);
   const [theme, setTheme] = useState<Theme>(storedTheme);
   const lastChapter = useRef<string | undefined>(window.history.state?.apsChapter);
   const { study, chapter } = location;
   const desk = study && (!chapter || deskSections.has(chapter));
+  const openStudy = !!decision || (!!chapter && deskSections.has(chapter));
+  function reviewBuyer(summary: string | null) {
+    setDecision(summary);
+    if (!summary && chapter && deskSections.has(chapter)) {
+      window.history.replaceState(window.history.state, '', '#/study');
+      setLocation(locationState());
+    }
+  }
   useEffect(() => {
     const changed = () => {
       const next = locationState();
@@ -99,7 +108,8 @@ export function App() {
       <div>{brand}
         <nav aria-label="Main navigation">
           {!desk && <a href="#/study">Back to simulator</a>}
-          {study && <a href={workspaceLink(order)}>Technical workspace</a>}
+          {desk && <a href="#/study?section=desk-evidence">Technical workspace</a>}
+          {study && !desk && <a href={workspaceLink(order)}>Technical workspace</a>}
           {!study && lastChapter.current && <a href={caseLink(lastChapter.current)}>Return to case</a>}
         </nav>
         {themePicker}
@@ -107,7 +117,7 @@ export function App() {
     </header>
     <div className="main-shell">
       <main id="main-content" tabIndex={-1}>
-        <div hidden={!desk}><OrderDesk/></div>
+        <div hidden={!desk}><OrderDesk openStudy={openStudy} decision={decision} onDecision={reviewBuyer}/></div>
         <div hidden={!study || desk}><ShortStudy order={order}/></div>
         {!study && <Overview order={order} onTrialChange={chooseTrial} onChange={selection => {
           setSelection(selection);

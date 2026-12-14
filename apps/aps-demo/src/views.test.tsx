@@ -198,7 +198,7 @@ describe('paired case investigation', () => {
     const original = snapshot().selectedRun!;
     fireEvent.change(screen.getByLabelText('Reason for this recommendation'), { target: { value: 'Preserve this reasoning across explicit save/load.' } });
     expect(localStorage.length).toBe(0);
-    fireEvent.click(screen.getByText('Keep or export this discussion', { exact: true }));
+    fireEvent.click(screen.getByText('Review this discussion', { exact: true }));
     fireEvent.click(screen.getByRole('button', { name: 'Save in this browser' }));
     expect(localStorage.length).toBe(1);
     fireEvent.click(screen.getByRole('button', { name: 'Clear current session' }));

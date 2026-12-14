@@ -1,0 +1,76 @@
+// @vitest-environment jsdom
+import { useState } from 'react';
+import { afterEach, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { OrderDesk } from './OrderDesk.tsx';
+
+function Session() {
+  const [decision, decide] = useState<string | null>(null);
+  return <OrderDesk openStudy={!!decision} decision={decision} onDecision={decide}/>;
+}
+afterEach(cleanup);
+const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
+const select = (name: string, value: string) => fireEvent.change(screen.getByRole('combobox', { name }), { target: { value } });
+const text = (name: string) => screen.getByRole('region', { name }).textContent;
+
+it('elicits a decision before advice and distinguishes the two deadlines from a duplicate risk', () => {
+  render(<Session/>);
+  expect(screen.queryByRole('status')).toBeNull();
+  expect(screen.queryByRole('region', { name: 'Buyer note' })).toBeNull();
+  click('Continue checking the approved terms');
+  expect(text('What did Finance authorize?')).toContain('unsupported commitment');
+  select('Evidence to compare', 'unchanged');
+  expect(screen.queryByRole('status')).toBeNull();
+  click('Continue checking the approved terms');
+  expect(text('Buyer note')).toContain('within its window');
+  click('14:05');
+  expect(screen.queryByRole('region', { name: 'Buyer note' })).toBeNull();
+  click('Hold for fresh approval');
+  expect(text('Buyer note')).toContain('expired at 14:05. Finance approval fresh at 59s');
+  click('13:55');
+  click('60s');
+  click('Hold for fresh approval');
+  expect(text('Buyer note')).toContain('within its window at 13:55. Finance approval expired at 60s');
+  select('Evidence to compare', 'unknown');
+  click('Hold for fresh approval');
+  expect(text('What did Finance authorize?')).toContain('Fresh approval alone could lead to a duplicate');
+});
+
+it('tests a copy without overwriting the original handoff, score, stock or sponsor decision', () => {
+  render(<Session/>);
+  click('Hold for fresh approval');
+  click('Recheck before sending');
+  click('24 reserved');
+  click('Test AI in shadow mode');
+  const note = text('Selected order handoff');
+  const score = screen.getByRole('status').textContent;
+  expect(note).toContain('Order 05 · 24 reserved');
+  select('Dispatch quote', 'quote-A/24/revision-1');
+  expect(text('Recomputed decisions')).toContain('modeled-prerequisites-satisfied');
+  select('Dispatch time', '60');
+  expect(text('Recomputed decisions')).toContain('approval-expired-at-dispatch');
+  select('Prior commitment', 'unknown');
+  expect(text('Recomputed decisions')).toContain('prior-effect-unknown');
+  click('Reset technical inputs');
+  expect(text('Recomputed decisions')).toContain('subject-changed-before-dispatch');
+  expect(text('Selected order handoff')).toBe(note);
+  expect(screen.getByRole('status').textContent).toBe(score);
+  expect(text('Should the plant delegate purchasing to AI?')).toContain('verify allocation');
+  click(/^Order 09,/);
+  expect(text('Selected order handoff')).toContain('Stock unconfirmed');
+  expect(text('Recomputed decisions')).toContain('prior-effect-recorded');
+});
+
+it('ties the sponsor decision to live purchasing outcomes and keeps the SafetyMP story optional', () => {
+  render(<Session/>);
+  click('Hold for fresh approval');
+  click('Add an ERP rule');
+  const plan = text('Should the plant delegate purchasing to AI?');
+  expect(plan).toContain('protects price and delivery at lower cost');
+  expect(plan).toContain('valid orders held past the need date');
+  expect(plan).toContain('purchasing lead');
+  const link = screen.getByRole('link', { name: /SafetyMP · The second between permission and purchase/ });
+  expect(link.getAttribute('href')).toBe('https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md');
+  expect(link.getAttribute('target')).toBe('_blank');
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+});

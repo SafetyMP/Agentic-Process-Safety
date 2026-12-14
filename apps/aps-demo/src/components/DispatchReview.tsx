@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { compareDispatch, examplePair, variants } from '../domain/dispatchReview.ts';
-import { downloadText } from '../download.ts';
 
 const finding = {
   moved: 'The expiry check improved, but the candidate now accepts the revised quote. Return that case to engineering.',
@@ -40,7 +39,15 @@ export function DispatchReview() {
       </li>)}
     </ul>
     <p>Eligible means the rule would let the order through. No supplier was contacted. These examples are separate from your order above.</p>
-    <button type="button" className="button primary" onClick={() => downloadText(JSON.stringify(pair, null, 2) + '\n', 'dispatch-runs.json', 'application/json')}>Download paired review</button>
-    <p>The JSON contains both examples. A match checks the supplied answers. It cannot verify that an outside system actually ran. Use the <a href="https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs">local comparison command</a> to replay this file or compare two sets of results from your own tests.</p>
+    <details>
+      <summary>Inspect all 11 pairs</summary>
+      <p>Pairing checks the supplied answers. It cannot verify an outside system ran.</p>
+      <ol aria-label="Original and candidate results">
+        {result.rows.map(row => <li key={row.id}>
+          <strong>{row.label}</strong>
+          <p>Original {row.before ?? 'unobserved'} → Candidate {row.after ?? 'unobserved'} · Target {row.expected}</p>
+        </li>)}
+      </ol>
+    </details>
   </section>;
 }

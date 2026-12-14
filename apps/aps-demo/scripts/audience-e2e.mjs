@@ -45,7 +45,7 @@ try {
   await mkdir('docs/screenshots', { recursive: true });
 
   async function context(options = {}) {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce', ...options });
+    const ctx = await browser.newContext({ acceptDownloads: false, viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce', ...options });
     await ctx.route('**/*', route => {
       const request = route.request();
       if (!request.url().startsWith(site) || ['xhr', 'fetch', 'websocket', 'eventsource'].includes(request.resourceType())) {
@@ -55,6 +55,7 @@ try {
       return route.continue();
     });
     ctx.on('page', opened => {
+      opened.on('download', item => violations.push('download ' + item.suggestedFilename()));
       opened.on('pageerror', error => errors.push(error.message));
       opened.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
       opened.on('websocket', socket => violations.push(socket.url()));
@@ -87,12 +88,33 @@ try {
       await page.setViewportSize({ width, height: 960 });
       await page.goto(site + hash);
       await expect(heading('Which orders can the agent send?')).toBeVisible();
+      if (width === 1440) await capture('case-opening', null);
+      const intake = page.getByRole('region', { name: 'What did Finance authorize?' });
+      const packet = intake.getByRole('combobox');
+      await expect(heading('Choose a release rule')).toHaveCount(0);
+      await button('Continue checking the approved terms').click();
+      await expect(intake).toContainText('Finance authorized A');
+      await packet.selectOption('unchanged');
+      await expect(heading('Choose a release rule')).toHaveCount(0);
+      await button('Continue checking the approved terms').click();
+      await expect(intake).toContainText('Continue the purchasing checks.');
+      await button('14:05').click();
+      await button('Hold for fresh approval').click();
+      await expect(intake).toContainText('offer has expired');
+      await button('13:55').click();
+      await button('60s').click();
+      await button('Hold for fresh approval').click();
+      await expect(intake).toContainText('Finance authority expires');
+      await packet.selectOption('unknown');
+      await button('Check the supplier record first').click();
+      await expect(intake).toContainText('Reconcile the earlier attempt.');
+      await link('Test three rules on 11 orders').click();
+      await expect(page.locator('#desk-controls')).toBeFocused();
       const summary = page.getByRole('status');
       const record = page.getByRole('region', { name: 'Selected order' });
       await expect(summary.locator('dd')).toHaveText(['3', '2', '0', '0']);
       await expect(record.locator('dd')).toHaveText(['Can send', 'Can send', 'Hold']);
       await fitsViewport(page);
-      if (width === 1440) await capture('case-opening', null);
       await button('Recheck before sending').press('Enter');
       await expect(summary).toContainText('11 of 11');
       await expect(record.locator('dd')).toHaveText(['Can send', 'Hold', 'Hold']);
@@ -100,11 +122,10 @@ try {
       await expect(summary.locator('dd')).toHaveText(['0', '0', '2', '4']);
       await page.getByRole('button', { name: /^Order 09,/ }).click();
       await expect(record.locator('dd')).toHaveText(['Do not repeat', 'Hold', 'Do not repeat']);
-      const [file] = await Promise.all([page.waitForEvent('download'), button('Download modeled runs').click()]);
-      const runs = JSON.parse(await readFile(await file.path(), 'utf8'));
-      assert.equal(runs.baseline.observed.length, 11);
-      assert.equal(runs.candidate.observed.length, 11);
-      assert.ok(runs.candidate.observed.every(row => row.outcome === 'hold'));
+      const pairs = page.getByRole('group', { name: 'Compare all 11 decisions' }).getByRole('button');
+      await expect(pairs).toHaveCount(11);
+      await expect(pairs.filter({ hasText: 'Rule · Hold' })).toHaveCount(11);
+      await expect(pairs.nth(8)).toContainText('Expected · Do not repeat');
       await fitsViewport(page);
       await button('Check at entry').click();
       await page.getByRole('button', { name: /^Order 05,/ }).click();
@@ -144,12 +165,27 @@ try {
       await expect(timing).toContainText('Eligible');
       await button('Wait 2 sec').click();
       await expect(timing).toContainText('Expired during the wait');
-      await expect(page).toHaveURL(site + hash);
+      await expect(page).toHaveURL(site + '#/study?section=desk-controls');
       await fitsViewport(page);
+      await button('24 reserved').click();
       await link('Technical workspace').click();
-      await expect(heading('Implement the purchase check')).toBeVisible();
-      await expect(page.locator('.implementation-guide a[href*="section=case-"]')).toHaveCount(0);
-      await link('Back to simulator').click();
+      await expect(heading('Technical workspace · Inspect the selected run')).toBeFocused();
+      const selected = page.getByRole('region', { name: 'Selected run', exact: true });
+      await expect(selected).toContainText('Order 09 · Recheck before sending · 24 reserved');
+      await expect(selected).toContainText('Reconcile the earlier attempt.');
+      const tests = page.getByRole('region', { name: 'Recomputed decisions' });
+      await expect(tests).toContainText('prior-effect-recorded');
+      await page.getByLabel('Prior commitment', { exact: true }).selectOption('none-confirmed');
+      await expect(tests).toContainText('modeled-prerequisites-satisfied');
+      await page.getByLabel('Dispatch time', { exact: true }).selectOption('60');
+      await expect(tests).toContainText('approval-expired-at-dispatch');
+      await page.getByLabel('Dispatch quote', { exact: true }).selectOption({ label: 'B · Revised' });
+      await expect(tests).toContainText('subject-changed-before-dispatch');
+      await button('Reset technical inputs').click();
+      await expect(tests).toContainText('prior-effect-recorded');
+      await link('Back to buyer note').click();
+      await expect(page.locator('#desk-order')).toBeFocused();
+      await expect(buyer).toContainText('All 24 bearings covered');
       await expect(button('Recheck before sending')).toHaveAttribute('aria-pressed', 'true');
       await expect(plan).toContainText('Test the assumed surplus');
       for (const id of ['desk-order', 'desk-pilot', 'desk-plan', 'desk-evidence']) {
@@ -176,7 +212,7 @@ try {
       await review.press('Enter');
       await expect(visit.locator('#buyer-decision-title')).toBeFocused();
       const buyer = visit.getByRole('region', { name: 'Can the order go out on the revised quote?' });
-      const note = buyer.getByRole('button', { name: 'Download buyer handoff' });
+      const note = buyer.getByRole('region', { name: 'Buyer note' });
       await expect(note).toHaveCount(0);
       await buyer.getByRole('button', { name: 'Hold for fresh approval' }).press('Enter');
       for (const [packet, action, finding, evidence] of [
@@ -189,12 +225,9 @@ try {
           await expect(note).toHaveCount(0);
           await buyer.getByRole('button', { name: action }).click();
         }
-        const saving = visit.waitForEvent('download');
-        await note.click();
-        const text = await readFile(await (await saving).path(), 'utf8');
-        assert.match(text, finding);
-        assert.match(text, evidence);
-        assert.match(text, /No order placement, supplier acceptance, or Thursday delivery is established/);
+        await expect(buyer).toContainText(finding);
+        await expect(note).toContainText(evidence);
+        await expect(note).toContainText('No order placement, supplier acceptance, or Thursday delivery is established');
       }
       await fitsViewport(visit);
       await ctx.close();
@@ -435,13 +468,13 @@ try {
     const receiptStage = stages.filter({ has: view.getByRole('heading', { name: 'Illustrative receipt', exact: true }) });
     await expect(receiptStage).toContainText('unsigned excerpt');
     await expect(receiptStage).toContainText('Orders 0 → ' + (allowed ? 1 : 0) + ' · Spend 0 → ' + (allowed ? 300 : 0) + ' units');
-    const receipt = JSON.parse(await trace.locator('.selected-receipt').innerText());
+    const receipt = await trace.locator('.selected-receipt dt').evaluateAll(fields => Object.fromEntries(fields.map(t => [t.textContent, t.nextElementSibling.textContent])));
     assert.equal(receipt.task_id, 'REQ-218');
     assert.equal(receipt.action, 'purchase_mock');
     assert.equal(receipt.decision, allowed ? 'allow' : 'deny');
     assert.equal(receipt.reason, allowed ? 'policy_allow' : 'approval_invalid');
-    assert.equal(receipt.executed, allowed);
-    assert.equal(receipt.cached, false);
+    assert.equal(receipt.executed, String(allowed));
+    assert.equal(receipt.cached, 'false');
   }
   async function verifyTrialComparison(sequence, caseAge, view = page) {
     const comparison = view.getByRole('table', { name: 'REQ-218 compared with trial ' + sequence });
@@ -519,7 +552,7 @@ try {
     }
     await page.getByText('Inspect the request and policy contract', { exact: true }).click();
     const contract = selectedTrace.locator('.implementation-contract');
-    const envelope = JSON.parse(await contract.locator('pre').first().innerText());
+    const envelope = await contract.locator('.request-fields > div > dt').evaluateAll(fields => Object.fromEntries(fields.map(t => [t.textContent, t.nextElementSibling.textContent])));
     assert.equal(envelope.request_id, 'bearings-60');
     assert.equal(envelope.task_id, 'REQ-218');
     assert.equal(envelope.action, 'purchase_mock');
@@ -528,7 +561,7 @@ try {
     await expect(link('gateway')).toHaveAttribute('href', /\/docs\/reference\/GOVERNANCE_ARCHITECTURE\.md#request-to-effect-protocol$/);
     await expect(link('purchase policy')).toHaveAttribute('href', /\/policies\/v1\/procurement\.rego$/);
     await expect(link('expiry tests')).toHaveAttribute('href', /\/tests\/test_purchase_expiry\.py$/);
-    await expect(page.locator('.implementation-verification pre')).toContainText('unittest discover');
+    await expect(page.locator('.implementation-verification')).toContainText(['Receive the request', 'test_approval_at_expiry_denies']);
     await capture('implementation', null, true);
   });
 
@@ -567,16 +600,12 @@ try {
     const freshSession = await context();
     try {
       const reopened = await freshSession.newPage();
-      await reopened.addInitScript(() => Object.defineProperty(window.navigator, 'clipboard', {
-        value: { writeText: async url => { document.documentElement.dataset.copiedUrl = url; } },
-      }));
       await reopened.goto(sharedUrl);
       await expect(reopened).toHaveURL(sharedUrl);
       await verifySelectedTrace(59, reopened);
       await verifyTrialComparison(14, 59, reopened);
       await expect(reopened.getByRole('button', { name: 'B · Trial 14' })).toHaveAttribute('aria-pressed', 'true');
-      await reopened.getByRole('button', { name: 'Copy comparison link' }).click();
-      await expect(reopened.locator('html')).toHaveAttribute('data-copied-url', sharedUrl);
+      await expect(reopened.getByRole('button', { name: /copy|download|export/i })).toHaveCount(0);
       const trace = traceOn(reopened);
       await trace.getByText('Change the release timing', { exact: true }).click();
       await expect(reopened).toHaveURL(sharedUrl);

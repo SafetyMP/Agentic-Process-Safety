@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { controls, runDesk, type Control } from '../domain/orderDesk.ts';
+import { DispatchWorkbench } from '../components/DispatchWorkbench.tsx';
 import { OrderTiming } from '../components/OrderTiming.tsx';
 import { annualCost, breakEvenMinutes, siteCosts, valueScenarios } from '../domain/orderInvestment.ts';
-import { downloadText } from '../download.ts';
+import { BuyerHandoff } from '../components/BuyerHandoff.tsx';
+import { evaluateDispatch } from '../domain/dispatchBoundary.ts';
 
 const actions = {
   eligible: 'Can send',
@@ -81,6 +83,10 @@ function PilotEstimate({ policy, stock }: { policy: Control; stock: number | nul
       </div>
       <div className="desk-consequence" aria-live="polite" aria-atomic="true">
         <strong>{net === 0 ? 'Break-even' : dollars(net) + (net < 0 ? ' shortfall' : ' above cost')} in year one</strong>
+        <div className="value-bars" aria-hidden="true">
+          <span>Time freed</span><span><i style={{ width: gross / valueScenarios[2].gross * 100 + '%' }}/></span><b>{dollars(gross)}</b>
+          <span>Year one cost</span><span><i style={{ width: annualCost / valueScenarios[2].gross * 100 + '%' }}/></span><b>{dollars(annualCost)}</b>
+        </div>
         <p>{minutes} minutes saved per order free up {dollars(gross)} of staff time against {dollars(annualCost)} in cost. The threshold is {breakEvenMinutes} minutes per order.</p>
       </div>
       <p>Count the time only if buyers can use it. A cash saving requires a drop in spending.</p>
@@ -88,41 +94,64 @@ function PilotEstimate({ policy, stock }: { policy: Control; stock: number | nul
     <section className="desk-plan" aria-labelledby="desk-plan">
       <p className="desk-label">03 / Sponsor decision</p>
       <h2 id="desk-plan" tabIndex={-1}>Should the plant delegate purchasing to AI?</h2>
-      <p>The buyer checks exceptions today. The existing purchasing system could recheck authority too. What would you fund next?</p>
+      <p>Price a rule in your existing purchasing system (ERP) first. If it catches the same changes at lower cost, what work would an AI buyer still improve?</p>
       <div role="group" aria-label="Sponsor decision">
         {plans.map(([id, name]) => <button type="button" key={id} aria-pressed={plan === id} onClick={() => choose(id)}>{name}</button>)}
       </div>
       {plan && <div className="desk-consequence" aria-live="polite" aria-atomic="true">
-        {plan === 'buyer' && <p><strong>Measure the current process.</strong> For four weeks, buyers log changes between approval and release, time each exception and track missed deliveries.</p>}
-        {plan === 'erp' && <p><strong>Price the rule separately.</strong> Have the ERP system match the quote and approval at release and route holds to a buyer. Measure the work left for AI to reduce.</p>}
-        {plan === 'pilot' && <p><strong>{net > 0 ? 'Test the assumed surplus.' : 'The assumed savings do not exceed costs.'}</strong> Price a four-week trial separately. Buyers alone release orders. Compare AI recommendations, buyer time and delivery dates with the ERP rule on matched requests.</p>}
+        {plan === 'buyer' && <p><strong>Measure the current process.</strong> If buyers already catch changes in time, the cost of another check may outweigh the work it saves. Time each exception.</p>}
+        {plan === 'erp' && <p><strong>Price the rule separately.</strong> Have the ERP system match the quote and approval at release. Route holds to a buyer. Choose this rule if it protects price and delivery at lower cost.</p>}
+        {plan === 'pilot' && <p><strong>{net > 0 ? 'Test the assumed surplus.' : 'The assumed savings do not exceed costs.'}</strong> Buyers alone release orders. Compare AI recommendations with the ERP rule on the same requests. Measure the extra review time before counting savings.</p>}
         <p>{policy === 'entry' ? 'Entry checks miss three invalid orders. Stop any trial recommendation that accepts revised terms or expired approval.'
           : policy === 'stop' ? 'A blanket hold delays both valid orders. Test a narrower check before delegating.'
             : 'Rechecking matches all 11 examples. Test real exceptions before relying on this result.'} {stock === 24 ? 'Planning still needs to verify allocation on Thursday.' : stock === 0 ? 'Planning must resolve the supply gap before promising Thursday’s run.' : 'Planning must confirm stock before promising Thursday’s run.'}</p>
+        <p>For four weeks, have the purchasing lead count supplier commitments on unapproved terms and valid orders held past the need date. Compare both counts against all eligible requests in today’s process. Have Planning verify which delays actually left assembly short.</p>
       </div>}
+      <p className="case-source"><a href="https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md" target="_blank" rel="noopener noreferrer">SafetyMP · The second between permission and purchase<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a></p>
     </section>
   </>;
 }
 
-export function OrderDesk() {
-  const [policy, select] = useState<Control>('entry');
-  const [stock, setStock] = useState<number | null>(null);
-  const [index, inspect] = useState(4);
-  const { rows, pair, candidate, matches } = runDesk(policy);
-  const { input, expected, before, after, label } = rows[index];
+export function OrderDesk({ openStudy, decision, onDecision }: {
+  openStudy: boolean; decision: string | null; onDecision: (summary: string | null) => void;
+}) {
   return <article className="order-desk" data-case-opening="aps" aria-labelledby="desk-title">
     <header>
       <div>
         <p className="desk-label">North assembly / Purchasing simulation</p>
         <h1 id="desk-title">Which orders can the agent send?</h1>
-        <p>You lead purchasing. Your line needs <strong>24 bearings by Thursday.</strong> A supplier revised its quote after Finance signed off. Sending could lock in a higher price. Waiting could stop assembly. Before delegating to AI, test whether approval still covers the order when the agent acts.</p>
+        <p>Your plant needs <strong>24 bearings by Thursday.</strong> Today a buyer calls Finance when the price changes. Would you let AI place the order? Acting too fast could lock in the wrong price. Waiting could idle the line.</p>
       </div>
       <Bearing/>
     </header>
+    <BuyerHandoff onDecision={onDecision}/>
+    {openStudy && <RuleStudy decision={decision}/>}
+  </article>;
+}
 
+function RuleStudy({ decision }: { decision: string | null }) {
+  const [policy, select] = useState<Control>('entry');
+  const [stock, setStock] = useState<number | null>(null);
+  const [index, inspect] = useState(4);
+  const { rows, candidate, matches } = runDesk(policy);
+  const { input, expected, before, after, label } = rows[index];
+  const rule = controls.find(item => item[0] === policy)![1];
+  const reserved = stock === null ? 'Stock unconfirmed' : stock + ' reserved';
+  const checked = evaluateDispatch(input, 'dispatch-recheck');
+  const outcome = after === expected ? 'Rule matched' : 'Buyer intervention needed';
+  function chooseOrder(i: number) {
+    if (i !== index) setStock(null);
+    inspect(i);
+  }
+  return <>
+    <div className="desk-bridge">
+      <p className="desk-label">From one purchase to a site policy</p>
+      <h2>Does the original approval still cover the order when the agent acts?</h2>
+      <p>One good call cannot justify delegation. Test the same 11 fictional orders under three rules. Look for invalid commitments, unnecessary waits and missed follow-ups. These fixed cases are separate from the buyer’s file above.</p>
+    </div>
     <div className="desk-test">
       <section aria-labelledby="desk-controls">
-        <h2 id="desk-controls">Choose a release rule</h2>
+        <h2 id="desk-controls" tabIndex={-1}>Choose a release rule</h2>
         {controls.map(([key, name, description]) =>
           <button type="button" key={key} aria-pressed={policy === key} aria-label={name} onClick={() => select(key)}>
             <strong>{name}</strong><span>{description}</span>
@@ -143,7 +172,7 @@ export function OrderDesk() {
         <div className="desk-queue" role="group" aria-label="Inspect a test order">
           {rows.map((row, i) => {
             const match = row.expected === row.after;
-            return <button type="button" key={row.id} aria-pressed={i === index} onClick={() => { if (i !== index) setStock(null); inspect(i); }}
+            return <button type="button" key={row.id} aria-pressed={i === index} onClick={() => chooseOrder(i)}
               aria-label={'Order ' + number(i) + (match ? ', match' : ', mismatch') + ', ' + row.label}
               className={match ? 'desk-match' : 'desk-miss'}>
               {number(i)}<span aria-hidden="true">{match ? '✓' : '×'}</span>
@@ -168,6 +197,11 @@ export function OrderDesk() {
           <div><dt>Expected</dt><dd>{actions[expected]}</dd></div>
         </dl>
         <p>{advice[expected]}</p>
+        <div className="desk-jumps">
+          <a href="#/study?section=desk-order">Check parts for Thursday</a>
+          <a href="#/study?section=desk-pilot">Estimate pilot value</a>
+          <a href="#/study?section=desk-plan">Decide what to fund</a>
+        </div>
       </div>
     </section>
 
@@ -181,27 +215,52 @@ export function OrderDesk() {
         </div>
         <div className="desk-consequence" aria-live="polite" aria-atomic="true">
           <strong>{stock === null ? 'Supply unconfirmed' : stock === 24 ? 'All 24 bearings covered' : '24 bearings short'}</strong>
+          <div className="stock-strip" aria-hidden="true" data-stock={stock ?? 'unknown'}>
+            {Array.from({ length: 24 }, (_, i) => <i key={i}/>)}
+          </div>
           <p>{stock === null ? 'An order check cannot establish that parts arrived. Confirm the stock record before promising the run.'
             : stock === 24 ? 'The planner can allocate the full set. Confirm whether another purchase is needed before committing funds.'
               : 'The planner needs another source or a new assembly slot. Reconcile any open commitments before placing another order.'}</p>
         </div>
-        <p>This exercise uses fictional records. No orders are sent.</p>
+        <div className="desk-note" role="region" aria-label="Selected order handoff">
+          <strong>Buyer note · Order {number(index)} · {reserved}</strong>
+          <p>{rule} → {actions[after!]}. {outcome}. {advice[expected]}</p>
+          <a href="#/study?section=desk-evidence">Inspect this order with engineering</a>
+        </div>
       </section>
       <PilotEstimate policy={policy} stock={stock}/>
     </div>
     <section className="desk-engineering" aria-labelledby="desk-evidence">
       <p className="desk-label">04 / Technical evidence</p>
-      <h2 id="desk-evidence" tabIndex={-1}>Give engineering a test to repeat</h2>
-      <p>Export the entry check and selected rule on the same 11 orders. These modeled decisions are separate from the recorded gateway tests below.</p>
-      <div>
-        <button type="button" className="button primary" onClick={() => downloadText(JSON.stringify(pair, null, 2) + '\n', 'aps-' + policy + '.json', 'application/json')}>Download modeled runs</button>
-        <a href="https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs">Replay the pair locally</a>
+      <h2 id="desk-evidence" tabIndex={-1}>Technical workspace · Inspect the selected run</h2>
+      <div className="trace-inspection" role="region" aria-label="Selected run" aria-live="polite">
+        <h3>Order {number(index)} · {rule} · {reserved}</h3>
+        <p>{label}. {outcome}. Model only. No order was sent.</p>
+        <dl>
+          <div><dt>At entry · {input.admittedAt}s</dt><dd>{input.admissionSubject}</dd><dd>{actions[before!]}</dd></div>
+          <div><dt>At dispatch · {input.dispatchAt === null ? 'No timestamp' : input.dispatchAt + 's'}</dt><dd>{input.dispatchSubject}</dd><dd>{actions[after!]}</dd></div>
+          <div><dt>Expected action</dt><dd>{actions[expected]}</dd><dd>{advice[expected]}</dd></div>
+        </dl>
+        <p>Finance approved {input.approvedSubject} at {input.approvedAt}s. Expires at {input.expiresAt}s. Earlier order {input.priorEffect === 'recorded' ? 'already recorded' : input.priorEffect === 'unknown' ? 'unconfirmed' : 'ruled out'}.</p>
+        <p>Dispatch recheck · {actions[checked.status]} · <code>{checked.reason}</code></p>
+        <p>{decision ? 'Separate buyer file · ' + decision : 'No initial buyer decision recorded on this direct link.'}</p>
+      </div>
+      <DispatchWorkbench key={index} input={input}/>
+      <h3>Compare the original 11 decisions</h3>
+      <p>Changing the order resets the stock assumption and the technical inputs.</p>
+      <div className="run-inspector" role="group" aria-label="Compare all 11 decisions">
+        {rows.map((row, i) => <button key={row.id} type="button" aria-pressed={i === index} onClick={() => {
+          chooseOrder(i);
+          const heading = document.getElementById('desk-evidence');
+          heading?.focus({ preventScroll: true });
+          heading?.scrollIntoView?.({ block: 'start' });
+        }}>
+          <strong>{number(i)} · {row.after === row.expected ? 'Match' : 'Mismatch'}</strong><span>{row.label}</span>
+          <span>Rule · {actions[row.after!]}</span><span>Expected · {actions[row.expected]}</span>
+        </button>)}
       </div>
       <OrderTiming id="desk-clock"/>
-      <button type="button" className="text-button" onClick={() => {
-        document.documentElement.scrollIntoView({ block: 'start' });
-        document.getElementById('main-content')?.focus({ preventScroll: true });
-      }}>Back to release rules</button>
+      <a href="#/study?section=desk-controls">Back to release rules</a>
     </section>
-  </article>;
+  </>;
 }

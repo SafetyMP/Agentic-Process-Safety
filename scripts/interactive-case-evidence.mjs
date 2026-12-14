@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 
 export const interactiveRunnerPins = Object.freeze({
-  'apps/aps-demo/scripts/audience-e2e.mjs': '893930f460e29234d1a53f0810c773196d88dc2ce15295cbe370cd0d27b7625c',
+  'apps/aps-demo/scripts/audience-e2e.mjs': 'c85f95d9fa0de25d04b9b645340b3b4f1bd18f995758b4ccf4575b92179911f5',
   'package.json': 'c5a51cf36459d4401bf9c8d49cdb7b7a902aeb8bacfcc3dc0176f1f14fdb49c4',
 });
 

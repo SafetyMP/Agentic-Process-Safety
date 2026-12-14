@@ -1,14 +1,14 @@
 import { DispatchBoundaryLab } from '../components/DispatchBoundaryLab.tsx';
 import { ImplementationEvidence } from '../components/ImplementationEvidence.tsx';
 import { SelectedPurchaseTrace } from '../components/SelectedPurchaseTrace.tsx';
-import { workspaceLink, type BearingsSelection } from '../domain/workspaceLink.ts';
+import { type BearingsSelection } from '../domain/workspaceLink.ts';
 
 const sourceRoot = 'https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/';
 
 export function Overview({ order, onTrialChange, onChange }: { order: BearingsSelection; onChange: (selection: BearingsSelection) => void; onTrialChange: (trial: number) => void }) {
   return <article className="implementation-guide" aria-labelledby="implementation-title">
     <header className="implementation-intro">
-      <p className="eyebrow">Technical workspace</p>
+      <p className="eyebrow">Technical workspace · Separate REQ-218 exercise</p>
       <h1 id="implementation-title">Implement the purchase check</h1>
       <p>Thursday’s assembly run needs 24 bearings. Test what happens if approval expires or the supplier changes its quote while the order waits. Compare a check when the agent queues the order with a second check just before it sends.</p>
     </header>
@@ -17,7 +17,7 @@ export function Overview({ order, onTrialChange, onChange }: { order: BearingsSe
 
     <SelectedPurchaseTrace order={order} sourceRoot={sourceRoot} onChange={onChange}/>
     <ImplementationEvidence sourceRoot={sourceRoot} run={order.run} trialNumber={order.trial}
-      onTrialChange={onTrialChange} permalink={workspaceLink(order)}/>
+      onTrialChange={onTrialChange}/>
 
     <details className="implementation-verification">
       <summary>From request to release</summary>
@@ -49,8 +49,6 @@ export function Overview({ order, onTrialChange, onChange }: { order: BearingsSe
       <p>The case illustrates the timing rule in the browser. The inspector reads the published outcomes of two recorded experiments. <a href={sourceRoot + 'apps/aps-demo/src/fixtures/experiment.json'}>Recorded trial data</a></p>
       <p>Follow a request through the <a href={sourceRoot + 'docs/reference/GOVERNANCE_ARCHITECTURE.md#request-to-effect-protocol'}>gateway</a> and <a href={sourceRoot + 'policies/v1/procurement.rego'}>purchase policy</a>. The <a href={sourceRoot + 'tests/test_purchase_expiry.py'}>expiry tests</a> compare state before and after the call and verify the signed receipt.</p>
       <p><code>test_approval_at_expiry_denies</code> isolates the approval deadline in a disposable store with one item quoted at five spend units. It checks that admission samples the clock once, the receipt reason is <code>approval_invalid</code>, the adapter does not execute, and business state stays unchanged. The adjacent tests repeat the call one second before and one second after expiry with fresh fixtures.</p>
-      <p>Install the dependencies in the <a href={sourceRoot + 'docs/reference/PHASE2_OPERATIONS.md'}>setup guide</a>. With the project’s Python environment active and OPA on your path, run the focused tests from the repository root.</p>
-      <pre><code>{'PYTHONPATH=packages/engine:packages/governance \\\n  python -m unittest discover -s tests -p test_purchase_expiry.py'}</code></pre>
     </details>
   </article>;
 }

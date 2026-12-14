@@ -1,5 +1,4 @@
 import { useSession } from './SessionContext.tsx';
-import { downloadText } from '../download.ts';
 import { blankFields, eligibleUpdates, fieldUpdates, handoffBrief, handoffFields, requisition, type Handoff, type UpdateId } from '../domain/audience.ts';
 import type { ComparisonRun } from '../domain/comparison.ts';
 
@@ -33,7 +32,6 @@ export function PurchasingHandoff({ run }: { run: ComparisonRun }) {
       {(Object.keys(handoffFields) as (keyof Handoff)[]).filter(key => key !== 'disposition').map(key => <label key={key}>{handoffFields[key]}<input value={draft[key]} onChange={e => edit(key, e.target.value)}/></label>)}
     </div>
     <details><summary>Preview this shift handoff</summary><pre className="audience-preview">{brief}</pre></details>
-    <button onClick={() => downloadText(brief, 'aps-' + run.id + '-' + id + '-handoff.md')}>Download selected handoff</button>
     {id !== 'replay' && <p><a href="#/simulator?story=replay&task=field">Practice a missing order acknowledgment →</a></p>}
   </>;
 }
