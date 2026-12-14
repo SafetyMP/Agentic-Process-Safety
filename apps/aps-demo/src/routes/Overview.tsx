@@ -5,7 +5,7 @@ import { workspaceLink, type BearingsSelection } from '../domain/workspaceLink.t
 
 const sourceRoot = 'https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/';
 
-export function Overview({ order, onTrialChange }: { order: BearingsSelection; onTrialChange: (trial: number) => void }) {
+export function Overview({ order, onTrialChange, onChange }: { order: BearingsSelection; onChange: (selection: BearingsSelection) => void; onTrialChange: (trial: number) => void }) {
   return <article className="implementation-guide" aria-labelledby="implementation-title">
     <header className="implementation-intro">
       <p className="eyebrow">Technical workspace</p>
@@ -15,7 +15,7 @@ export function Overview({ order, onTrialChange }: { order: BearingsSelection; o
 
     <DispatchBoundaryLab/>
 
-    <SelectedPurchaseTrace order={order} sourceRoot={sourceRoot}/>
+    <SelectedPurchaseTrace order={order} sourceRoot={sourceRoot} onChange={onChange}/>
     <ImplementationEvidence sourceRoot={sourceRoot} run={order.run} trialNumber={order.trial}
       onTrialChange={onTrialChange} permalink={workspaceLink(order)}/>
 

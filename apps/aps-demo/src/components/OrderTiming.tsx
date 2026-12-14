@@ -5,7 +5,7 @@ import { downloadText } from '../download.ts';
 const ticks = [-1, 0, 1];
 const names = ['1 second before', 'Approval expires', '1 second after'];
 
-export function OrderTiming() {
+export function OrderTiming({ id = 'case-timing' }: { id?: string }) {
   const [row, choose] = useState(orderTiming[0]);
   const { recorded } = row.gateway;
   const { decision } = row.proposal;
@@ -17,8 +17,8 @@ export function OrderTiming() {
       ? 'The wait caused no expiry problem. Check the supplier’s terms and delivery date before relying on that approval.'
       : 'The request arrived too late. Return it to Finance for a new approval if the parts are still needed.';
 
-  return <section className="order-timing" aria-labelledby="case-timing">
-    <h3 id="case-timing" tabIndex={-1}>Can an approved order go out too late?</h3>
+  return <section className="order-timing" aria-labelledby={id}>
+    <h3 id={id} tabIndex={-1}>Can an approved order go out too late?</h3>
     <p>You’re the buyer. Finance wants to know whether its approval still counted when the system tried to send an order.
       Compare three recorded gateway tests. Each used a simulated clock and a mock supplier.</p>
     <div className="timing-choices" role="group" aria-label="Recorded timing test">

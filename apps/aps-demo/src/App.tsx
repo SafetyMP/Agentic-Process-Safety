@@ -6,6 +6,7 @@ import { ShortStudy } from './routes/ShortStudy.tsx';
 import { useBearingsSelection } from './components/useBearingsSelection.ts';
 import { defaultWorkspace, readWorkspace, workspaceLink } from './domain/workspaceLink.ts';
 
+const deskSections = new Set(['desk-order', 'desk-pilot', 'desk-plan', 'desk-evidence']);
 const formerPerspectiveSections = new Set(['case-roles', 'case-executive', 'case-manager', 'case-educator']);
 
 function caseLink(section?: string) {
@@ -36,7 +37,7 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(storedTheme);
   const lastChapter = useRef<string | undefined>(window.history.state?.apsChapter);
   const { study, chapter } = location;
-  const desk = study && !chapter;
+  const desk = study && (!chapter || deskSections.has(chapter));
   useEffect(() => {
     const changed = () => {
       const next = locationState();
@@ -66,7 +67,7 @@ export function App() {
   useEffect(() => {
     document.title = (desk ? 'Purchasing simulation' : study ? 'The bearings case' : 'IT implementation') + ' | Agentic Process Safety';
     const heading = chapter && document.getElementById(chapter);
-    if (heading && heading.closest('.case-story') && heading.matches('h1, h2, h3')) {
+    if (heading && heading.closest(desk ? '.order-desk' : '.case-story') && heading.matches('h1, h2, h3')) {
       heading.scrollIntoView?.({ block: 'start' });
       heading.focus({ preventScroll: true });
     } else {
@@ -78,7 +79,7 @@ export function App() {
     if (!study || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link?.hash.startsWith('#/') || link.hash.startsWith('#/study')) return;
-    if (desk) { lastChapter.current = undefined; return; }
+    if (desk) { lastChapter.current = chapter ?? undefined; return; }
     const headings = Array.from(document.querySelectorAll<HTMLElement>('.case-story :is(h1,h2,h3)[id]'));
     const owner = link.closest('.case-story section[aria-labelledby]');
     const visibleHeading = headings.filter(item => item.getBoundingClientRect().top <= window.innerHeight / 3).pop();
@@ -97,9 +98,9 @@ export function App() {
     <header className="case-masthead">
       <div>{brand}
         <nav aria-label="Main navigation">
-          {study
-            ? <a href={workspaceLink(order)}>Technical workspace</a>
-            : <a href={caseLink(lastChapter.current)}>Return to case</a>}
+          {!desk && <a href="#/study">Back to simulator</a>}
+          {study && <a href={workspaceLink(order)}>Technical workspace</a>}
+          {!study && lastChapter.current && <a href={caseLink(lastChapter.current)}>Return to case</a>}
         </nav>
         {themePicker}
       </div>
@@ -108,7 +109,10 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <div hidden={!desk}><OrderDesk/></div>
         <div hidden={!study || desk}><ShortStudy order={order}/></div>
-        {!study && <Overview order={order} onTrialChange={chooseTrial}/>}
+        {!study && <Overview order={order} onTrialChange={chooseTrial} onChange={selection => {
+          setSelection(selection);
+          window.history.replaceState(window.history.state, '', workspaceLink(selection));
+        }}/>}
       </main>
       <footer>
         <div>{study ? 'Agentic Process Safety' : 'APS Research Demonstration · build ' + buildLabel}

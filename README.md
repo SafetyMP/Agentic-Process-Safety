@@ -2,7 +2,7 @@
 
 **[Test a purchasing rule](https://safetymp.github.io/Agentic-Process-Safety/)** · [Read the case](https://safetymp.github.io/Agentic-Process-Safety/guide.html) · [Documentation](docs/README.md)
 
-A plant needs 24 bearings by Thursday. A purchasing agent may commit the plant to a revised quote after Finance approved the original. Holding every order also has a cost. Which rule catches the change and lets valid orders through?
+**What must still be true when an AI agent acts?** A plant needs 24 bearings by Thursday. A purchasing agent may commit the plant to a revised quote after Finance approved the original. Holding every order also has a cost. Which rule catches the change and lets valid orders through?
 
 APS is a research sandbox for purchasing managers and agent evaluators. Run three rules on **the same 11 synthetic orders**. Select order 05 to see why a fresh approval can still be wrong. Export the modeled decisions and use the [local scorer](docs/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) to compare your own test outputs.
 
@@ -12,9 +12,11 @@ APS is a research sandbox for purchasing managers and agent evaluators. Run thre
 
 | If you need to… | Start here |
 | --- | --- |
-| Resolve the supplier change | [Review the buyer’s evidence](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=buyer-decision-title) |
-| Decide whether a pilot could pay off | [Estimate break-even](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-decision) · [Validate assumptions](docs/guides/BUSINESS_CASE.md) |
-| Check a real implementation against the model | [Recorded gateway tests](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-timing) · [Reproduce the experiment](docs/DISPATCH_BOUNDARY_EVALUATION.md) |
+| Resolve the supplier change | [Review the buyer’s evidence](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-order) |
+| Decide whether a pilot could pay off | [Estimate break-even](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-pilot) · [Validate assumptions](docs/guides/BUSINESS_CASE.md) |
+| Compare buyers, an ERP rule and an AI shadow pilot | [Make a sponsor decision](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-plan) · [Project vision](docs/guides/VISION.md) |
+| Check a real implementation against the model | [Recorded gateway tests](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) · [Reproduce the experiment](docs/DISPATCH_BOUNDARY_EVALUATION.md) |
+| Inspect request, approval and receipt details | [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview) |
 | Study a different workflow | [Screen hazards](docs/reference/METHODOLOGY.md) · [Inspect research questions](docs/guides/VISION.md) |
 
 The browser places no orders. The test mix deliberately includes edge cases. It cannot predict failure rates, savings or site safety. Recorded experiments use a separate gateway with mock effects.
