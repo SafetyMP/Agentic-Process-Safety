@@ -56,22 +56,42 @@ The explorer replays the earlier presets. Its session editor, timer and export u
 
 ## Local research runtime
 
-Use Python 3.11+, Node.js 22.18+ and Open Policy Agent (OPA) 1.x on PATH. The [setup guide](docs/guides/DEVELOPMENT_REFERENCE.md#research-commands) covers local loopback access, dependencies and the review sequence. The gateway uses a local SQLite store and simulated adapters.
+### Screen hazards and trace requirements
+
+Run these commands from the repository root in a POSIX shell with Python 3.11+. Screening and tracing read local files and need no running service. The [engine](packages/engine/aps/core.py) and [governance contracts](packages/governance/aps_governance/contracts.py) locate [schemas](schemas/) relative to the source checkout.
 
 ```sh
-npm ci
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.lock
+.venv/bin/python -m pip install --require-hashes -r requirements.lock
 export PYTHONPATH=packages/engine:packages/governance
 mkdir -p artifacts
 .venv/bin/python -m aps.cli analyze examples/procurement.json examples/scenarios.json --out artifacts/report.json
 .venv/bin/python -m aps_governance.cli trace artifacts/report.json --out artifacts/trace.json
-npm run governance:simulate
-npm run governance:demo
-.venv/bin/python research/probe_admission.py
 ```
 
-If installed as a package, [the Python entry points](pyproject.toml) expose `aps` and `aps-governance`. For mock execution use `npm run demo`. The TypeScript simulator launches the Python demo, which runs five workers under a local gateway. The separate `serve` command exposes the loopback call API. See [gateway operations](docs/reference/PHASE2_OPERATIONS.md) for initialization, key handling, policy activation, spend grants and receipt verification.
+For the optional [console commands](pyproject.toml), install in editable mode after the locked dependencies. Keep the checkout in place. A standalone wheel omits the repository’s schemas and [policy bundle](policies/v1/).
+
+```sh
+.venv/bin/python -m pip install --no-deps -e .
+.venv/bin/aps validate topology examples/procurement.json
+.venv/bin/aps-governance trace artifacts/report.json --out artifacts/editable-trace.json
+```
+
+### Evaluate policy and run mock purchases
+
+Add Node.js 22.18+ and Open Policy Agent (OPA) 1.x on `PATH`. Continue in the same shell. The [policy simulation](packages/governance/aps_governance/cli.py) and [admission probe](research/probe_admission.py) invoke local OPA. The demo also needs permission to bind a loopback socket.
+
+```sh
+npm ci
+npm run governance:simulate
+.venv/bin/python research/probe_admission.py
+npm run governance:demo
+npm run research -- receipts artifacts/phase2
+```
+
+`npm run governance:demo` starts a disposable gateway, runs five mock workers, writes evidence under `artifacts/phase2/` and stops the server. Use `npm run demo` for the [TypeScript client](packages/simulator/src/simulate.ts) without that export. Both use a temporary SQLite store.
+
+For a persistent sandbox, follow [gateway initialization and service setup](docs/reference/PHASE2_OPERATIONS.md#persistent-local-service). The separate `aps-governance serve` command uses an initialized runtime and exposes `POST /v1/call` on loopback, port 8765 by default. The browser app runs independently. See [research commands](docs/guides/DEVELOPMENT_REFERENCE.md#research-commands) and [human review and policy promotion](docs/reference/PHASE2_OPERATIONS.md#human-findings-and-policy-promotion) before changing approval state.
 
 | Stage | Implementation | Tests |
 | --- | --- | --- |
