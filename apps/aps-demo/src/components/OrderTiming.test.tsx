@@ -1,11 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
-import { downloadText } from '../download.ts';
+import { afterEach, expect, it } from 'vitest';
 import { orderTiming } from '../domain/orderTiming.ts';
 import { OrderTiming } from './OrderTiming.tsx';
 
-vi.mock('../download.ts', () => ({ downloadText: vi.fn() }));
 afterEach(cleanup);
 
 it('uses the recorded clock offsets without recasting an observed mock order as a hold', () => {
@@ -26,11 +24,12 @@ it('hands the selected test and distinct hypothetical rule to the engineer', () 
   fireEvent.click(screen.getByText('Engineering handoff and test inputs'));
   for (const row of orderTiming) {
     fireEvent.click(screen.getByRole('button', { name: row.label }));
-    fireEvent.click(screen.getByRole('button', { name: 'Download timing comparison' }));
-    const [text, name] = vi.mocked(downloadText).mock.lastCall!;
-    expect(name).toBe('order-timing.json');
-    expect(JSON.parse(text)).toEqual(row);
-    expect(row.gateway.recorded.external_effect).toBe('not tested');
+    const evidence = screen.getByLabelText('Timing evidence').textContent;
+    expect(evidence).toContain(row.gateway.recorded.decision);
+    expect(evidence).toContain(row.proposal.decision.reason);
+    expect(evidence).toContain(row.proposal.input.admittedAt + 's → ' + row.proposal.input.dispatchAt + 's');
+    expect(evidence).toContain(row.gateway.recorded.external_effect);
+    expect(row.gateway.recorded.external_effect).toBe("not tested");
     expect(row.gateway.source).toContain(row.gateway.revision + '/research/probe_admission.py');
   }
   expect(screen.queryByText(/duplicate the purchase/)).toBeNull();

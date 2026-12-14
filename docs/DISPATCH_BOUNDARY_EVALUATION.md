@@ -55,7 +55,7 @@ To compare another implementation, export one JSON array of records like `[{"id"
 
 [Try the paired review](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-runs). The original check marks an expired order eligible. Its replacement holds that order but allows a changed quote. Both have one incorrect release. The [paired scorer](../apps/aps-demo/src/domain/dispatchReview.ts) reports the individual repair and regression side by side. The examples are authored for teaching and independent of the buyer’s selected case.
 
-Use Node 22.18+ from the repository root. **Download paired review** saves the two inputs as `dispatch-runs.json`. To generate the default example locally instead, redirect the first command below to a new file. Use the second command to replay either file.
+Choose **Inspect all 11 pairs** in the browser to compare the selected results in place. For independent reproduction with Node 22.18+, generate and replay the default example from the repository root.
 
 ```sh
 node --experimental-strip-types research/compare-dispatch.ts --example > dispatch-runs.json

@@ -15,12 +15,12 @@
   <meta property="og:url" content="https://safetymp.github.io/Agentic-Process-Safety/guide.html">
   <meta name="twitter:card" content="summary_large_image">
     <link rel="image_src" href="./social-preview.jpg">
-    <meta property="og:image" content="https://safetymp.github.io/Agentic-Process-Safety/social-preview.jpg?v=blueprint">
+    <meta property="og:image" content="https://safetymp.github.io/Agentic-Process-Safety/social-preview.jpg?v=buyer">
     <meta property="og:image:width" content="1440">
     <meta property="og:image:height" content="960">
-    <meta property="og:image:alt" content="A bearing blueprint accompanies the purchasing simulator. Checking only at entry allows three invalid orders among 11 test cases.">
-    <meta name="twitter:image" content="https://safetymp.github.io/Agentic-Process-Safety/social-preview.jpg?v=blueprint">
-    <meta name="twitter:image:alt" content="A bearing blueprint accompanies the purchasing simulator. Checking only at entry allows three invalid orders among 11 test cases.">
+    <meta property="og:image:alt" content="A bearing blueprint and buyer’s file show a revised quote, two clocks and three possible actions.">
+    <meta name="twitter:image" content="https://safetymp.github.io/Agentic-Process-Safety/social-preview.jpg?v=buyer">
+    <meta name="twitter:image:alt" content="A bearing blueprint and buyer’s file show a revised quote, two clocks and three possible actions.">
   <meta name="twitter:title" content="Which orders can the agent send? | APS case guide">
   <meta name="twitter:description" content="Read the REQ-218 bearings case from the APS research sandbox. Trace the buyer’s work, the finance approval check and the evidence for a purchasing pilot.">
   <script type="application/ld+json">
@@ -35,9 +35,10 @@
 <main>
   <p class="eyebrow">Agentic Process Safety · Purchasing case</p>
   <h1>Permission is only the beginning.</h1>
-  <p class="lead"><strong>The bearings are due Thursday.</strong> You buy parts for a line that needs 24 bearings. The supplier revised its quote after Finance approved the order. Can your software agent accept the new terms, or will the crew need another plan? <a href="./index.html#/study?section=desk-order">Review the buyer handoff</a>.</p>
+  <p class="lead"><strong>The bearings are due Thursday.</strong> You buy parts for a line that needs 24 bearings. The supplier revised its quote after Finance approved the order. Can your software agent accept the new terms, or will the crew need another plan? <a href="./index.html#/study">Make the buyer’s decision</a>.</p>
   <h2>Which orders can the agent send?</h2>
   <p>The <a href="./index.html#/study">rule comparison</a> models 11 test orders. Checking at entry allows three invalid orders and two with unreliable timing. Holding every order delays two valid purchases, obscures three investigations and overlooks one existing order. Rechecking approval and quote identity before sending matches all 11 targets in this sample. These examples cannot tell a site how often each problem occurs.</p>
+  <p>In the <a href="./index.html#/study?section=desk-evidence">Technical workspace</a>, try quote A on test order 05. Compare dispatch at 59 and 60 seconds. The inspector reruns both checks on a copy, leaving the buyer’s case intact.</p>
   <h2>How the bearings reach the line</h2>
   <p>Planning starts with a need date. Stock in the storeroom or a scheduled delivery might cover all or part of the requirement. The buyer checks that position, confirms supplier terms and asks finance to authorize the quantity and amount. Purchasing can then release the order to the supplier. Receiving counts what actually arrives.</p>
   <p>In a buyer-led purchasing system, an exception goes to a person who can look up the original records. An agent may instead receive a supplier choice, amount and approval from earlier workers. The handoff lets it place a purchase without the original buyer being present. That matters when the request waits.</p>

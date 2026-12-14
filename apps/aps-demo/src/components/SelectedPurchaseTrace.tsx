@@ -1,3 +1,4 @@
+import { TraceFields } from './TraceFields.tsx';
 import { bearingsOrder, quoteAttempts } from '../domain/audience.ts';
 import { timingRuns, type BearingsSelection } from '../domain/workspaceLink.ts';
 
@@ -60,7 +61,7 @@ export function SelectedPurchaseTrace({ order, sourceRoot, onChange }: { onChang
       <li>
         <h3>Illustrative receipt</h3>
         <p>Expected gateway fields for this first attempt, shown as an unsigned excerpt.</p>
-        <pre className="selected-receipt"><code>{JSON.stringify(receiptExcerpt, null, 2)}</code></pre>
+        <TraceFields className="selected-receipt" values={receiptExcerpt}/>
         <p><strong>Orders</strong> {effect.before.orders} → {effect.after.orders} · <strong>Spend</strong> {effect.before.spend} → {effect.after.spend} units</p>
       </li>
     </ol>
@@ -68,7 +69,7 @@ export function SelectedPurchaseTrace({ order, sourceRoot, onChange }: { onChang
       <summary>Inspect the request and policy contract</summary>
       <h4>What the caller supplies</h4>
       <p>This example maps the selected case to the request schema using illustrative envelope identifiers. The gateway obtains the approved amount and supplier from stored task state. <a href={sourceRoot + 'schemas/governance-request.schema.json'}>Request schema</a></p>
-      <pre><code>{JSON.stringify(exampleRequest, null, 2)}</code></pre>
+      <TraceFields className="request-fields" values={exampleRequest}/>
       <h4>What the gateway verifies</h4>
       <p>For a new purchase, <code>purchase_binding</code> hashes the actor, task, resource, action, quantity, supplier, amount, state version, context and active policy digest. The stored approval must match that binding and policy digest, remain unused and satisfy <code>approval['expires'] &gt; now</code> at admission. Finance sets expiry to the earlier of the task expiry and approval time plus 60 seconds. <a href={sourceRoot + 'policies/v1/config.json'}>Policy configuration</a></p>
       <p>OPA evaluates this Rego rule using the gateway’s verified <code>approval_ok</code> value. The policy also denies a purchase when the approver and purchasing actor are the same. <a href={sourceRoot + 'policies/v1/procurement.rego'}>Rego source</a></p>

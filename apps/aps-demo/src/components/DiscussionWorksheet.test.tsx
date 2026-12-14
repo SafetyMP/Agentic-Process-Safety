@@ -32,7 +32,7 @@ afterEach(cleanup);
 describe('discussion remains reasoning bound to a comparison', () => {
   it('offers no navigation link for an invalid configuration and can receive routed focus', () => {
     setup();
-    fireEvent.click(screen.getByText('Keep or export this discussion'));
+    fireEvent.click(screen.getByText('Review this discussion'));
     expect(screen.getByRole('link', { name: 'Open configuration-only link →' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Test invalid age' }));
     expect(screen.queryByRole('link', { name: 'Open configuration-only link →' })).toBeNull();
@@ -81,7 +81,7 @@ describe('discussion remains reasoning bound to a comparison', () => {
     expect(screen.getByLabelText('Test outcome').textContent).toBe('allow/allow');
     fireEvent.click(screen.getByRole('button', { name: 'Test select original' }));
     expect(screen.getByLabelText('Test outcome').textContent).toBe('allow/deny');
-    fireEvent.click(screen.getByText('Keep or export this discussion'));
+    fireEvent.click(screen.getByText('Review this discussion'));
     fireEvent.click(screen.getByRole('button', { name: 'Clear current session' }));
     expect(screen.getByLabelText('Test runs').textContent).toBe('2');
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));

@@ -1,3 +1,4 @@
+import { TraceFields } from './TraceFields.tsx';
 import type { ComparisonRun, LaneResult } from '../domain/comparison.ts';
 import type { Mode } from '../domain/scenarios.ts';
 import { laneMeaning, runTitle } from '../domain/presentation.ts';
@@ -44,7 +45,7 @@ export function ComparisonView({ run, showBaseline = false, compact = false }: {
       <details className="comparison-checks"><summary>Compare every modeled check</summary><p>Not included means the bundle has no such check. Not evaluated means an earlier decision stopped evaluation.</p>
         <div className="table-scroll"><table className="check-matrix"><caption>Ordered checks against the same input snapshot</caption><thead><tr><th scope="col">Condition</th>{modes.map(mode => <th key={mode} scope="col">{mode} · {laneLabels[mode]}</th>)}</tr></thead><tbody>{rules.map(rule => <tr key={rule}><th scope="row">{rule}</th>{modes.map(mode => { const check = run.results[mode].checks.find(item => item.rule === rule); return <td key={mode}><strong>{!check ? 'Not included' : check.status === 'pass' ? '✓ Passes' : check.status === 'fail' ? '× Fails' : '— Not evaluated'}</strong>{check && <small>{check.reason}</small>}</td>; })}</tr>)}</tbody></table></div>
       </details>
-      <details><summary>Input snapshot and comparison assumptions</summary><p>Both lanes receive this same request and starting state. Re-evaluation starts independently and does not accumulate another order.</p><pre>{JSON.stringify({ request: run.request, baseline: run.baseline, requestIdentity: run.requestIdentity, modelVersion: run.modelVersion }, null, 2)}</pre><ul>{run.assumptions.map(assumption => <li key={assumption}>{assumption}</li>)}</ul></details>
+      <details><summary>Input snapshot and comparison assumptions</summary><p>Both lanes receive this same request and starting state. Re-evaluation starts independently and does not accumulate another order.</p><TraceFields values={{ request: run.request, baseline: run.baseline, requestIdentity: run.requestIdentity, modelVersion: run.modelVersion }}/><ul>{run.assumptions.map(assumption => <li key={assumption}>{assumption}</li>)}</ul></details>
       <p className="muted comparison-fairness">B is this selected tool-and-spend comparator. Conventional systems can also implement expiry, binding and other lifecycle checks. This illustrates control behavior; it does not establish that HAZOP uniquely discovers those controls.</p>
     </>}
   </section>;

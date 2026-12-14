@@ -37,12 +37,12 @@ it('shows the checked-in policy predicate and every required request field', () 
   render(<TrialView/>);
   const contract = screen.getByText('Inspect the request and policy contract').closest('details')!;
   fireEvent.click(within(contract).getByText('Inspect the request and policy contract'));
-  const [body, rule] = Array.from(contract.querySelectorAll('pre code'), code => code.textContent!);
+  const rule = contract.querySelector('pre code')!.textContent!;
   const root = resolve(process.cwd(), '../..');
   const schema = JSON.parse(readFileSync(resolve(root, 'schemas/governance-request.schema.json'), 'utf8'));
-  const request = JSON.parse(body);
-  expect(Object.keys(request).sort()).toEqual(schema.required.toSorted());
-  expect(Object.keys(request.payload).sort()).toEqual(schema.properties.payload.required.toSorted());
+  const fields = (selector: string) => Array.from(contract.querySelectorAll(selector), t => t.textContent).sort();
+  expect(fields('.request-fields > div > dt')).toEqual(schema.required.toSorted());
+  expect(fields('.request-fields dl dt')).toEqual(schema.properties.payload.required.toSorted());
   expect(readFileSync(resolve(root, 'policies/v1/procurement.rego'), 'utf8').split('\n')).toContain(rule);
 });
 
@@ -52,10 +52,10 @@ it('uses the selected run for the receipt and keeps the recorded trial independe
   for (const run of timingRuns) {
     view.rerender(<TrialView order={{ ...defaultWorkspace, run, available: 0, quoteAttempt: quoteAttempts[1] }}/>);
     const trace = screen.getByRole('region', { name: 'Trace REQ-218 through APS' });
-    const receipt = JSON.parse(trace.querySelector('.selected-receipt')!.textContent!);
+    const receipt = Object.fromEntries(Array.from(trace.querySelectorAll('.selected-receipt dt'), t => [t.textContent, t.nextElementSibling?.textContent]));
     expect(receipt).toEqual({
       task_id: 'REQ-218', action: 'purchase_mock', decision: run.results.C.decision,
-      executed: run.results.C.executed, cached: false,
+      executed: String(run.results.C.executed), cached: 'false',
       reason: run.request.approvalAge === 59 ? 'policy_allow' : 'approval_invalid',
     });
     expect(trace.textContent).toContain('Q-82 is expired');

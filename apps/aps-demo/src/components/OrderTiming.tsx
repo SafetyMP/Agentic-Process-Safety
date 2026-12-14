@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { orderTiming, probeUrl } from '../domain/orderTiming.ts';
-import { downloadText } from '../download.ts';
 
 const ticks = [-1, 0, 1];
 const names = ['1 second before', 'Approval expires', '1 second after'];
@@ -51,7 +50,12 @@ export function OrderTiming({ id = 'case-timing' }: { id?: string }) {
         The wait advances the clock after the policy check. The browser displays saved test output and calculates a proposed second check using the same offsets from expiry.</p>
       <p>The model assumes unchanged terms and no prior order. It cannot establish what a supplier received.
         This separate experiment does not replay REQ-218. <a href="https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/DISPATCH_BOUNDARY_EVALUATION.md#what-was-measured-in-the-existing-code">Reproduce the tests</a></p>
-      <button type="button" onClick={() => downloadText(JSON.stringify(row, null, 2) + '\n', 'order-timing.json', 'application/json')}>Download timing comparison</button>
+      <dl className="trace-fields" aria-label="Timing evidence">
+        <div><dt>Gateway decision</dt><dd>{recorded.decision}</dd></div>
+        <div><dt>External effect</dt><dd>{recorded.external_effect}</dd></div>
+        <div><dt>Entry and release</dt><dd>{row.proposal.input.admittedAt}s → {row.proposal.input.dispatchAt}s</dd></div>
+        <div><dt>Model reason</dt><dd>{decision.reason}</dd></div>
+      </dl>
     </details>
   </section>;
 }

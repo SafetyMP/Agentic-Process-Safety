@@ -107,7 +107,7 @@ function draftFrom(value: unknown): ScenarioDraft {
 }
 /** Local snapshots are untrusted input. Rebuild model results and validate every reference. */
 export function parseSession(serialized: string): Session {
-  if (serialized.length > 5_000_000) throw new Error('Saved session is too large to restore. Export or clear it first.');
+  if (serialized.length > 5_000_000) throw new Error('Saved session is too large to restore. Keep your current session or delete the saved copy.');
   const envelope: unknown = JSON.parse(serialized);
   if (!record(envelope) || envelope.schemaVersion !== 1 || envelope.modelVersion !== MODEL_VERSION || !record(envelope.session)) throw new Error('Saved session uses an unsupported format or model version.');
   const raw = envelope.session;

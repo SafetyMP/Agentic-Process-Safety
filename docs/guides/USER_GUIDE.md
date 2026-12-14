@@ -1,6 +1,8 @@
 # Choose a purchasing rule
 
-[Open the simulator](https://safetymp.github.io/Agentic-Process-Safety/). As purchasing lead, compare three ways to handle an order after Finance approves it. Select any numbered test to see the two decisions and the expected buyer response. A check means the action matched its target. A cross means it differed.
+[Open the simulator](https://safetymp.github.io/Agentic-Process-Safety/). As purchasing lead, decide whether to continue, seek fresh approval or investigate a possible duplicate. Try the unchanged quote at 13:55 with approval age 59 seconds. Change only the plant time to 14:05, then try only the age at 60 seconds. A supplier’s offer and a Finance approval expire independently. Each evidence change clears the prior answer.
+
+Select **Test three rules on 11 orders** to compare a separate set of synthetic cases. Select any numbered test to see the two decisions and the expected buyer response. A check means the action matched its target. A cross means it differed.
 
 | Rule | What changes across the same 11 orders |
 | --- | --- |
@@ -8,7 +10,7 @@
 | Recheck before sending | Rechecking time and quote catches all five discrepancies here. The two valid orders stay eligible. Try order 03 at the exact expiry time. |
 | Hold every order | Both valid orders wait. Three investigations and one earlier order lose their distinct responses. Try order 09 to see why a hold alone is insufficient. |
 
-**Download modeled runs** exports the entry rule and selected rule in the [paired comparison format](../DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs). Both use the browser model. The mix deliberately tests exceptions and provides no estimate of real order volumes or savings.
+**Compare the original 11 decisions** shows the rule and the target for every test. Selecting a test brings it into the inspector. The mix deliberately tests exceptions and provides no estimate of real order volumes or savings.
 
 ## Decide whether to delegate
 
@@ -16,7 +18,9 @@ Keep your release rule and inspect a numbered order. The [buyer handoff](https:/
 
 In the [pilot estimate](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-pilot), vary the assumed site hold rate independently of the eleven edge cases. The example breaks even at 50% held. Choose a [sponsor decision](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-plan), then change the rule, stock or hold rate to check the recommendation. In a shadow pilot, buyers keep release authority.
 
-[Technical evidence](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence) pairs a replayable model export with a separate gateway experiment. Switch from **No wait** to **Wait 2 sec**. A mock order went through as the approval expired. The proposed check would have held it. The links here focus sections and start with default examples when opened in a new tab. The simulator does not save your choices on reload.
+In the [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence), change the dispatch quote on order 05 to A. Move dispatch from 59 to 60 seconds. The entry check still permits the order, while the recheck holds it. Change the prior commitment to unknown and both call for investigation. **Reset technical inputs** restores the selected order. **Back to buyer note** keeps the original rule, stock and funding choice.
+
+Below the comparison is a separate gateway experiment. Switch from **No wait** to **Wait 2 sec**. A mock order went through as the approval expired. The proposed check would have held it. The links here focus sections and start with default examples when opened in a new tab. The simulator does not save your choices on reload.
 
 ## Earlier teaching case and bookmarks
 
@@ -48,11 +52,11 @@ The final decision recalls the order outcome, finance approval age, quotation, T
 
 ## For IT implementation
 
-The [technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview) begins with the dispatch benchmark. Its separate **Trace REQ-218 through APS** example uses the timing, quote and stock from the extended lesson or a copied technical link. The simulator’s stock choice applies only to its selected test. Follow the modeled purchase request, the freshness check and the unsigned receipt excerpt. At 59 seconds the adapter creates one illustrative order and records 300 simulated spend units. At 60 or 61 seconds the check denies the purchase and spend stays at zero. Expand **Change the release timing** to adjust age, quote and stock in place. **Back to simulator** returns to the business decision.
+The [separate implementation exercise](https://safetymp.github.io/Agentic-Process-Safety/#/overview) begins with the dispatch benchmark. Its separate **Trace REQ-218 through APS** example uses the timing, quote and stock from the extended lesson or an existing bookmark. The simulator’s stock choice applies only to its selected test. Follow the modeled purchase request, the freshness check and the unsigned receipt excerpt. At 59 seconds the adapter creates one illustrative order and records 300 simulated spend units. At 60 or 61 seconds the check denies the purchase and spend stays at zero. Expand **Change the release timing** to adjust age, quote and stock in place. **Back to simulator** returns to the business decision.
 
 Under **Inspect the recorded purchase calls**, switch between **B · Trial 14** and **C · Trial 15**. The table keeps the selected browser case beside each trial’s recorded approval age, decision and adapter execution. Both trials used an approval age of 61 seconds. The record details identify their shared case digest and each trial’s record hash. The published trial data omit raw signed receipts.
 
-Choose **Copy comparison link** next to the trial selector, or copy the current IT workspace address. Opening that link or refreshing restores the approval age, quote time, Thursday stock record and recorded trial. These two links open the states used to check the published workspace.
+Refreshing the implementation exercise restores the approval age, quote time, Thursday stock record and recorded trial. These two links open the states used to check the published workspace.
 
 | Comparison | What to look for |
 | --- | --- |

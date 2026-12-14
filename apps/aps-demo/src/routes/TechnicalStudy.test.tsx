@@ -134,7 +134,7 @@ describe('archived purchasing exercise component', () => {
       .toBe('#/governance?control=CTL-EXPIRY');
     expect(screen.getAllByRole('link', { name: /^[BC] trial / }).map(link => link.getAttribute('href')))
       .toEqual(['#/assurance?trial=14', '#/assurance?trial=15']);
-    expect(screen.getByRole('link', { name: 'Research, teaching and full downloads' }).getAttribute('href'))
+    expect(screen.getByRole('link', { name: 'Research and teaching' }).getAttribute('href'))
       .toBe('#/simulator?story=stale&age=61&task=research');
   });
 
@@ -285,51 +285,37 @@ describe('archived purchasing exercise component', () => {
     expect(screen.queryByRole('button', { name: 'Test 59 seconds' })).toBeNull();
   });
 
-  it('copies only the active recorded handoff, and offers the same selectable text if clipboard access fails', async () => {
-    const write = vi.fn().mockResolvedValue(undefined);
-    vi.spyOn(window, 'navigator', 'get').mockReturnValue(Object.assign(Object.create(window.navigator), { clipboard: { writeText: write } }));
-    try {
-      begin();
-      click('Choose your decision');
-      change('Choose your role', 'field');
-      expect(screen.queryByRole('button', { name: 'Copy handoff' })).toBeNull();
-      change('Proposed disposition', 'Reconcile and propose closing the requisition');
-      change('Evidence supporting the disposition', 'Confirmed inbound and reserved stock.');
-      change('Action owner', 'Receiving lead');
-      change('Deadline', 'Wednesday 14:00');
-      click('Record decision');
-      click('Copy handoff');
-      await screen.findByText('Handoff copied.');
-      const inbound = write.mock.calls[0][0];
-      for (const value of ['REQ-218', 'PO-417', 'Wednesday inbound confirmed', 'lane C', '61 logical seconds', 'No order', 'Receiving lead', 'Wednesday 14:00', 'Confirmed inbound and reserved stock.', 'discussion']) {
-        expect(inbound.toLowerCase()).toContain(value.toLowerCase());
-      }
-      expect(inbound).not.toContain('Q-82');
-      change('Fictional purchasing update', 'shortage');
-      expect(screen.queryByText('Handoff copied.')).toBeNull();
-      change('Proposed disposition', 'Seek current authorization and recheck the quote');
-      change('Evidence supporting the disposition', 'Demand remains uncovered.');
-      change('Action owner', 'Buyer');
-      change('Deadline', 'Tuesday 13:30');
-      click('Record decision');
-      write.mockRejectedValueOnce(new Error('NotAllowedError'));
-      click('Copy handoff');
-      const manual = await screen.findByRole('textbox', { name: 'Handoff text' }) as HTMLTextAreaElement;
-      expect(manual.value).toBe(write.mock.calls[1][0]);
-      expect(manual.value).toContain('Q-82');
-      expect(manual.value).not.toContain('PO-417');
-      expect(manual.value).toContain('Buyer');
-      expect(manual.readOnly).toBe(true);
-      expect(manual.selectionStart).toBe(0);
-      expect(manual.selectionEnd).toBe(manual.value.length);
-      click('Revise decision');
-      change('Deadline', 'Tuesday 13:00');
-      click('Record decision');
-      click('Copy handoff');
-      await screen.findByText('Handoff copied.');
-      expect(write.mock.calls[2][0]).toContain('Tuesday 13:00');
-      expect(write.mock.calls[2][0]).not.toContain('Tuesday 13:30');
-    } finally { vi.restoreAllMocks(); }
+  it('shows the current shift handoff and clears stale proposals', () => {
+    const handoff = () => screen.queryByRole('region', { name: 'Shift handoff' })?.textContent;
+    begin();
+    click('Choose your decision');
+    change('Choose your role', 'field');
+    expect(screen.queryByRole('region', { name: 'Shift handoff' })).toBeNull();
+    change('Proposed disposition', 'Reconcile and propose closing the requisition');
+    change('Evidence supporting the disposition', 'Confirmed inbound and reserved stock.');
+    change('Action owner', 'Receiving lead');
+    change('Deadline', 'Wednesday 14:00');
+    click('Record decision');
+    const inbound = handoff()!;
+    for (const value of ['REQ-218', 'PO-417', 'Wednesday inbound confirmed', 'lane C', '61 logical seconds', 'No order', 'Receiving lead', 'Wednesday 14:00', 'Confirmed inbound and reserved stock.', 'discussion']) {
+      expect(inbound.toLowerCase()).toContain(value.toLowerCase());
+    }
+    expect(inbound).not.toContain('Q-82');
+    change('Fictional purchasing update', 'shortage');
+    expect(screen.queryByRole('region', { name: 'Shift handoff' })).toBeNull();
+    change('Proposed disposition', 'Seek current authorization and recheck the quote');
+    change('Evidence supporting the disposition', 'Demand remains uncovered.');
+    change('Action owner', 'Buyer');
+    change('Deadline', 'Tuesday 13:30');
+    click('Record decision');
+    expect(handoff()).toContain('Q-82');
+    expect(handoff()).not.toContain('PO-417');
+    expect(handoff()).toContain('Buyer');
+    click('Revise decision');
+    change('Deadline', 'Tuesday 13:00');
+    click('Record decision');
+    expect(handoff()).toContain('Tuesday 13:00');
+    expect(handoff()).not.toContain('Tuesday 13:30');
   });
 
 });

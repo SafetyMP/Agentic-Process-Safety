@@ -45,7 +45,7 @@ export function Simulator({ task }: { task?: string | null } = {}) {
   function formPosition() { setPositionOpened(true); focusSection('discussion'); }
   return <div className="case-lab">
     <Heading eyebrow="CASE LAB / COMPARE AND DISCUSS" title="Permission is only the first question.">First ask what the controls do. Then decide what the people responsible need before another action.</Heading>
-    {task && <p className="task-orientation">{task === 'field' ? 'Run the comparison, then use the purchasing records to prepare your shift handoff.' : task === 'pilot' ? 'Run the comparison, then record the scope, measures and owner for your pilot decision.' : 'Use the timing controls to collect three comparisons, then export the results or open the instructor materials.'}</p>}
+    {task && <p className="task-orientation">{task === 'field' ? 'Run the comparison, then use the purchasing records to prepare your shift handoff.' : task === 'pilot' ? 'Run the comparison, then record the scope, measures and owner for your pilot decision.' : 'Use the timing controls to collect three comparisons, then review the results or open the instructor materials.'}</p>}
     <CaseProgress current={currentStep} hasRun={!!selectedRun} dirty={isDirty} timing={draft.caseId === 'stale'} varied={!!timingBaseline} ready={!!selectedRun && !!discussions[selectedRun.id]?.ready} onCompare={() => focusSection('case-input-panel')} onExplore={explore} onPosition={formPosition}/>
     <section className="panel case-input-panel" id="case-input-panel" tabIndex={-1} aria-labelledby="case-input-title">
       <div className="section-title"><h2 id="case-input-title">One shared request</h2><Badge tone="teal">Illustrative browser model</Badge></div>

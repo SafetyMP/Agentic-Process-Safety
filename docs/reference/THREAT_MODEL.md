@@ -2,7 +2,7 @@
 
 ## Browser investigation and research gateway
 
-The public app is a static research demonstration. Its browser comparisons, hypothetical recovery branches, evidence attachments and discussion-ready status do not authenticate a person, alter a policy or authorize a purchase. Drafts and notes live in memory unless explicitly saved in the visitor's browser. Exported briefs and session JSON contain the user's free-text notes; configuration links contain bounded inputs, not those notes. Use synthetic, non-sensitive examples. See [the user guide](../guides/USER_GUIDE.md) and [security policy](../../.github/SECURITY.md).
+The public app is a static research demonstration. Its browser comparisons, hypothetical recovery branches, evidence attachments and discussion-ready status do not authenticate a person, alter a policy or authorize a purchase. The purchasing simulator keeps choices in memory. The separate implementation exercise places bounded selections in its URL. Use synthetic, non-sensitive examples. See [the user guide](../guides/USER_GUIDE.md) and [security policy](../../.github/SECURITY.md).
 
 Frozen charts and recorded events come from committed research snapshots, separately from browser-generated comparisons. Their hashes support consistency and provenance checks, not independent authenticity or real-world safety. A passing constraint in the browser cannot establish that a quotation, stock record or demand forecast is true.
 

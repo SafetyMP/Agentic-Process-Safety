@@ -1,4 +1,3 @@
-import { CopyComparisonLink } from './CopyComparisonLink.tsx';
 import { hazards, manifest, requirements } from '../data.ts';
 import { expiryTrials } from '../domain/replication.ts';
 import { bearingsOrder } from '../domain/audience.ts';
@@ -8,8 +7,8 @@ const finding = hazards.find(h => h.provenance.scenario_id === 'REF-008')!;
 const requirement = requirements.find(r => r.hazard_id === finding.id)!;
 const expiryControl = requirement.controls.find(c => c.id === 'CTL-EXPIRY')!;
 
-export function ImplementationEvidence({ sourceRoot, run, trialNumber, onTrialChange, permalink }: {
-  sourceRoot: string; run: ComparisonRun; trialNumber: number; onTrialChange: (trial: number) => void; permalink: string;
+export function ImplementationEvidence({ sourceRoot, run, trialNumber, onTrialChange }: {
+  sourceRoot: string; run: ComparisonRun; trialNumber: number; onTrialChange: (trial: number) => void;
 }) {
   const trial = expiryTrials.find(t => t.sequence === trialNumber)!;
   const finance = trial.calls.find(c => c.action === 'finance_mock')!;
@@ -24,7 +23,6 @@ export function ImplementationEvidence({ sourceRoot, run, trialNumber, onTrialCh
         {expiryTrials.map(t => <button type="button" key={t.sequence} aria-pressed={t.sequence === trialNumber}
           onClick={() => onTrialChange(t.sequence)}>{t.configuration} · Trial {t.sequence}</button>)}
       </div>
-      <CopyComparisonLink key={permalink} permalink={permalink}/>
     </div>
     <div aria-live="polite" aria-atomic="true">
       <table className="trial-compare">

@@ -25,7 +25,7 @@ function useSessionState() {
   }, [dispatch]);
   const storage = (operation: () => string) => {
     try { setStorageMessage(operation()); }
-    catch (error) { setStorageMessage(`Browser storage unavailable: ${error instanceof Error ? error.message : 'operation failed'}. In-memory comparisons remain available for export.`); }
+    catch (error) { setStorageMessage(`Browser storage unavailable: ${error instanceof Error ? error.message : 'operation failed'}. In-memory comparisons remain available in this tab.`); }
   };
   return {
     session,

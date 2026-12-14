@@ -1,4 +1,3 @@
-import { downloadText } from '../download.ts';
 import { useState } from 'react';
 import { emptyDiscussion } from '../domain/session.ts';
 import type { DiscussionDraft } from '../domain/session.ts';
@@ -104,15 +103,11 @@ function appendDistinct(existing: string, addition: string) {
 }
 
 
-function downloadBrief(contents: string, extension: 'json' | 'md') {
-  downloadText(contents, `aps-discussion-brief.${extension}`, extension === 'json' ? 'application/json' : undefined);
-}
-
 export function DiscussionWorksheet() {
   const {
     selectedRun, runs, discussions, updateDiscussion, forkFreshApproval, isDirty, selectRun,
     saveLocal, loadLocal, deleteSaved, clearSession, storageMessage,
-    exportJSON, exportMarkdown, configLink,
+    configLink,
   } = useSession();
   const [confirmation, setConfirmation] = useState<Confirmation>(null);
   const [feedback, setFeedbackState] = useState<{ runId?: string; text: string }>({ text: '' });
@@ -136,15 +131,6 @@ export function DiscussionWorksheet() {
     if (confirmation === 'clear') clearSession();
     setConfirmation(null);
     setFeedback('');
-  }
-
-  function exportBrief(format: 'json' | 'md') {
-    try {
-      downloadBrief(format === 'json' ? exportJSON() : exportMarkdown(), format);
-      setFeedback(`${format === 'json' ? 'JSON' : 'Markdown'} discussion brief downloaded. It includes retained comparisons and their local reasoning.`);
-    } catch {
-      setFeedback('The download could not be created. Your discussion remains in this session.');
-    }
   }
 
   return <section className="panel discussion-worksheet" id="discussion" tabIndex={-1} aria-labelledby="discussion-title">
@@ -226,11 +212,9 @@ export function DiscussionWorksheet() {
     </> : <div className="empty"><p>Run a comparison to attach a recommendation to its exact inputs and outcomes. You can also load an explicitly saved local session below.</p><a className="button" href="#/simulator">Open the Case Lab →</a></div>}
 
     <details className="discussion-session-tools">
-      <summary>Keep or export this discussion</summary>
-      <p>Notes stay in memory unless you explicitly save them in this browser. Exports include all {runs.length} retained comparison{runs.length === 1 ? '' : 's'}, their input snapshots, predictions, branch relationships, and discussion drafts. No data is sent to a server.</p>
+      <summary>Review this discussion</summary>
+      <p>Notes stay in memory unless you explicitly save them in this browser. This session includes all {runs.length} retained comparison{runs.length === 1 ? '' : 's'}, their input snapshots, predictions, branch relationships, and discussion drafts. No data is sent to a server.</p>
       <div className="button-row">
-        <button type="button" disabled={!runs.length} onClick={() => exportBrief('md')}>Download discussion brief</button>
-        <button type="button" disabled={!runs.length} onClick={() => exportBrief('json')}>Download session JSON</button>
         <button type="button" onClick={saveLocal}>Save in this browser</button>
         <button type="button" onClick={() => setConfirmation('load')}>Load saved session</button>
         <button type="button" onClick={() => setConfirmation('delete')}>Delete browser copy</button>
@@ -238,10 +222,10 @@ export function DiscussionWorksheet() {
       </div>
       {configLink ? <p><a href={configLink}>Open configuration-only link →</a></p>
         : <p className="muted">Correct the draft inputs before creating a configuration-only link.</p>}
-      <p className="muted">This link carries the current draft’s case and bounded inputs only. It contains no notes, recorded outcomes, or approvals. Downloads and browser copies retain your free-text discussion.</p>
+      <p className="muted">This link carries the current draft’s case and bounded inputs only. It contains no notes, recorded outcomes, or approvals. Browser copies retain your free-text discussion.</p>
       {confirmation && <div className="notice session-confirmation" role="group" aria-label="Confirm session action">
         <p>{confirmation === 'load'
-          ? 'Loading replaces the current in-memory session with the browser copy. Export any unsaved discussion you want to keep first.'
+          ? 'Loading replaces the current in-memory session with the browser copy. Any unsaved discussion will be lost.'
           : confirmation === 'delete'
             ? 'Delete the saved browser copy? The current in-memory discussion will remain available.'
             : 'Clear all current comparisons, predictions, and notes? Your separately saved browser copy will remain available.'}</p>

@@ -141,13 +141,13 @@ it('holds the revised quote and clears the result when the buyer changes evidenc
   render(<ShortStudy/>);
   const buyer = within(screen.getByRole('region', { name: 'Can the order go out on the revised quote?' }));
   expect(buyer.getByText(/Finance approved quote A/)).toBeTruthy();
-  expect(buyer.queryByRole('button', { name: 'Download buyer handoff' })).toBeNull();
+  expect(buyer.queryByRole('region', { name: 'Buyer note' })).toBeNull();
   fireEvent.click(buyer.getByRole('button', { name: 'Hold for fresh approval' }));
   expect(buyer.getByText('Hold and return to the buyer.')).toBeTruthy();
   expect(buyer.getByText('Eligible under the earlier check')).toBeTruthy();
-  expect(buyer.getByRole('button', { name: 'Download buyer handoff' })).toBeTruthy();
+  expect(buyer.getByRole('region', { name: 'Buyer note' })).toBeTruthy();
   fireEvent.change(buyer.getByRole('combobox', { name: 'Evidence to compare' }), { target: { value: 'unknown' } });
-  expect(buyer.queryByRole('button', { name: 'Download buyer handoff' })).toBeNull();
+  expect(buyer.queryByRole('region', { name: 'Buyer note' })).toBeNull();
   fireEvent.click(buyer.getByRole('button', { name: 'Check the supplier record first' }));
   expect(buyer.getByText('Reconcile the earlier attempt.')).toBeTruthy();
 });

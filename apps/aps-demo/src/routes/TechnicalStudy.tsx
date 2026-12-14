@@ -3,8 +3,7 @@ import { studyRoles, StudyDecision, useStudyDecisions } from '../components/Stud
 import { hazards, routeLink } from '../data.ts';
 import { getCase, presetDraft } from '../domain/cases.ts';
 import { createComparison, type ComparisonRun } from '../domain/comparison.ts';
-import { comparisonCsv, expiryTrials } from '../domain/replication.ts';
-import { downloadText } from '../download.ts';
+import { expiryTrials } from '../domain/replication.ts';
 
 const purchasing = getCase('stale');
 const quotation = hazards.find(hazard => hazard.provenance.scenario_id === 'REF-008')!;
@@ -64,7 +63,7 @@ function StudyReferences() {
       <li>
         <a href="#/simulator?story=stale&age=61&task=pilot">Pilot brief</a> ·{' '}
         <a href="#/simulator?story=stale&age=61&task=field">Shift handoff</a> ·{' '}
-        <a href="#/simulator?story=stale&age=61&task=research">Research, teaching and full downloads</a>
+        <a href="#/simulator?story=stale&age=61&task=research">Research and teaching</a>
       </li>
     </ul>
   </details>;
@@ -184,7 +183,7 @@ export function TechnicalStudy({ active }: { active: boolean }) {
           <thead><tr><th scope="col">Age (logical seconds)</th><th scope="col">B orders</th><th scope="col">C orders</th></tr></thead>
           <tbody>{Object.values(runs).map(item => <tr key={item.id}><th scope="row">{item.request.approvalAge}</th><td>{item.results.B.effect?.after.orders}</td><td>{item.results.C.effect?.after.orders}</td></tr>)}</tbody>
         </table>
-        <div className="button-row"><button onClick={() => downloadText(comparisonCsv(Object.values(runs)), 'aps-short-study-timing.csv', 'text/csv;charset=utf-8')}>Download evaluated timing data</button><a href="#/simulator?task=learner">Open the learner prediction exercise</a></div>
+        <div className="button-row"><a href="#/simulator?task=learner">Open the learner prediction exercise</a></div>
       </details>
       <StudyReferences/>
     </>}
