@@ -55,6 +55,7 @@ jobs:
         env:
           PYTHONPATH: packages/engine:packages/governance
       - run: npm test
+      - run: npm run research:test
       - run: npm run typecheck
       - run: npm run demo:fixtures:check
       - run: npm run demo:production:check

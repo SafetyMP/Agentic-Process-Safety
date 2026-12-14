@@ -1,3 +1,4 @@
+import { ResearchExplorer } from '../components/ResearchExplorer.tsx';
 import { useState } from 'react';
 import { controls, runDesk, type Control } from '../domain/orderDesk.ts';
 import { DispatchWorkbench } from '../components/DispatchWorkbench.tsx';
@@ -233,6 +234,7 @@ function RuleStudy({ decision, technical }: { decision: string | null; technical
     <section className="desk-engineering" hidden={!technical} aria-labelledby="desk-evidence">
       <p className="desk-label">04 / Technical evidence</p>
       <h2 id="desk-evidence" tabIndex={-1}>Technical workspace · Inspect the selected run</h2>
+      <ResearchExplorer/>
       <div className="trace-inspection" role="region" aria-label="Selected run" aria-live="polite">
         <h3>Order {number(index)} · {rule} · {reserved}</h3>
         <p>{label}. {outcome}. Model only. No order was sent.</p>

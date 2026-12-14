@@ -5,6 +5,8 @@
   "type": "module",
   "workspaces": ["apps/aps-demo"],
   "scripts": {
+    "research": "node research/aps.mjs",
+    "research:test": "node --test research/aps.test.mjs",
     "demo:dev": "npm run dev --workspace apps/aps-demo",
     "demo:build": "npm run build --workspace apps/aps-demo",
     "demo:preview": "npm run preview --workspace apps/aps-demo",
