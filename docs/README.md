@@ -1,32 +1,24 @@
-# APS documentation map
+# APS documentation
 
-[Project README](../README.md) · [Test a purchasing rule](https://safetymp.github.io/Agentic-Process-Safety/#/study) · [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview)
+[Project overview](../README.md) · [Run locally](guides/DEVELOPMENT_REFERENCE.md) · [Use the purchasing simulation](guides/USER_GUIDE.md)
 
-## Start by intent
+## Implementation and experiments
 
-| Goal | Read first |
+| Task | Start here |
 | --- | --- |
-| Choose a rule for the purchasing agent | [Release simulator](guides/USER_GUIDE.md) · [Replay a pair of runs](DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) |
-| Compare an order before and after approval expires | [User guide](guides/USER_GUIDE.md) · [Decision models and receipts](reference/DECISION_MODELS.md) |
-| Evaluate the investment or lead a discussion | [Business-case worksheet](guides/BUSINESS_CASE.md) · [Discussion prompts](guides/AUDIENCE_WALKTHROUGHS.md) |
-| Identify research questions and limits | [Vision](guides/VISION.md) · [Dispatch study](DISPATCH_BOUNDARY_EVALUATION.md) |
-| Run or modify APS | [Local setup](../README.md#run-locally) · [Development reference](guides/DEVELOPMENT_REFERENCE.md) · [Contributing](../.github/CONTRIBUTING.md) |
-| Check a past release or research milestone | [Historical milestones, screenshots and integrity contracts](history/README.md) |
+| Understand the system | [Architecture](reference/ARCHITECTURE.md) · [Gateway protocol](reference/GOVERNANCE_ARCHITECTURE.md) · [Threat model](reference/THREAT_MODEL.md) |
+| Trace a decision | [Dispatch evaluation](reference/DISPATCH_BOUNDARY_EVALUATION.md) · [Compare two runs](reference/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) · [Decision and receipt models](reference/DECISION_MODELS.md) |
+| Test the research runtime | [Gateway operations](reference/PHASE2_OPERATIONS.md) · [Finite experiments](reference/PHASE3_OPERATIONS.md) · [Read a generated report](PHASE3_OPERATIONS.md) |
+| Inspect the browser model | [Domain modules](../apps/aps-demo/src/domain/README.md) · [Frozen data and provenance](../apps/aps-demo/src/fixtures/README.md) |
+| Review hazards and controls | [Methodology](reference/METHODOLOGY.md) · [Traceability matrix](reference/TRACEABILITY_MATRIX.md) |
 
-### Project information
+## Case and research questions
 
-- [Support](../.github/SUPPORT.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md) · [Security reporting](../.github/SECURITY.md)
-- [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md) · [Agent guide](../AGENTS.md) · [Citation metadata](../CITATION.cff)
-- [Open-source readiness](maintenance/open-source-readiness.md) · [Search visibility](maintenance/SEO.md) · [Project images](assets/README.md) · [Release simulator](assets/order-desk.jpg)
+- [Project vision](guides/VISION.md) explains what the browser, gateway and human review each establish.
+- [Business case](guides/BUSINESS_CASE.md) gives the investment assumptions. [Audience walkthroughs](guides/AUDIENCE_WALKTHROUGHS.md) guide a review with buyers, managers and engineers.
 
-## Research and implementation references
+## Maintenance and history
 
-Follow the browser model or the separate research implementation. For a recorded run, check its source and assumptions before applying the findings elsewhere.
-
-| Topic | Reference |
-| --- | --- |
-| Browser comparisons and session state | [Browser domain](../apps/aps-demo/src/domain/README.md) · [Frozen data and provenance](../apps/aps-demo/src/fixtures/README.md) |
-| Phase 1 screening and human review | [HAZOP methodology](reference/METHODOLOGY.md) · [Engine architecture](reference/ARCHITECTURE.md) |
-| Phase 2 gateway and policy workflow | [Governance architecture](reference/GOVERNANCE_ARCHITECTURE.md) · [Operations](reference/PHASE2_OPERATIONS.md) |
-| Phase 3 experiments and verification | [Experiments](PHASE3_OPERATIONS.md) · [Dispatch evaluation](DISPATCH_BOUNDARY_EVALUATION.md) |
-| Assumptions and proposed controls | [Threat model](reference/THREAT_MODEL.md) · [Traceability matrix](reference/TRACEABILITY_MATRIX.md) |
+- [Historical records](history/README.md) preserve earlier designs, evidence and integrity manifests. [Project images](assets/README.md) identify the revision behind each preview.
+- [Repository readiness](maintenance/open-source-readiness.md) · [Search visibility](maintenance/SEO.md) · [Agent instructions](../AGENTS.md) · [Citation](../CITATION.cff)
+- [Contributing](../.github/CONTRIBUTING.md) · [Support](../.github/SUPPORT.md) · [Security](../.github/SECURITY.md) · [Code of conduct](../.github/CODE_OF_CONDUCT.md)

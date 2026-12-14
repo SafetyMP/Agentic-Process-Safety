@@ -6,7 +6,7 @@ The public app is a static research demonstration. Its browser comparisons, hypo
 
 Frozen charts and recorded events come from committed research snapshots, separately from browser-generated comparisons. Their hashes support consistency and provenance checks, not independent authenticity or real-world safety. A passing constraint in the browser cannot establish that a quotation, stock record or demand forecast is true.
 
-The gateway threat model below applies to the Python/OPA research runtime, not to the public app. It preserves the Phase 2 assumptions and evidence matrix. Phase 3 adds experiments and assurance described in [Phase 3 operations](../PHASE3_OPERATIONS.md); the final Phase 2 exclusion statement is scoped to that original implementation.
+The gateway threat model below applies to the Python/OPA research runtime, not to the public app. It preserves the Phase 2 assumptions and evidence matrix. Phase 3 adds experiments and assurance described in [Phase 3 operations](PHASE3_OPERATIONS.md); the final Phase 2 exclusion statement is scoped to that original implementation.
 
 ## Retained Phase 2 threat model
 

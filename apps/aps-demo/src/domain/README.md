@@ -1,8 +1,19 @@
 # Browser comparison and investigation model
 
-This directory implements the illustrative domain used by the current APS Case Lab. Start with the [project vision](../../../../docs/guides/VISION.md), [user guide](../../../../docs/guides/USER_GUIDE.md) and [architecture](../../../../docs/reference/ARCHITECTURE.md). It is a separate TypeScript model; it does not invoke the Python/OPA gateway or mutate frozen research results.
+The purchasing simulator and [benchmark CLI](../../../../research/dispatch-benchmark.ts) share a TypeScript evaluator. Browser controls never invoke Python or OPA. [Architecture](../../../../docs/reference/ARCHITECTURE.md) · [Dispatch evaluation](../../../../docs/reference/DISPATCH_BOUNDARY_EVALUATION.md)
 
-## Current modules
+## Purchasing simulator
+
+| Module | Contract |
+| --- | --- |
+| [dispatchBoundary.ts](dispatchBoundary.ts) | Check the previous effect, approval and quote. Recheck time and terms at dispatch for the second strategy. |
+| [orderDesk.ts](orderDesk.ts) · [dispatchReview.ts](dispatchReview.ts) | Compare each rule against the same 11 orders and count missed actions separately from valid orders held. |
+| [orderTiming.ts](orderTiming.ts) | Replay the offsets in the recorded gateway probe. Keep the proposed recheck separate. |
+| [orderInvestment.ts](orderInvestment.ts) | Calculate the buyer time needed for a pilot to break even under the stated assumptions. |
+
+## Retained Case Lab modules
+
+The following modules document the earlier case comparison interface. Its saved-session and export features are outside the published purchasing flow.
 
 | Module | Contract |
 | --- | --- |
@@ -13,7 +24,7 @@ This directory implements the illustrative domain used by the current APS Case L
 | `session.ts` | Owns draft/run selection, retained predictions and run-bound discussion, explicit hypothetical recovery, bounded configuration links, saved-session validation and exports. |
 | `presentation.ts` | Derives truthful run titles, constraint meaning and case-specific causal stages from retained inputs and outcomes. |
 
-`components/SessionContext.tsx` is the shared route-level state owner. The current interaction is **Compare → Change/Inspect → Form a position**. No browser timer ages an evaluated request. An input edit creates a dirty draft; it does not relabel the selected result. Only an explicit comparison evaluates the new input.
+In that interface, `components/SessionContext.tsx` owns shared state. The interaction is **Compare → Change/Inspect → Form a position**. No browser timer ages an evaluated request. An input edit creates a dirty draft; it does not relabel the selected result. Only an explicit comparison evaluates the new input.
 
 ## Comparison and reasoning invariants
 

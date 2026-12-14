@@ -4,7 +4,7 @@
 
 ## Purchasing simulator
 
-The opening [rule comparison](../../apps/aps-demo/src/domain/orderDesk.ts) runs the [dispatch benchmark](../DISPATCH_BOUNDARY_EVALUATION.md) and passes the resulting pair into the same scorer as the local comparison command. The blanket hold always returns a hold, even when investigation or duplicate suppression is expected. The [regression test](../../apps/aps-demo/src/domain/orderDesk.test.ts) accounts for each of the eleven cases. The Lean approval results below apply separately to the timing exhibit.
+The opening [rule comparison](../../apps/aps-demo/src/domain/orderDesk.ts) runs the [dispatch benchmark](DISPATCH_BOUNDARY_EVALUATION.md) and passes the resulting pair into the same scorer as the local comparison command. The blanket hold always returns a hold, even when investigation or duplicate suppression is expected. The [regression test](../../apps/aps-demo/src/domain/orderDesk.test.ts) accounts for each of the eleven cases. The Lean approval results below apply separately to the timing exhibit.
 
 ## Browser decisions
 

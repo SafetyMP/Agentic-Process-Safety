@@ -18,7 +18,13 @@ Keep your release rule and inspect a numbered order. The [buyer handoff](https:/
 
 In the [pilot estimate](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-pilot), vary the assumed site hold rate independently of the eleven edge cases. The example breaks even at 50% held. Choose a [sponsor decision](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-plan), then change the rule, stock or hold rate to check the recommendation. In a shadow pilot, buyers keep release authority.
 
+The sponsor can finish the funding decision and compare all 11 orders without opening any developer material.
+
+## Trace a modeled decision
+
 In the [Technical workspace](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=desk-evidence), change the dispatch quote on order 05 to A. Move dispatch from 59 to 60 seconds. The entry check still permits the order, while the recheck holds it. Change the prior commitment to unknown and both call for investigation. **Reset technical inputs** restores the selected order. **Back to buyer note** keeps the original rule, stock and funding choice.
+
+The source trace links the live TypeScript result and its tests to a separate Python experiment and the purchase policy. Returning to the buyer hides those details.
 
 Below the comparison is a separate gateway experiment. Switch from **No wait** to **Wait 2 sec**. A mock order went through as the approval expired. The proposed check would have held it. The links here focus sections and start with default examples when opened in a new tab. The simulator does not save your choices on reload.
 

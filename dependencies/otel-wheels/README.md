@@ -14,4 +14,4 @@ Run the standalone check offline, without installing the full research runtime:
 APS_PYTHON=python3 bash scripts/verify-otel-wheelhouse.sh
 ```
 
-The verifier compares the exact file set and bytes with the manifest and lock, installs into a new temporary environment under `/private/tmp`, and checks dependency consistency, versions and a real SDK export. The printed evidence directory contains `export-verification.json` and `spans.json`. Expect four packages and two linked spans with the child's event. A fresh experiment requires the additional [Phase 3 setup](../../docs/PHASE3_OPERATIONS.md).
+The verifier compares the exact file set and bytes with the manifest and lock, installs into a new temporary environment under `/private/tmp`, and checks dependency consistency, versions and a real SDK export. The printed evidence directory contains `export-verification.json` and `spans.json`. Expect four packages and two linked spans with the child's event. A fresh experiment requires the additional [Phase 3 setup](../../docs/reference/PHASE3_OPERATIONS.md).
