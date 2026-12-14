@@ -8,6 +8,21 @@ The static React simulation uses fictional orders and saved experiment results. 
 
 [Run a comparison](#reproduce-the-comparison) · [Browser](#browser-and-portable-models) · [Gateway](#local-research-runtime) · [Experiments](#experiments-and-evidence) · [Verification](#verification)
 
+## Explore the local tools
+
+Run `npm run research` to list commands by runtime and maturity. The [command entry point](research/aps.mjs) keeps administrative actions in their original CLI. Use `npm run research -- fault` to list recorded faults, then `npm run research -- fault duplicate_action` to see the same attempt across the three configurations. In C, the final call returns a cached result without executing a second order. This reads the bundled evidence and needs only Node.js 22.18+.
+
+After [research setup](#local-research-runtime), try the [workflow analysis](research/workflow.py) directly.
+
+| Command | What happens |
+| --- | --- |
+| `npm run research -- screen --gaps` | Generates the register in memory and shows the five proposals without a direct control. Omit `--gaps` to inspect all 16 linked proposals. |
+| `npm run research -- policy` | Evaluates all 14 bundled cases with local OPA and exits unsuccessfully on a mismatch. No policy is activated. |
+| `npm run research -- simulate` | Executes the local mock workflow. Use `npm run research -- receipts artifacts/phase2` after `npm run governance:demo` to verify its signed audit export. |
+| `npm run research -- probe` | Runs the experimental admission clock comparison. It tests a mock adapter. External order acceptance remains untested. |
+
+Run [npm run research:test](research/aps.test.mjs) to check command routing, matched evidence, generated proposals and real policy evaluation. The command suite needs the Python environment and OPA. Set `APS_PYTHON` to use a different prepared interpreter.
+
 ## Reproduce the comparison
 
 From the repository root with Node.js 22.18+, run the benchmark without installing dependencies.

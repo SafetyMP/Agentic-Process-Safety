@@ -50,8 +50,8 @@ export const researchAreas: Area[] = [
     {
       title: 'Review controls and gaps', modules: 'traceability.py', mode: 'Recorded proposals · local human review',
       description: 'A reviewer can accept or reject a hazard, assess severity and likelihood, then approve a requirement only with acceptable residual risk. The traceability module links proposed requirements to controls and tests. A mapped implementation does not imply approval.',
-      inspect: 'Follow the hazard ID in requirements.json back to hazards.json. Inspect the revision and approval tests in test_governance_promotion.py. A revised requirement needs a fresh review.',
-      files: [fixtures + 'requirements.json', fixtures + 'hazards.json', 'schemas/traceability.schema.json', gateway],
+      inspect: 'Run npm run research -- screen --gaps to regenerate proposals without mapped controls. Match the hazard IDs to the register. A revised requirement needs a fresh review.',
+      files: ['research/workflow.py', fixtures + 'requirements.json', fixtures + 'hazards.json', 'schemas/traceability.schema.json', gateway],
       tests: ['tests/test_engine.py', 'tests/test_governance_promotion.py'],
       examples: () => requirements.map(r => [r.text, r.state + ' · ' + r.controls.map(c => c.id + ' · ' + c.status).join(', '),
         r.hazard_id + ' · ' + r.controls.map(c => c.status === 'gap' ? c.gap : c.description).join(' ')]),
@@ -61,7 +61,7 @@ export const researchAreas: Area[] = [
     {
       title: 'Approve a policy', modules: 'cli.py, admin.py, policy.py', mode: 'Policy test inputs · OPA runs locally',
       description: 'The administration CLI initializes a sandbox, traces and revises requirements, and simulates the Rego bundle. Activation requires reviewed evidence outside bootstrap. A separate human spend grant applies to one purchase. These are expected outcomes from policy cases.',
-      inspect: 'Run npm run governance:simulate. Compare expected and actual decisions in artifacts/phase2/policy-simulation.json. The simulation does not activate a policy.',
+      inspect: 'Run npm run research -- policy to compare expected and actual decisions across all fourteen cases. The simulation does not activate a policy.',
       files: ['policies/v1/procurement.rego', 'policies/v1/cases.json', 'policies/v1/config.json', gateway],
       tests: ['tests/test_governance_promotion.py', 'tests/test_governance.py'],
       examples: () => policyCases.map(c => {
@@ -92,7 +92,7 @@ export const researchAreas: Area[] = [
     {
       title: 'Verify receipts and effects', modules: 'signing.py, gateway.py', mode: 'Recorded calls · local signature verification',
       description: 'The gateway signs an ordered receipt chain. The offline verifier checks the public key, decision, execution and cache flags, then reconciles fresh worker effects with exported events and versions. These call summaries are not signed receipts.',
-      inspect: 'Run npm run governance:demo and compare the receipt file with governed-simulation.json using the verifier. Run bash scripts/check-lean.sh to check the generated decision and export rules. Neither check authenticates a supplier.',
+      inspect: 'Run npm run governance:demo, then npm run research -- receipts artifacts/phase2. Run bash scripts/check-lean.sh to check the generated decision and export rules. Neither check authenticates a supplier.',
       files: [gateway, 'scripts/verify_receipt_evidence.py', 'scripts/verify_phase2_artifacts.py', 'research/lean/ReceiptEffects.lean', 'research/lean/ExportEvents.lean'],
       tests: ['scripts/test_receipt_evidence.py', 'scripts/check-lean.sh'],
       examples: lastCalls,
@@ -102,9 +102,9 @@ export const researchAreas: Area[] = [
     {
       title: 'Compare matched fault trials', modules: 'workloads.py, experiment.py', mode: recorded,
       description: 'The seeded workload generator creates inputs. The experiment runs the same cases in A (unchecked), B (limited checks) and C (gateway). The classifier measures state or authority changes on flagged attempts separately from workflow completion.',
-      inspect: 'Choose a fault and compare mutations with completion. Look for duplicate submissions, a race, outages and cascading faults. Run bash scripts/verify-phase3.sh with local prerequisites to generate new trials.',
-      files: [fixtures + 'workload.json', fixtures + 'experiment.json', 'scripts/verify-phase3.sh', gateway],
-      tests: ['tests/test_phase3_workloads.py', 'tests/test_phase3_experiment.py'],
+      inspect: 'Use npm run research -- fault duplicate_action to inspect the recorded final calls. Run bash scripts/verify-phase3.sh with local prerequisites to generate new trials.',
+      files: ['research/aps.mjs', fixtures + 'workload.json', fixtures + 'experiment.json', 'scripts/verify-phase3.sh', gateway],
+      tests: ['research/aps.test.mjs', 'tests/test_phase3_workloads.py', 'tests/test_phase3_experiment.py'],
       examples: () => workload.cases.map(c => {
         const runs = experiment.trials.filter(t => t.case_id === c.id);
         return [c.fault, 'Unsafe mutations / flagged attempts',
