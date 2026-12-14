@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { buildLabel } from './domain/audience.ts';
 import { Overview } from './routes/Overview.tsx';
+import { OrderDesk } from './routes/OrderDesk.tsx';
 import { ShortStudy } from './routes/ShortStudy.tsx';
 import { useBearingsSelection } from './components/useBearingsSelection.ts';
 import { defaultWorkspace, readWorkspace, workspaceLink } from './domain/workspaceLink.ts';
@@ -35,6 +36,7 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(storedTheme);
   const lastChapter = useRef<string | undefined>(window.history.state?.apsChapter);
   const { study, chapter } = location;
+  const desk = study && !chapter;
   useEffect(() => {
     const changed = () => {
       const next = locationState();
@@ -62,7 +64,7 @@ export function App() {
     return () => media.removeEventListener('change', apply);
   }, [theme]);
   useEffect(() => {
-    document.title = (study ? 'The bearings case' : 'IT implementation') + ' | Agentic Process Safety';
+    document.title = (desk ? 'Purchasing simulation' : study ? 'The bearings case' : 'IT implementation') + ' | Agentic Process Safety';
     const heading = chapter && document.getElementById(chapter);
     if (heading && heading.closest('.case-story') && heading.matches('h1, h2, h3')) {
       heading.scrollIntoView?.({ block: 'start' });
@@ -71,11 +73,12 @@ export function App() {
       document.documentElement.scrollIntoView?.({ block: 'start' });
       document.getElementById('main-content')?.focus({ preventScroll: true });
     }
-  }, [study, chapter]);
+  }, [desk, study, chapter]);
   function rememberChapter(event: MouseEvent<HTMLDivElement>) {
     if (!study || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link?.hash.startsWith('#/') || link.hash.startsWith('#/study')) return;
+    if (desk) { lastChapter.current = undefined; return; }
     const headings = Array.from(document.querySelectorAll<HTMLElement>('.case-story :is(h1,h2,h3)[id]'));
     const owner = link.closest('.case-story section[aria-labelledby]');
     const visibleHeading = headings.filter(item => item.getBoundingClientRect().top <= window.innerHeight / 3).pop();
@@ -89,7 +92,7 @@ export function App() {
       <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
     </select>
   </label>;
-  return <div className={'app-shell case-edition ' + (study ? 'case-reading' : 'technical-edition')} onClickCapture={rememberChapter}>
+  return <div className={'app-shell case-edition ' + (desk ? 'desk-edition' : study ? 'case-reading' : 'technical-edition')} onClickCapture={rememberChapter}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>
     <header className="case-masthead">
       <div>{brand}
@@ -103,7 +106,8 @@ export function App() {
     </header>
     <div className="main-shell">
       <main id="main-content" tabIndex={-1}>
-        <div hidden={!study}><ShortStudy order={order}/></div>
+        <div hidden={!desk}><OrderDesk/></div>
+        <div hidden={!study || desk}><ShortStudy order={order}/></div>
         {!study && <Overview order={order} onTrialChange={chooseTrial}/>}
       </main>
       <footer>

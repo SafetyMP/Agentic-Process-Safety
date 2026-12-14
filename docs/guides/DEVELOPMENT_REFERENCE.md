@@ -1,6 +1,6 @@
 # Development reference
 
-APS has two deliberately separate execution paths: the **guided browser investigation** and the **Python/OPA research implementation**. Start with the [vision](VISION.md), [user guide](USER_GUIDE.md) or [documentation map](README.md) when you need project context. This page gives current development entry points and preserves the earlier implementation notes below.
+APS has two deliberately separate execution paths: the **guided browser investigation** and the **Python/OPA research implementation**. Start with the [vision](VISION.md), [user guide](USER_GUIDE.md) or [documentation map](../README.md) when you need project context. This page gives current development entry points and preserves the earlier implementation notes below.
 
 ## Current development workflow
 
@@ -11,7 +11,7 @@ npm ci
 npm run demo:dev
 ```
 
-Open the Vite URL at `/` or `#/study` for the interactive bearings case. The compact implementation workspace at `#/overview` links to the research gateway, policy and verification sources. The browser app runs locally and makes no calls to the research gateway, OPA or a procurement service. [Browser model](../apps/aps-demo/src/domain/README.md)
+Open the Vite URL at `/` or `#/study` for the purchasing rule simulator. Use `#/study?section=case-opening` to follow the bearings order. The compact implementation workspace at `#/overview` links to the research gateway, policy and verification sources. The browser app runs locally and makes no calls to the research gateway, OPA or a procurement service. [Browser model](../../apps/aps-demo/src/domain/README.md)
 
 Run the checks appropriate to frontend changes:
 
@@ -35,7 +35,7 @@ PLAYWRIGHT_BROWSERS_PATH=.harness/playwright TMPDIR="$PWD/.harness/tmp" npx play
 APS_BROWSER=chromium PLAYWRIGHT_BROWSERS_PATH=.harness/playwright npm run demo:e2e
 ```
 
-The browser checks exercise approval age, financial assumptions, recommendation choices and the IT workspace. Inspect results on desktop and mobile and test the controls by keyboard. Browser installation and launch may need host permissions. Run `npm run demo:preview` to inspect a production build at the printed local address.
+The browser checks exercise the modeled release rules, exported runs, approval age, financial assumptions, recommendation choices and the IT workspace. Inspect results on desktop and mobile and test the controls by keyboard. Browser installation and launch may need host permissions. Run `npm run demo:preview` to inspect a production build at the printed local address.
 
 ## Research commands
 
@@ -50,18 +50,18 @@ npm run typecheck
 npm run demo
 ```
 
-Use [Phase 2 operations](PHASE2_OPERATIONS.md) for policy and gateway commands, [Phase 3 operations](PHASE3_OPERATIONS.md) for finite experiments and attested assurance, and [methodology](METHODOLOGY.md) for human review boundaries. These are research workflows, separate from the browser's illustrative comparisons. Full `scripts/verify.sh` and Phase 3 commands include broader research work; inspect their scope before running them for a documentation or presentation-only change.
+Use [Phase 2 operations](../reference/PHASE2_OPERATIONS.md) for policy and gateway commands, [Phase 3 operations](../PHASE3_OPERATIONS.md) for finite experiments and attested assurance, and [methodology](../reference/METHODOLOGY.md) for human review boundaries. These are research workflows, separate from the browser's illustrative comparisons. Full `scripts/verify.sh` and Phase 3 commands include broader research work; inspect their scope before running them for a documentation or presentation-only change.
 
 ## Release and evidence maintenance
 
 The guided experience was deployed from [PR #32](https://github.com/SafetyMP/Agentic-Process-Safety/pull/32), commit `3ddc4ae9a0dc42c5af98fa7818121cf18a1b364f`, on 2026-11-14. [Deployment run 43645203614](https://github.com/SafetyMP/Agentic-Process-Safety/actions/runs/43645203614) passed. That release passed 233 built-site and 233 live-site browser checks; all nine published files matched its authenticated artifact. This is a dated release observation, not acceptance of subsequent source changes.
 
-[The Pages workflow](../.github/workflows/deploy-pages.yml) builds, checks and deploys only `apps/aps-demo/dist`. Source-bound evidence identifies the commit, workflow, run, artifact and reviewed screenshots. Changes to source or discovery assets require fresh evidence; changing a prior receipt does not validate a new release. Preserve historical ZIPs, review records, original fixtures and production-integrity pins.
+[The Pages workflow](../../.github/workflows/deploy-pages.yml) builds, checks and deploys only `apps/aps-demo/dist`. Source-bound evidence identifies the commit, workflow, run, artifact and reviewed screenshots. Changes to source or discovery assets require fresh evidence; changing a prior receipt does not validate a new release. Preserve historical ZIPs, review records, original fixtures and production-integrity pins.
 
 - `npm run demo:fixtures:audit` checks available local originals and explicitly reports missing ignored sources; clean CI uses the committed snapshot contract.
-- `scripts/verify-linux-predeploy-evidence.mjs` verifies a reviewed PR artifact without attesting deployment.
+- `scripts/verify-linux-predeploy-evidence.mjs` checks a reviewed PR artifact on the four eligible release branches. The simulator contract binds twelve journeys, seven captures, the current read-only workflow and exact package files. Run `node --test scripts/verify-linux-predeploy-evidence.test.mjs scripts/verify-linux-ci-evidence.test.mjs` when changing these contracts. Synthetic rejection tests cannot establish deployment.
 - `scripts/verify-linux-ci-evidence.mjs` verifies the hosted Linux deployment receipt against exact source/build evidence and authenticated metadata.
-- See [search visibility](SEO.md) for canonical URLs, static discovery assets and external indexing limits.
+- See [search visibility](../maintenance/SEO.md) for canonical URLs, static discovery assets and external indexing limits.
 
 ## Historical development notes
 
@@ -70,11 +70,11 @@ The following snapshot is preserved for provenance. Its old interface controls, 
 <details>
 <summary>Read the retained README and development snapshot</summary>
 
-This document preserves the detailed README notes from the main-branch snapshot used for the README restructuring. Publication status, run identities and validation observations below are retained historical notes, not fresh verification. Start with the [project README](../README.md) for onboarding.
+This document preserves the detailed README notes from the main-branch snapshot used for the README restructuring. Publication status, run identities and validation observations below are retained historical notes, not fresh verification. Start with the [project README](../../README.md) for onboarding.
 
 ## Research implementation and retained notes
 
-Research sandbox; hazards remain unverified and human approvals pending. See [Contributing](../CONTRIBUTING.md), [Code of conduct](../CODE_OF_CONDUCT.md), [Security](../SECURITY.md) and [Support](../SUPPORT.md). Project-owned material is offered under [Apache-2.0](../LICENSE), subject to preserved third-party terms and the pending source-data/rights review in the [readiness audit](../docs/open-source-readiness.md). No remote settings, release rights or industrial suitability are certified.
+Research sandbox; hazards remain unverified and human approvals pending. See [Contributing](../../.github/CONTRIBUTING.md), [Code of conduct](../../.github/CODE_OF_CONDUCT.md), [Security](../../.github/SECURITY.md) and [Support](../../.github/SUPPORT.md). Project-owned material is offered under [Apache-2.0](../../LICENSE), subject to preserved third-party terms and the pending source-data/rights review in the [readiness audit](../maintenance/open-source-readiness.md). No remote settings, release rights or industrial suitability are certified.
 
 The static demonstration targets [safetymp.github.io/Agentic-Process-Safety](https://safetymp.github.io/Agentic-Process-Safety/). **Deployment has not been verified.** The isolated React/TypeScript app in `apps/aps-demo` runs entirely in the visitor's browser: no account, API key, paid inference, backend, telemetry or installation is required. The original Python/OPA research implementation remains separate.
 
@@ -134,7 +134,7 @@ All hazards remain unverified, all requirements proposed, ratings null and actua
 
 ### Deployment and maintenance
 
-[deploy-pages.yml](../.github/workflows/deploy-pages.yml) validates production integrity, snapshots and available sources, lint, types, tests, build, static safety and real built-site browser checks before uploading only `apps/aps-demo/dist`. It runs on `main` pushes or manual dispatch. Build has `contents: read`; deployment alone has `pages: write` and `id-token: write`, requires build and uses the `github-pages` environment. Official Actions are pinned to verified repository tag commits; concurrency prevents simultaneous deployments. Browser failures prevent deployment.
+[deploy-pages.yml](../../.github/workflows/deploy-pages.yml) validates production integrity, snapshots and available sources, lint, types, tests, build, static safety and real built-site browser checks before uploading only `apps/aps-demo/dist`. It runs on `main` pushes or manual dispatch. Build has `contents: read`; deployment alone has `pages: write` and `id-token: write`, requires build and uses the `github-pages` environment. Official Actions are pinned to verified repository tag commits; concurrency prevents simultaneous deployments. Browser failures prevent deployment.
 
 The canonical project URL is `https://safetymp.github.io/Agentic-Process-Safety/`. Authenticated read-only metadata confirms the existing public repository and workflow Pages configuration; the latest published parent is `9910d10e924d2ee8cfe7e1dc400fbc2066cefbb7`. Its successful Linux CI did not detect the live case-sensitive asset-path failure. Publication of the portable-base fix remains pending.
 
@@ -144,11 +144,11 @@ For updates, keep exact frontend dependency pins and the root lock consistent, r
 
 An auditable, deterministic HAZOP screening engine and sandbox procurement swarm. Five workers model demand forecasting, inventory, supplier selection, finance approval and purchase execution under an orchestrator. All tools are simulated. No real purchase or payment can be made by this implementation.
 
-Phase 2 adds an independent OPA/Rego gateway, scoped identities, policy-gated simulated adapters, atomic transaction controls, signed authorization receipts, and a human-controlled traceability/policy workflow. Start with [governance architecture](../docs/GOVERNANCE_ARCHITECTURE.md), [threat model](../docs/THREAT_MODEL.md), and [operator commands](../docs/PHASE2_OPERATIONS.md). The default demo now runs through this gateway.
+Phase 2 adds an independent OPA/Rego gateway, scoped identities, policy-gated simulated adapters, atomic transaction controls, signed authorization receipts, and a human-controlled traceability/policy workflow. Start with [governance architecture](../reference/GOVERNANCE_ARCHITECTURE.md), [threat model](../reference/THREAT_MODEL.md), and [operator commands](../reference/PHASE2_OPERATIONS.md). The default demo now runs through this gateway.
 
-Phase 3 adds finite adversarial A/B/C experiments, evidence-bound detection and containment measurements, paired OPA policy enforcement ablation, real OpenTelemetry SDK export, an offline dashboard, technical reports, content-triggered regression and source-bound test execution attestation. Start with [Phase 3 operations](../docs/PHASE3_OPERATIONS.md) for complete fresh assurance, evidence inspection and residual limits. Historical checkpoints describe earlier partial states; their missing-adapter lists are not current gaps.
+Phase 3 adds finite adversarial A/B/C experiments, evidence-bound detection and containment measurements, paired OPA policy enforcement ablation, real OpenTelemetry SDK export, an offline dashboard, technical reports, content-triggered regression and source-bound test execution attestation. Start with [Phase 3 operations](../PHASE3_OPERATIONS.md) for complete fresh assurance, evidence inspection and residual limits. Historical checkpoints describe earlier partial states; their missing-adapter lists are not current gaps.
 
-The initially empty repository is now a TypeScript/Python monorepo. See [architecture](../docs/ARCHITECTURE.md) for inspection findings and component boundaries, and [methodology](../docs/METHODOLOGY.md) for guidewords, review gates, identity rules, risk conventions and limitations.
+The initially empty repository is now a TypeScript/Python monorepo. See [architecture](../reference/ARCHITECTURE.md) for inspection findings and component boundaries, and [methodology](../reference/METHODOLOGY.md) for guidewords, review gates, identity rules, risk conventions and limitations.
 
 ## Setup and verification
 
@@ -176,7 +176,7 @@ Outputs include 96 initially unverified findings, cascade paths, 16 curated refe
 
 ## Phase 3 verification
 
-After setup, [prepare the pinned wheels](../dependencies/otel-wheels/README.md) before running the following commands from the repository root. The wheelhouse guide also gives a standalone SDK check for a fresh checkout.
+After setup, [prepare the pinned wheels](../../dependencies/otel-wheels/README.md) before running the following commands from the repository root. The wheelhouse guide also gives a standalone SDK check for a fresh checkout.
 
 ```sh
 .venv/bin/python -m pip install --no-index --find-links dependencies/otel-wheels --require-hashes -r dependencies/otel-wheels/requirements.lock
@@ -185,7 +185,7 @@ bash scripts/verify-otel-wheelhouse.sh
 bash scripts/verify-phase3.sh
 ```
 
-`verify-phase3.sh` is the primary complete fresh attested assurance workflow. It prints a new `artifacts/phase3/acceptance-*` directory with logs, acceptance, report, dashboard and the run ledger. See [operations](../docs/PHASE3_OPERATIONS.md) for prerequisites, inspection, seed controls and limitations.
+`verify-phase3.sh` is the primary complete fresh attested assurance workflow. It prints a new `artifacts/phase3/acceptance-*` directory with logs, acceptance, report, dashboard and the run ledger. See [operations](../PHASE3_OPERATIONS.md) for prerequisites, inspection, seed controls and limitations.
 
 ## Human review example
 
@@ -203,7 +203,7 @@ AI-generated findings remain marked as such even after review. Approval requires
 
 ### Readiness revision evidence limit
 
-This PR adds community documentation and npm license metadata. The retained Linux browser evidence is bound to the earlier source manifest; metadata changes make it stale. No current browser acceptance, CI success, deployment or human approval is claimed. See the [readiness audit](../docs/open-source-readiness.md) for validation and owner gates.
+This PR adds community documentation and npm license metadata. The retained Linux browser evidence is bound to the earlier source manifest; metadata changes make it stale. No current browser acceptance, CI success, deployment or human approval is claimed. See the [readiness audit](../maintenance/open-source-readiness.md) for validation and owner gates.
 
 
 </details>

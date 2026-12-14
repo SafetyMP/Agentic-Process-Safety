@@ -1,6 +1,18 @@
-# Explore the bearings case
+# Choose a purchasing rule
 
-Requisition **REQ-218** calls for 24 bearings by Thursday at 08:00. Follow the planner, buyer and finance approver as they establish the need, supplier terms and spending authority. Then examine what happens when someone else releases the order later. [Open the case](https://safetymp.github.io/Agentic-Process-Safety/#/study)
+[Open the simulator](https://safetymp.github.io/Agentic-Process-Safety/). As purchasing lead, compare three ways to handle an order after Finance approves it. Select any numbered test to see the two decisions and the expected buyer response. A check means the action matched its target. A cross means it differed.
+
+| Rule | What changes across the same 11 orders |
+| --- | --- |
+| Check at entry | Three invalid orders could pass. Two more could pass without reliable timestamps. Inspect order 05 to see a different quote despite fresh approval. |
+| Recheck before sending | Rechecking time and quote catches all five discrepancies here. The two valid orders stay eligible. Try order 03 at the exact expiry time. |
+| Hold every order | Both valid orders wait. Three investigations and one earlier order lose their distinct responses. Try order 09 to see why a hold alone is insufficient. |
+
+**Download modeled runs** exports the entry rule and selected rule in the [paired comparison format](../DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs). Both use the browser model. The mix deliberately tests exceptions and provides no estimate of real order volumes or savings.
+
+## Follow one order through the plant
+
+Requisition **REQ-218** calls for 24 bearings by Thursday at 08:00. Follow the planner, buyer and finance approver as they establish the need, supplier terms and spending authority. Then examine what happens when someone else releases the order later. [Open the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
 
 ## Understand what is at stake
 
@@ -39,4 +51,4 @@ Choose **Copy comparison link** next to the trial selector, or copy the current 
 
 Open **Inspect the request and policy contract** for the sample request, the fields in `purchase_binding`, the admission-time expiry check and the Rego rule that consumes `approval_ok`. Then open **Trace the HAZOP finding to the control**. REF-008 describes a late purchase on an expired supplier quote. Its proposed “Expire quotations” requirement maps to `CTL-EXPIRY` v1. Trials 14 and 15 exercise finance-approval freshness. To establish the supplier price still held, the site would need evidence about the quote itself.
 
-Below the inspector, the release path and test matrix show where to enforce the check and how to test expiry and approval mismatch. **Verify the control in the repository** links the research source and focused expiry tests. [Implementation workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview) · [Research gateway architecture](GOVERNANCE_ARCHITECTURE.md) · [Development reference](DEVELOPMENT_REFERENCE.md)
+Below the inspector, the release path and test matrix show where to enforce the check and how to test expiry and approval mismatch. **Verify the control in the repository** links the research source and focused expiry tests. [Implementation workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview) · [Research gateway architecture](../reference/GOVERNANCE_ARCHITECTURE.md) · [Development reference](DEVELOPMENT_REFERENCE.md)

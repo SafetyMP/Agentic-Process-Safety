@@ -7,12 +7,12 @@ const titles = Object.freeze({
   'guide.html': 'APS Project Guide | Compare Controls, Trace Causes, Examine Evidence',
 });
 const sharingTitles = Object.freeze({
-  'index.html': 'REQ-218: The bearings are due Thursday | APS',
-  'guide.html': 'REQ-218: The bearings are due Thursday | APS case guide',
+  'index.html': 'Which orders can the agent send? | APS',
+  'guide.html': 'Which orders can the agent send? | APS case guide',
 });
 export const guideSources = Object.freeze([
   'https://github.com/SafetyMP/Agentic-Process-Safety',
-  ...['docs/VISION.md', 'docs/USER_GUIDE.md', 'docs/README.md', 'docs/METHODOLOGY.md', 'CONTRIBUTING.md'].map(path => `https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/${path}`),
+  ...['docs/guides/VISION.md', 'docs/guides/USER_GUIDE.md', 'docs/README.md', 'docs/reference/METHODOLOGY.md', '.github/CONTRIBUTING.md'].map(path => `https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/${path}`),
 ]);
 
 // Closed page mapping: canonical metadata never loads a remote resource.
@@ -59,13 +59,13 @@ function verifyPage(html, page) {
   assert.match(html, /<link rel="sitemap" type="application\/xml" href="\.\/sitemap.xml">/);
   assert.match(html, /<link rel="image_src" href="\.\/social-preview\.jpg">/);
   for (const attribute of ['property="og:image"', 'name="twitter:image"']) {
-    assert.ok(html.includes(`<meta ${attribute} content="${canonical}social-preview.jpg?v=req-218">`), 'Inconsistent local social image');
+    assert.ok(html.includes(`<meta ${attribute} content="${canonical}social-preview.jpg?v=blueprint">`), 'Inconsistent local social image');
   }
   assert.ok(html.includes('<meta property="og:image:width" content="1440">'), 'Incorrect preview width');
   assert.ok(html.includes('<meta property="og:image:height" content="960">'), 'Incorrect preview height');
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
   for (const attribute of ['property="og:image:alt"', 'name="twitter:image:alt"']) {
-    assert.ok(html.includes(`<meta ${attribute} content="The bearings are due Thursday. The APS case opens with 24 bearings needed for assembly and shows how the order moves from planning to receiving.">`), 'Missing truthful image alternative');
+    assert.ok(html.includes(`<meta ${attribute} content="A bearing blueprint accompanies the purchasing simulator. Checking only at entry allows three invalid orders among 11 test cases.">`), 'Missing truthful image alternative');
   }
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(json, 'Missing structured data');

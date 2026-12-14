@@ -1,6 +1,6 @@
 # Browser comparison and investigation model
 
-This directory implements the illustrative domain used by the current APS Case Lab. Start with the [project vision](../../../../docs/VISION.md), [user guide](../../../../docs/USER_GUIDE.md) and [architecture](../../../../docs/ARCHITECTURE.md). It is a separate TypeScript model; it does not invoke the Python/OPA gateway or mutate frozen research results.
+This directory implements the illustrative domain used by the current APS Case Lab. Start with the [project vision](../../../../docs/guides/VISION.md), [user guide](../../../../docs/guides/USER_GUIDE.md) and [architecture](../../../../docs/reference/ARCHITECTURE.md). It is a separate TypeScript model; it does not invoke the Python/OPA gateway or mutate frozen research results.
 
 ## Current modules
 

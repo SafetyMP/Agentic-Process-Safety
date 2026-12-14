@@ -17,7 +17,7 @@ export function ShortStudy({ order }: { order: ReturnType<typeof useBearingsSele
   const { run, setRun, quoteAttempt, setQuoteAttempt, available, setAvailable } = order;
   const work = orderWork(run, quoteAttempt, available);
   return <article className="case-story" aria-labelledby="case-opening">
-    <header className="case-opening" data-case-opening="aps">
+    <header className="case-opening">
       <div>
         <p className="eyebrow">North assembly · Fictional purchasing case</p>
         <h1 id="case-opening" tabIndex={-1}>The bearings are due Thursday.</h1>

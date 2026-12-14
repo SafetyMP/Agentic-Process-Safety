@@ -6,7 +6,7 @@ Phase 2 implements local authorization and audit controls around the existing si
 
 This document describes the current implementation and the evidence required for acceptance. Final acceptance requires the trusted verifier's **fresh full baseline regression**, current artifact/schema and policy immutability checks, and a coordinating-chat validation of a fresh controller completion receipt. Existing logs and JSON files are inspectable evidence, but their presence alone does not establish that those checks passed for the current checkout. The controller completion receipt is distinct from the application's signed authorization receipts.
 
-The design and trust boundaries are documented in [governance architecture](../../GOVERNANCE_ARCHITECTURE.md), attack assumptions and residual risks in the [threat model](../../THREAT_MODEL.md), and provisioning, verification, review, promotion and recovery commands in [operations](../../PHASE2_OPERATIONS.md). [Traceability](../../TRACEABILITY_MATRIX.md) links the proposed requirements to source, named tests and explicit coverage gaps. [Methodology](../../METHODOLOGY.md) retains the human HAZOP review gates.
+The design and trust boundaries are documented in [governance architecture](../../reference/GOVERNANCE_ARCHITECTURE.md), attack assumptions and residual risks in the [threat model](../../reference/THREAT_MODEL.md), and provisioning, verification, review, promotion and recovery commands in [operations](../../reference/PHASE2_OPERATIONS.md). [Traceability](../../reference/TRACEABILITY_MATRIX.md) links the proposed requirements to source, named tests and explicit coverage gaps. [Methodology](../../reference/METHODOLOGY.md) retains the human HAZOP review gates.
 
 ## Implemented controls and their limits
 

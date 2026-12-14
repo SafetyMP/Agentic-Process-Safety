@@ -30,3 +30,6 @@ artifacts/*
 
 # Recreated from the committed OpenTelemetry hash lock.
 /dependencies/otel-wheels/*.whl
+
+# Local Playwright review output is retained separately as a CI artifact.
+/docs/screenshots/

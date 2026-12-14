@@ -3,7 +3,7 @@ description: Report a reproducible app, documentation or research-implementation
 body:
   - type: markdown
     attributes:
-      value: "For vulnerabilities follow SECURITY.md privately. Use synthetic examples; never post secrets, operational data or confidential reference answers. Review discussion exports before sharing them."
+      value: "For vulnerabilities follow .github/SECURITY.md privately. Use synthetic examples; never post secrets, operational data or confidential reference answers. Review discussion exports before sharing them."
   - type: dropdown
     id: component
     attributes:

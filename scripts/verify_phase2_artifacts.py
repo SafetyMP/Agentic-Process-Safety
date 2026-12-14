@@ -54,5 +54,5 @@ lines += ['', 'Control sources resolve under `packages/governance/aps_governance
           'The disposable demo bootstraps only a sandbox baseline. Receipts record authorization '
           'decisions and are not safety proof. Local OS/keys are trusted; TLS/remote deployment '
           'and external ledger anchoring are absent. See `THREAT_MODEL.md`.', '']
-(root / 'docs/TRACEABILITY_MATRIX.md').write_text('\n'.join(lines))
+(root / 'docs/reference/TRACEABILITY_MATRIX.md').write_text('\n'.join(lines))
 print('Validated current report, exact proposals, policy simulation, public-key receipt chain, and latency schemas; rendered 16 proposed trace rows.')

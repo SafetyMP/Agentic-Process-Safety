@@ -2,7 +2,7 @@
 
 ## How the current investigation uses HAZOP
 
-APS asks which conditions must still hold when an agent acts within a coordinated workflow. Its guided experience makes a specific request and its assumptions visible, compares selected control bundles, follows the causal condition, and asks the user to form a supported next step. The [vision](VISION.md) frames the research questions; the [user guide](USER_GUIDE.md) explains the interaction.
+APS asks which conditions must still hold when an agent acts within a coordinated workflow. Its guided experience makes a specific request and its assumptions visible, compares selected control bundles, follows the causal condition, and asks the user to form a supported next step. The [vision](../guides/VISION.md) frames the research questions; the [user guide](../guides/USER_GUIDE.md) explains the interaction.
 
 The screening procedure below is one source of candidate hazards and controls. Browser comparisons illustrate defined checks; they do not establish that HAZOP uniquely discovers those checks or improves hazard quality compared with another method. The recorded experiments are finite synthetic observations. Neither those observations nor browser test passes establish participant comprehension, operational control effectiveness or human risk acceptance.
 

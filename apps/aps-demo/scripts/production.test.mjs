@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import { verifyProductionBoundary } from './production.mjs';
 
 const source = fileURLToPath(new URL('../../../', import.meta.url));
-const inspectionPath = 'docs/STATIC_DEMO_INSPECTION.json';
-const additionsPath = 'docs/STATIC_DEMO_PRODUCTION_ADDITIONS.json';
+const inspectionPath = 'docs/integrity/STATIC_DEMO_INSPECTION.json';
+const additionsPath = 'docs/integrity/STATIC_DEMO_PRODUCTION_ADDITIONS.json';
 const inspection = JSON.parse(readFileSync(resolve(source, inspectionPath)));
 const additions = JSON.parse(readFileSync(resolve(source, additionsPath)));
 const baselineFile = 'packages/governance/aps_governance/gateway.py';

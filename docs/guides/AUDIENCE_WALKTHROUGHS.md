@@ -1,6 +1,6 @@
 # Discuss the purchasing case
 
-Use the same decision in a team meeting or a class. Before showing the timing exhibit, ask the group to explain how the site normally gets the parts and what could go wrong during the wait. [Explore the case](https://safetymp.github.io/Agentic-Process-Safety/#/study)
+Use the same decision in a team meeting or a class. Before showing the timing exhibit, ask the group to explain how the site normally gets the parts and what could go wrong during the wait. [Explore the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
 
 1. **Establish the problem.** A request for 24 bearings is waiting. What did finance authorize? What does the assembly planner still need to know? Which records could show that a late handoff caused a missed need date?
 2. **Predict the release.** Finance approval is current for less than 60 logical seconds. What should happen at 59 seconds? At 60? Change the timing exhibit and explain which rule changes its decision.

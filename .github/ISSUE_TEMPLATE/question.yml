@@ -3,7 +3,7 @@ description: Ask about the guided app, local development or what an observation 
 body:
   - type: markdown
     attributes:
-      value: "Start with README.md, docs/USER_GUIDE.md and SUPPORT.md. Keep vulnerabilities and confidential pilot evidence private."
+      value: "Start with README.md, docs/guides/USER_GUIDE.md and .github/SUPPORT.md. Keep vulnerabilities and confidential pilot evidence private."
   - type: textarea
     id: context
     attributes:

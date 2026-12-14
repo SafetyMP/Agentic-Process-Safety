@@ -2,18 +2,19 @@
 import assert from 'node:assert/strict';
 
 export const interactiveRunnerPins = Object.freeze({
-  'apps/aps-demo/scripts/audience-e2e.mjs': 'c87d0f6b474634ccb67d7de6f6002a07760c0432f87c1934ea02b3d6ee09c255',
-  'package.json': '820323b063928ea1b07b9dd883b2a6763dd84f3fd7fbea59860531071fc8ddb5',
+  'apps/aps-demo/scripts/audience-e2e.mjs': '882f57cd15931329863215e28613eb378703e4de48c97581ec9dc274017a7d4c',
+  'package.json': 'c5a51cf36459d4401bf9c8d49cdb7b7a902aeb8bacfcc3dc0176f1f14fdb49c4',
 });
 
 export const interactiveChecks = Object.freeze([
+  'purchasing rule comparison', 'changed-quote buyer handoff',
   'opening-and-scope', 'approval-boundary', 'investment-sensitivity', 'universal-decision',
   'implementation-workspace', 'chapter-return', 'legacy-bookmarks', 'responsive-themes',
   'static-guide', 'static-network',
 ]);
 export const interactiveCaptures = Object.freeze([
-  'case-opening', 'approval-boundary', 'investment-sensitivity', 'case-decision',
-  'implementation', 'case-mobile-dark', 'implementation-mobile-light',
+  'case-opening', 'case-mobile-dark', 'approval-boundary', 'investment-sensitivity', 'case-decision',
+  'implementation', 'implementation-mobile-light',
 ].map(name => `docs/screenshots/${name}.jpg`));
 
 export function verifyInteractiveResult(result, reviewedChecks) {

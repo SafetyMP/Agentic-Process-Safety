@@ -1,6 +1,6 @@
 # Working in APS
 
-APS is a research sandbox for investigating agent workflow failures through same-request comparisons, concrete causal paths, source-linked evidence and human reasoning. Read [README.md](README.md), [the vision](docs/VISION.md) and [the documentation map](docs/README.md) before substantial changes. The [user guide](docs/USER_GUIDE.md) describes the current app. Historical plans and receipts describe their own revisions; they are not current acceptance evidence.
+APS is a research sandbox for investigating agent workflow failures through same-request comparisons, concrete causal paths, source-linked evidence and human reasoning. Read [README.md](README.md), [the vision](docs/guides/VISION.md) and [the documentation map](docs/README.md) before substantial changes. The [user guide](docs/guides/USER_GUIDE.md) describes the current app. Historical plans and receipts describe their own revisions; they are not current acceptance evidence.
 
 ## Find the owning source
 
@@ -26,7 +26,7 @@ Inspect the implementation and its focused tests before changing a contract. The
 
 ## Checks and delivery
 
-Run commands from the repository root. See [Contributing](CONTRIBUTING.md) for the change-to-check mapping and [development reference](docs/DEVELOPMENT_REFERENCE.md) for runtime prerequisites.
+Run commands from the repository root. See [Contributing](.github/CONTRIBUTING.md) for the change-to-check mapping and [development reference](docs/guides/DEVELOPMENT_REFERENCE.md) for runtime prerequisites.
 
 ```sh
 npm ci
