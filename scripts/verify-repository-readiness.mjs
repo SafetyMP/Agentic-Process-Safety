@@ -1,12 +1,15 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { resolve, dirname, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const documents = [
-  'README.md', 'AGENTS.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'SECURITY.md', 'SUPPORT.md',
-  'docs/README.md', 'docs/VISION.md', 'docs/USER_GUIDE.md', 'docs/SEO.md', 'docs/assets/README.md',
-  'docs/DEVELOPMENT_REFERENCE.md', 'docs/ARCHITECTURE.md', 'docs/METHODOLOGY.md',
-  'docs/GOVERNANCE_ARCHITECTURE.md', 'docs/THREAT_MODEL.md', 'docs/open-source-readiness.md',
+  'README.md', 'AGENTS.md', '.github/CONTRIBUTING.md', '.github/CODE_OF_CONDUCT.md', '.github/SECURITY.md', '.github/SUPPORT.md',
+  'docs/README.md', 'docs/history/README.md', 'docs/guides/AUDIENCE_WALKTHROUGHS.md',
+  'docs/guides/BUSINESS_CASE.md', 'docs/reference/DECISION_MODELS.md', 'docs/reference/TRACEABILITY_MATRIX.md',
+  'docs/reference/PHASE2_OPERATIONS.md', 'docs/PHASE3_OPERATIONS.md', 'docs/DISPATCH_BOUNDARY_EVALUATION.md',
+  'docs/guides/VISION.md', 'docs/guides/USER_GUIDE.md', 'docs/maintenance/SEO.md', 'docs/assets/README.md',
+  'docs/guides/DEVELOPMENT_REFERENCE.md', 'docs/reference/ARCHITECTURE.md', 'docs/reference/METHODOLOGY.md',
+  'docs/reference/GOVERNANCE_ARCHITECTURE.md', 'docs/reference/THREAT_MODEL.md', 'docs/maintenance/open-source-readiness.md',
   'apps/aps-demo/src/domain/README.md', '.github/PULL_REQUEST_TEMPLATE.md',
 ];
 export function verify(root) {
@@ -27,10 +30,16 @@ export function verify(root) {
       }
     }
   }
-  const index = read('docs/README.md');
-  const indexed = new Set([...index.matchAll(/\[[^\]\n]+\]\(([^)\s]+)\)/g)]
-    .map(match => match[1].split('#')[0]).filter(path => path && !/^(https?:|mailto:)/.test(path))
-    .map(path => resolve(root, 'docs', decodeURIComponent(path))));
+  // Only documentation reachable from an index counts. The historical catalog
+  // can move off the main page without letting an orphaned catalog pass.
+  const indexed = new Set([resolve(root, 'docs/README.md')]);
+  for (const page of indexed) {
+    if (basename(page) !== 'README.md' || !page.startsWith(resolve(root, 'docs') + sep) || !existsSync(page)) continue;
+    for (const link of readFileSync(page, 'utf8').matchAll(/\[[^\]\n]+\]\(([^)\s]+)\)/g)) {
+      const path = link[1].split('#')[0];
+      if (path && !/^(https?:|mailto:)/.test(path)) indexed.add(resolve(dirname(page), decodeURIComponent(path)));
+    }
+  }
   function checkIndex(directory) {
     if (!existsSync(resolve(root, directory))) return;
     for (const item of readdirSync(resolve(root, directory), { withFileTypes: true })) {
@@ -75,7 +84,7 @@ export function verify(root) {
   const dep = read('.github/dependabot.yml');
   for (const ecosystem of ['npm', 'pip', 'github-actions']) if (!dep.includes('package-ecosystem: ' + ecosystem)) errors.push('Missing Dependabot ecosystem: ' + ecosystem);
   if (/insecure-external-code-execution|assignees:|reviewers:/.test(dep)) errors.push('Unexpected Dependabot authority');
-  const audit = read('docs/open-source-readiness.md');
+  const audit = read('docs/maintenance/open-source-readiness.md');
   for (const marker of ['https://docs.github.com/', 'https://www.apache.org/licenses/LICENSE-2.0.txt', 'Pending owner checklist', 'Validation']) if (!audit.includes(marker)) errors.push('Missing audit section/source: ' + marker);
   return errors;
 }

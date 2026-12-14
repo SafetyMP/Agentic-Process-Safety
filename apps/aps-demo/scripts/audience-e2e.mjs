@@ -82,11 +82,48 @@ try {
     assert.ok(await view.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'Horizontal page overflow at ' + view.url());
   }
 
+  await check('purchasing rule comparison', async () => {
+    for (const [width, hash] of [[1440, ''], [375, '#/study']]) {
+      await page.setViewportSize({ width, height: 960 });
+      await page.goto(site + hash);
+      await expect(heading('Which orders can the agent send?')).toBeVisible();
+      const summary = page.getByRole('status');
+      const record = page.getByRole('region', { name: 'Selected order' });
+      await expect(summary.locator('dd')).toHaveText(['3', '2', '0', '0']);
+      await expect(record.locator('dd')).toHaveText(['Can send', 'Can send', 'Hold']);
+      await fitsViewport(page);
+      if (width === 1440) await capture('case-opening', null);
+      await button('Recheck before sending').press('Enter');
+      await expect(summary).toContainText('11 of 11');
+      await expect(record.locator('dd')).toHaveText(['Can send', 'Hold', 'Hold']);
+      await button('Hold every order').click();
+      await expect(summary.locator('dd')).toHaveText(['0', '0', '2', '4']);
+      await page.getByRole('button', { name: /^Order 09,/ }).click();
+      await expect(record.locator('dd')).toHaveText(['Do not repeat', 'Hold', 'Do not repeat']);
+      const [file] = await Promise.all([page.waitForEvent('download'), button('Download modeled runs').click()]);
+      const runs = JSON.parse(await readFile(await file.path(), 'utf8'));
+      assert.equal(runs.baseline.observed.length, 11);
+      assert.equal(runs.candidate.observed.length, 11);
+      assert.ok(runs.candidate.observed.every(row => row.outcome === 'hold'));
+      await fitsViewport(page);
+      await button('Check at entry').click();
+      await page.getByRole('button', { name: /^Order 05,/ }).click();
+      if (width === 375) {
+        await theme.selectOption('dark');
+        await capture('case-mobile-dark', null, true);
+        await theme.selectOption('light');
+      }
+      await link('Follow the bearings order').press('Enter');
+      await expect(heading('The bearings are due Thursday.')).toBeFocused();
+    }
+    await page.setViewportSize({ width: 1440, height: 960 });
+  });
+
   await check('changed-quote buyer handoff', async () => {
     for (const width of [375, 1280]) {
       const ctx = await context({ viewport: { width, height: 900 } });
       const visit = await ctx.newPage();
-      await visit.goto(site);
+      await visit.goto(site + '#/study?section=case-opening');
       const review = visit.getByRole('link', { name: 'Review the order' });
       await expect(review).toBeInViewport({ ratio: 1 });
       await review.press('Enter');
@@ -118,7 +155,7 @@ try {
   });
 
   await check('opening-and-scope', async () => {
-    await page.goto(site);
+    await page.goto(site + '#/study?section=case-opening');
     await expect(heading('The bearings are due Thursday.')).toBeVisible();
     await expect(page.locator('.case-order')).toContainText('24 bearings');
     await expect(page.locator('.case-order')).toContainText('300 simulated spend units');
@@ -147,7 +184,6 @@ try {
     await expect(problem.getByText('How often does this happen today?', { exact: true })).toBeVisible();
     await expect(problem).toContainText(/requests still on hold/i);
     await theme.selectOption('light');
-    await capture('case-opening', null);
     const stock = problem.getByRole('status');
     const empty = problem.getByRole('button', { name: 'No bearings available', exact: true });
     const full = problem.getByRole('button', { name: '24 bearings available', exact: true });
@@ -442,7 +478,7 @@ try {
     assert.equal(envelope.action, 'purchase_mock');
     await expect(contract.locator('pre').filter({ hasText: 'approval_invalid' })).toContainText('input.approval_ok');
     await page.getByText('Verify the control in the repository', { exact: true }).click();
-    await expect(link('gateway')).toHaveAttribute('href', /\/docs\/GOVERNANCE_ARCHITECTURE\.md#request-to-effect-protocol$/);
+    await expect(link('gateway')).toHaveAttribute('href', /\/docs\/reference\/GOVERNANCE_ARCHITECTURE\.md#request-to-effect-protocol$/);
     await expect(link('purchase policy')).toHaveAttribute('href', /\/policies\/v1\/procurement\.rego$/);
     await expect(link('expiry tests')).toHaveAttribute('href', /\/tests\/test_purchase_expiry\.py$/);
     await expect(page.locator('.implementation-verification pre')).toContainText('unittest discover');
@@ -533,12 +569,12 @@ try {
   await check('responsive-themes', async () => {
     for (const width of [375, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of ['study', 'overview']) {
+      for (const route of ['study', 'study?section=case-opening', 'overview']) {
         await page.goto(site + '#/' + route);
         for (const mode of ['light', 'dark']) {
           await theme.selectOption(mode);
           await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
-          if (width === 375 && route === 'study') {
+          if (width === 375 && route === 'study?section=case-opening') {
             const mobileChoice = mode === 'light' ? 'No bearings available' : '24 bearings available';
             await button(mobileChoice).click();
             await expect(button(mobileChoice)).toBeInViewport();
@@ -550,7 +586,6 @@ try {
             await page.getByText('Inspect record identifiers', { exact: true }).click();
           }
           await fitsViewport(page);
-          if (width === 375 && route === 'study' && mode === 'dark') await capture('case-mobile-dark', null, true);
           if (width === 375 && route === 'overview' && mode === 'light') await capture('implementation-mobile-light', null, true);
         }
       }

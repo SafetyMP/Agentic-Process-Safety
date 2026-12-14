@@ -45,7 +45,7 @@ export function verifyProductionBoundary(repositoryRoot = root) {
     assert.ok(lstatSync(full).isFile(), `Protected path is not a regular file: ${path}`);
     return readFileSync(full);
   };
-  const inspection = JSON.parse(read('docs/STATIC_DEMO_INSPECTION.json'));
+  const inspection = JSON.parse(read('docs/integrity/STATIC_DEMO_INSPECTION.json'));
   assert.equal(inspection.production_digest, baselineDigest, 'Original production digest changed');
   // Validate the mapping itself, not only its self-reported digest field.
   const baseline = inspection.production_files;
@@ -55,7 +55,7 @@ export function verifyProductionBoundary(repositoryRoot = root) {
 
   // This separately pinned extension adds exact tests; it cannot override any
   // original pin, authorize future additions, or change pilot approval status.
-  const additionsBytes = read('docs/STATIC_DEMO_PRODUCTION_ADDITIONS.json');
+  const additionsBytes = read('docs/integrity/STATIC_DEMO_PRODUCTION_ADDITIONS.json');
   assert.equal(sha(additionsBytes), additionsDigest, 'Production additions manifest changed');
   const additions = JSON.parse(additionsBytes);
   assert.equal(additions.schema_version, 1);

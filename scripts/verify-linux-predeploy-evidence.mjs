@@ -22,13 +22,15 @@ export const PINS = Object.freeze({
   'apps/aps-demo/scripts/validation-evidence.mjs': 'ad2e1b879515eeecef0b90e6cc9a3b4c93400070bc9e9bc6186a61421871ee69',
   'package-lock.json': '6350fea042ab97510b73aa1969e2469731753b5f95814caafa7f8d0ecbe7d303',
 });
+// The purchasing simulator uses the read-only release-ref workflow and the
+// Tailwind 4.3.3 lockfile. Keep the earlier schema's exact PINS above.
 export const interactivePins = Object.freeze({
   ...interactiveRunnerPins,
-  [WORKFLOW]: '66e1836ec1f72964943935744ccd8e9b6f8a0ac688166c5f807e6371fc78063b',
+  [WORKFLOW]: '0d7968d649051f692da7bd45221d4a9eee74623e1607720dd1e6af2c4a0cf867',
   'apps/aps-demo/scripts/validation-evidence.mjs': '29f15d06b79a65a7e0f55870677c5949e46b4237825218c7fa9c1fec5178b8ee',
   '.github/workflows/deploy-pages.yml': PINS['.github/workflows/deploy-pages.yml'],
   'apps/aps-demo/scripts/qa-evidence.mjs': PINS['apps/aps-demo/scripts/qa-evidence.mjs'],
-  'package-lock.json': PINS['package-lock.json'],
+  'package-lock.json': 'e222c272849782d19314e0755f1defd22e8628ddb47d7c79273745e76832ceb2',
 });
 export const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const blob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');

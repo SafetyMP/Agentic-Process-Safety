@@ -1,8 +1,12 @@
 # Project images
 
-## Bearings case
+## Purchasing simulation
 
-The repository README and the app and guide sharing previews show the opening of the published REQ-218 case, including the material requirement and the buyer-led workflow. The Pages asset at `apps/aps-demo/public/social-preview.jpg` is byte-for-byte identical to the README image. The 1440 × 960 JPEG is the unedited opening capture from the GitHub Pages build for commit `89c7389fb84d37e2119c764da7eab571f4db02a9`. Its SHA-256 is `8c4df680657465d592326ffcdba09e8ac9360cbcc9a486910978a86b44753c7c`. [Opening image](req-218-case.jpg) · [Deployment run](https://github.com/SafetyMP/Agentic-Process-Safety/actions/runs/44985475399)
+[Current preview](order-desk.jpg) is an unedited 1440 × 960 Chromium capture of the local production build. Run `npm run demo:e2e` after building and inspect `docs/screenshots/case-opening.jpg`. The app and guide share a byte-identical copy in `apps/aps-demo/public/social-preview.jpg`. Publication requires separate verification.
+
+## Earlier bearings case
+
+Earlier sharing previews showed the opening of the published REQ-218 case, including the material requirement and the buyer-led workflow. The 1440 × 960 JPEG is the unedited opening capture from the GitHub Pages build for commit `89c7389fb84d37e2119c764da7eab571f4db02a9`. Its SHA-256 is `8c4df680657465d592326ffcdba09e8ac9360cbcc9a486910978a86b44753c7c`. [Opening image](req-218-case.jpg) · [Deployment run](https://github.com/SafetyMP/Agentic-Process-Safety/actions/runs/44985475399)
 
 ## Earlier comparison interface
 

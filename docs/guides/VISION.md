@@ -1,6 +1,10 @@
 # APS vision and research questions
 
-Agentic Process Safety (APS) starts with a job a site already does. The site must get the right parts to the assembly line by their need date and buy them under current authority. The bearings case follows the buyer-led process from a request for material to receipt. Readers then examine what a purchasing agent inherits from earlier handoffs, what can change while it waits, and how to find out whether the site has a problem worth addressing. [Read the case](https://safetymp.github.io/Agentic-Process-Safety/#/study)
+Agentic Process Safety (APS) starts with a job a site already does. The site must get the right parts to the assembly line by their need date and buy them under current authority. The bearings case follows the buyer-led process from a request for material to receipt. Readers then examine what a purchasing agent inherits from earlier handoffs, what can change while it waits, and how to find out whether the site has a problem worth addressing. [Read the case](https://safetymp.github.io/Agentic-Process-Safety/#/study?section=case-opening)
+
+## Where APS fits
+
+The [OpenAI Agents SDK](https://github.com/openai/openai-agents-python/blob/main/docs/human_in_the_loop.md) provides interruption and resumption for human approval. [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) provides a general evaluation framework. APS offers a procurement-specific test that teams can reuse alongside such tools. The [release simulator](USER_GUIDE.md) keeps order inputs fixed, compares early approval with a second check, and accounts separately for missing evidence, valid orders delayed and unresolved earlier purchases. Its [scorer](../DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) accepts paired outcomes from other implementations. No integration or comparative performance advantage is implied.
 
 ## One case, one recommendation
 
@@ -20,7 +24,7 @@ The IT workspace lets an engineer inspect the approval contract, compare two rec
 | Research implementation and frozen records | Make synthetic experiments and their source lineage inspectable | Finite trials and incomplete measurements cannot establish broad effectiveness |
 | Human reasoning | State the proposed next action, evidence, assumptions and unresolved questions | Recording a position does not verify it or grant authority |
 
-The [HAZOP methodology](METHODOLOGY.md), [gateway architecture](GOVERNANCE_ARCHITECTURE.md) and [threat model](THREAT_MODEL.md) describe the underlying research contracts. Those contracts remain distinct from the browser's teaching model.
+The [HAZOP methodology](../reference/METHODOLOGY.md), [gateway architecture](../reference/GOVERNANCE_ARCHITECTURE.md) and [threat model](../reference/THREAT_MODEL.md) describe the underlying research contracts. Those contracts remain distinct from the browser's teaching model.
 
 ## Questions still to answer
 
@@ -35,6 +39,6 @@ The existing interface and automated tests do not answer these empirical questio
 
 The next useful work is to evaluate comprehension, improve the explanation of residual business questions, and expand case coverage only where source evidence and semantics support it. Richer recovery or objective arbitration would need explicit state, authority and evidence contracts before becoming an interactive outcome. Broader domain examples should make their assumptions and limits as clear as the procurement case.
 
-These are research directions, not scheduled features or promises. Contributions should identify the concrete question, intended behavior, meaningful checks and remaining uncertainty. See [Contributing](../CONTRIBUTING.md).
+These are research directions, not scheduled features or promises. Contributions should identify the concrete question, intended behavior, meaningful checks and remaining uncertainty. See [Contributing](../../.github/CONTRIBUTING.md).
 
 APS provides no safety certification or production protection. Its value today is an inspectable conversation about conditions, consequences, controls and evidence—not a claim that a particular method or control bundle makes agent systems safe.

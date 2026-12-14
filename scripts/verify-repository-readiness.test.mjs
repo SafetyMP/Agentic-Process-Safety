@@ -21,9 +21,10 @@ test('negative cases reject broken links, privilege escalation, unpinned actions
       assert.ok(verify(dir).some(e => e.includes(expected)), expected);
       writeFileSync(target, original);
     };
-    mutate('CONTRIBUTING.md', s => s + '\n[missing](missing-file.md)\n', 'Broken local link in CONTRIBUTING.md');
+    mutate('.github/CONTRIBUTING.md', s => s + '\n[missing](missing-file.md)\n', 'Broken local link in .github/CONTRIBUTING.md');
     mutate('AGENTS.md', s => s + '\n[missing](docs/UNKNOWN.md)\n', 'Broken local link in AGENTS.md');
-    mutate('docs/USER_GUIDE.md', s => s + '\n[missing section](VISION.md#unknown-section)\n', 'Broken anchor in docs/USER_GUIDE.md');
+    mutate('docs/guides/USER_GUIDE.md', s => s + '\n[missing section](VISION.md#unknown-section)\n', 'Broken anchor in docs/guides/USER_GUIDE.md');
+    mutate('docs/README.md', s => s.replace('(history/README.md)', '(README.md)'), 'Documentation missing from index: docs/history/README.md');
     mutate('CITATION.cff', s => s.replace('authors:', 'omitted:'), 'Missing citation field: authors:');
     writeFileSync(resolve(dir, 'docs/UNLISTED.md'), '# Unlisted guide\n');
     assert.ok(verify(dir).includes('Documentation missing from index: docs/UNLISTED.md'));

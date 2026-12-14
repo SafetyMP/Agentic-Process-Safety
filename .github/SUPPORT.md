@@ -1,6 +1,6 @@
 # Getting help with APS
 
-Try the [live app](https://safetymp.github.io/Agentic-Process-Safety/) and follow the [user guide](docs/USER_GUIDE.md) from comparison to a reasoned next step. The [vision](docs/VISION.md) explains the research question; the [documentation map](docs/README.md) separates current guidance from implementation references and historical records. For development, start with [Contributing](CONTRIBUTING.md).
+Try the [live app](https://safetymp.github.io/Agentic-Process-Safety/) and follow the [user guide](../docs/guides/USER_GUIDE.md) from comparison to a reasoned next step. The [vision](../docs/guides/VISION.md) explains the research question; the [documentation map](../docs/README.md) separates current guidance from implementation references and historical records. For development, start with [Contributing](CONTRIBUTING.md).
 
 ## Choose the right report
 
@@ -15,4 +15,4 @@ Use the [issue chooser](https://github.com/SafetyMP/Agentic-Process-Safety/issue
 
 Support can help explain modeled behavior and investigate defects. A discussion recommendation, successful test or sandbox trial does not establish that a real purchase should proceed, that a hazard has human approval, or that a system is safe. Operational decisions and risk acceptance remain outside this project.
 
-There is no response SLA or commercial support commitment. Use the [code of conduct](CODE_OF_CONDUCT.md) for participation concerns and the [current owner decisions](docs/open-source-readiness.md#current-owner-decisions) for unresolved maintenance and review responsibilities.
+There is no response SLA or commercial support commitment. Use the [code of conduct](CODE_OF_CONDUCT.md) for participation concerns and the [current owner decisions](../docs/maintenance/open-source-readiness.md#current-owner-decisions) for unresolved maintenance and review responsibilities.

@@ -47,9 +47,9 @@ export function Overview({ order, onTrialChange }: { order: BearingsSelection; o
     <details className="implementation-verification">
       <summary>Verify the control in the repository</summary>
       <p>The case illustrates the timing rule in the browser. The inspector reads the published outcomes of two recorded experiments. <a href={sourceRoot + 'apps/aps-demo/src/fixtures/experiment.json'}>Recorded trial data</a></p>
-      <p>Follow a request through the <a href={sourceRoot + 'docs/GOVERNANCE_ARCHITECTURE.md#request-to-effect-protocol'}>gateway</a> and <a href={sourceRoot + 'policies/v1/procurement.rego'}>purchase policy</a>. The <a href={sourceRoot + 'tests/test_purchase_expiry.py'}>expiry tests</a> compare state before and after the call and verify the signed receipt.</p>
+      <p>Follow a request through the <a href={sourceRoot + 'docs/reference/GOVERNANCE_ARCHITECTURE.md#request-to-effect-protocol'}>gateway</a> and <a href={sourceRoot + 'policies/v1/procurement.rego'}>purchase policy</a>. The <a href={sourceRoot + 'tests/test_purchase_expiry.py'}>expiry tests</a> compare state before and after the call and verify the signed receipt.</p>
       <p><code>test_approval_at_expiry_denies</code> isolates the approval deadline in a disposable store with one item quoted at five spend units. It checks that admission samples the clock once, the receipt reason is <code>approval_invalid</code>, the adapter does not execute, and business state stays unchanged. The adjacent tests repeat the call one second before and one second after expiry with fresh fixtures.</p>
-      <p>Install the dependencies in the <a href={sourceRoot + 'docs/PHASE2_OPERATIONS.md'}>setup guide</a>. With the project’s Python environment active and OPA on your path, run the focused tests from the repository root.</p>
+      <p>Install the dependencies in the <a href={sourceRoot + 'docs/reference/PHASE2_OPERATIONS.md'}>setup guide</a>. With the project’s Python environment active and OPA on your path, run the focused tests from the repository root.</p>
       <pre><code>{'PYTHONPATH=packages/engine:packages/governance \\\n  python -m unittest discover -s tests -p test_purchase_expiry.py'}</code></pre>
     </details>
   </article>;

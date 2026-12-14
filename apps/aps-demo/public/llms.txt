@@ -6,22 +6,22 @@ This is a curated source index for readers and tools that choose to use it. It i
 
 ## Start here
 
-- [Interactive APS](https://safetymp.github.io/Agentic-Process-Safety/): Trace the 24 bearings from planning through approval, release and receipt. Examine what delegated purchasing inherits, how a delay affects authority and delivery, and what site records would establish the baseline. Then vary approval age, compare three time-saving assumptions and consider the response. The app runs in the browser without an account, backend or telemetry.
+- [Interactive APS](https://safetymp.github.io/Agentic-Process-Safety/): Compare three rules on 11 synthetic orders, then follow the bearings order. Trace the 24 bearings from planning through approval, release and receipt. Examine what delegated purchasing inherits, how a delay affects authority and delivery, and what site records would establish the baseline. Then vary approval age, compare three time-saving assumptions and consider the response. The app runs in the browser without an account, backend or telemetry.
 - [IT implementation workspace](https://safetymp.github.io/Agentic-Process-Safety/#/overview): Trace the selected REQ-218 through a modeled request, policy check and unsigned receipt excerpt. Compare its approval age, decision and adapter effect with recorded purchase calls for trials 14 and 15. Inspect the request and policy contract, trace HAZOP finding REF-008 to the proposed quotation-expiry requirement and CTL-EXPIRY, and follow the linked implementation and tests.
 - [Project and evidence guide](https://safetymp.github.io/Agentic-Process-Safety/guide.html): A complete HTML introduction that works without JavaScript.
 - [Repository README](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/README.md): Purpose, setup, architecture and verification entry points.
 - [Documentation index](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/README.md): Current guides, technical references and explicitly historical evidence.
-- [Business-case worksheet](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/BUSINESS_CASE.md): Consulting sources, comparison of options and a reusable site worksheet.
-- [Vision](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/VISION.md): Bounded research questions and project direction.
-- [User guide](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/USER_GUIDE.md): Case navigation and technical investigation reference.
+- [Business-case worksheet](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/guides/BUSINESS_CASE.md): Consulting sources, comparison of options and a reusable site worksheet.
+- [Vision](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/guides/VISION.md): Bounded research questions and project direction.
+- [User guide](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/guides/USER_GUIDE.md): Case navigation and technical investigation reference.
 
 ## Evidence and limits
 
-- [Methodology](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/METHODOLOGY.md): HAZOP-inspired deterministic screening; unverified findings and human review gates.
+- [Methodology](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/reference/METHODOLOGY.md): HAZOP-inspired deterministic screening; unverified findings and human review gates.
 - [Browser model](https://github.com/SafetyMP/Agentic-Process-Safety/tree/main/apps/aps-demo/src/domain): Immutable illustrative comparisons; independent of the research gateway.
 - [Frozen fixture provenance](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/apps/aps-demo/src/fixtures/README.md): Recorded experiments, replay records and sanitized source boundaries.
-- [Research gateway architecture](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/GOVERNANCE_ARCHITECTURE.md): Separate Python/OPA research implementation and trust boundaries.
-- [Threat model](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/THREAT_MODEL.md): Scope, assumptions and omitted threats.
+- [Research gateway architecture](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/reference/GOVERNANCE_ARCHITECTURE.md): Separate Python/OPA research implementation and trust boundaries.
+- [Threat model](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/docs/reference/THREAT_MODEL.md): Scope, assumptions and omitted threats.
 
 B and C are particular fixed control bundles, not labels for all conventional and HAZOP-informed systems. The browser compares the same purchase request at approval ages 59, 60 and 61 logical seconds. Both bundles permit release at 59. C holds at 60 and 61, leaving the purchase outstanding. Neither outcome establishes quotation validity, stock truth or business need.
 
@@ -29,9 +29,9 @@ Keep browser illustrations, frozen experiment records, research implementation b
 
 ## Working on the project
 
-- [Contributor guide](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/CONTRIBUTING.md): Setup, focused changes, tests and evidence preservation.
+- [Contributor guide](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/.github/CONTRIBUTING.md): Setup, focused changes, tests and evidence preservation.
 - [Repository agent guide](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/AGENTS.md): Repository-local development context; use only within the user's authorized task and applicable instruction hierarchy.
-- [Security reporting](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/SECURITY.md): Reporting scope and confidential-disclosure guidance.
-- [Support](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/SUPPORT.md): Questions and reproducible, sanitized reports.
+- [Security reporting](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/.github/SECURITY.md): Reporting scope and confidential-disclosure guidance.
+- [Support](https://github.com/SafetyMP/Agentic-Process-Safety/blob/main/.github/SUPPORT.md): Questions and reproducible, sanitized reports.
 
 The repository's main branch is mutable. For a reproducible claim, cite a commit-specific source or an authenticated run/artifact receipt. Historical documents describe their recorded state and are not proof of current deployment. The app's hash views are application state, not separate canonical documents.
