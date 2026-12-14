@@ -9,6 +9,7 @@
 | Understand the system | [Architecture](reference/ARCHITECTURE.md) · [Gateway protocol](reference/GOVERNANCE_ARCHITECTURE.md) · [Threat model](reference/THREAT_MODEL.md) |
 | Trace a decision | [Dispatch evaluation](reference/DISPATCH_BOUNDARY_EVALUATION.md) · [Compare two runs](reference/DISPATCH_BOUNDARY_EVALUATION.md#compare-two-runs) · [Decision and receipt models](reference/DECISION_MODELS.md) |
 | Test the research runtime | [Gateway operations](reference/PHASE2_OPERATIONS.md) · [Finite experiments](reference/PHASE3_OPERATIONS.md) · [Read a generated report](PHASE3_OPERATIONS.md) |
+| Reproduce research checks | [Lean models](../research/lean/) · [OpenTelemetry setup](../research/otel-wheels/README.md) |
 | Inspect the browser model | [Domain modules](../apps/aps-demo/src/domain/README.md) · [Frozen data and provenance](../apps/aps-demo/src/fixtures/README.md) |
 | Review hazards and controls | [Methodology](reference/METHODOLOGY.md) · [Traceability matrix](reference/TRACEABILITY_MATRIX.md) |
 
