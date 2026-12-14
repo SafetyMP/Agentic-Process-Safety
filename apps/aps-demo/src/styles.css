@@ -1107,3 +1107,22 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
 .dispatch-source-call { padding: 9px 12px; background: var(--hover); }
 .dispatch-source .dispatch-source-grid a, .dispatch-source .dispatch-source-title a { display: inline-block; margin: 0 15px 0 0; padding-block: 8px; font: 600 14px/1.45 ui-monospace, monospace; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 760px) { .dispatch-source-grid { grid-template-columns: 1fr; } }
+
+/* Read-only research examples inside both technical workspaces. */
+.aps-research { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--teal); padding: 12px clamp(14px,2vw,24px); margin-block: 16px; overflow-wrap: anywhere; }
+.aps-research summary { font-size: 17px; }
+.aps-research summary span { display: block; color: var(--muted); font-size: 14px; font-weight: 500; padding-top: 4px; }
+.aps-research .aps-research-areas { display: flex; gap: 6px; flex-wrap: wrap; }
+.aps-research .aps-research-areas button { margin: 0; border-radius: 4px; padding: 8px 12px; font-size: 14px; min-height: 42px; }
+.aps-research .aps-research-areas button[aria-pressed=true] { background: var(--teal); color: var(--panel); }
+.aps-research .aps-research-controls, .aps-research-links { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); margin-block: 14px; }
+.aps-research .aps-research-controls label { min-width: 0; font-size: 14px; color: var(--text); }
+.aps-research .aps-research-controls select { font-size: 15px; font-weight: 500; text-overflow: ellipsis; }
+.aps-research .aps-research-reading { background: var(--soft); padding: 15px; display: grid; gap: 6px; font-size: 14px; }
+.aps-research-reading span { color: var(--teal); font-weight: 600; }
+.aps-research-reading strong { font-size: 18px; }
+.aps-research-reading code { font-size: 13px; line-height: 1.55; white-space: pre-line; }
+.aps-research section > p { margin-block: 12px; font-size: 15px; line-height: 1.5; }
+.aps-research-links strong { display: block; font-size: 14px; }
+.aps-research .aps-research-links a { display: inline-block; max-width: 100%; margin: 0 14px 0 0; padding-block: 6px; text-decoration: underline; font: 13px/1.4 ui-monospace, monospace; }
+@media(max-width: 670px) { .aps-research .aps-research-controls, .aps-research-links { grid-template-columns: 1fr; } }
