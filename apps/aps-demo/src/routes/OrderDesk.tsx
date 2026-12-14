@@ -94,18 +94,20 @@ function PilotEstimate({ policy, stock }: { policy: Control; stock: number | nul
     <section className="desk-plan" aria-labelledby="desk-plan">
       <p className="desk-label">03 / Sponsor decision</p>
       <h2 id="desk-plan" tabIndex={-1}>Should the plant delegate purchasing to AI?</h2>
-      <p>The buyer checks exceptions today. The existing purchasing system could recheck authority too. What would you fund next?</p>
+      <p>Price a rule in your existing purchasing system (ERP) first. If it catches the same changes at lower cost, what work would an AI buyer still improve?</p>
       <div role="group" aria-label="Sponsor decision">
         {plans.map(([id, name]) => <button type="button" key={id} aria-pressed={plan === id} onClick={() => choose(id)}>{name}</button>)}
       </div>
       {plan && <div className="desk-consequence" aria-live="polite" aria-atomic="true">
-        {plan === 'buyer' && <p><strong>Measure the current process.</strong> For four weeks, buyers log changes between approval and release, time each exception and track missed deliveries.</p>}
-        {plan === 'erp' && <p><strong>Price the rule separately.</strong> Have the ERP system match the quote and approval at release and route holds to a buyer. Measure the work left for AI to reduce.</p>}
-        {plan === 'pilot' && <p><strong>{net > 0 ? 'Test the assumed surplus.' : 'The assumed savings do not exceed costs.'}</strong> Price a four-week trial separately. Buyers alone release orders. Compare AI recommendations, buyer time and delivery dates with the ERP rule on matched requests.</p>}
+        {plan === 'buyer' && <p><strong>Measure the current process.</strong> If buyers already catch changes in time, the cost of another check may outweigh the work it saves. Time each exception.</p>}
+        {plan === 'erp' && <p><strong>Price the rule separately.</strong> Have the ERP system match the quote and approval at release. Route holds to a buyer. Choose this rule if it protects price and delivery at lower cost.</p>}
+        {plan === 'pilot' && <p><strong>{net > 0 ? 'Test the assumed surplus.' : 'The assumed savings do not exceed costs.'}</strong> Buyers alone release orders. Compare AI recommendations with the ERP rule on the same requests. Measure the extra review time before counting savings.</p>}
         <p>{policy === 'entry' ? 'Entry checks miss three invalid orders. Stop any trial recommendation that accepts revised terms or expired approval.'
           : policy === 'stop' ? 'A blanket hold delays both valid orders. Test a narrower check before delegating.'
             : 'Rechecking matches all 11 examples. Test real exceptions before relying on this result.'} {stock === 24 ? 'Planning still needs to verify allocation on Thursday.' : stock === 0 ? 'Planning must resolve the supply gap before promising Thursday’s run.' : 'Planning must confirm stock before promising Thursday’s run.'}</p>
+        <p>For four weeks, have the purchasing lead count supplier commitments on unapproved terms and valid orders held past the need date. Compare both counts against all eligible requests in today’s process. Have Planning verify which delays actually left assembly short.</p>
       </div>}
+      <p className="case-source"><a href="https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md" target="_blank" rel="noopener noreferrer">SafetyMP · The second between permission and purchase<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a></p>
     </section>
   </>;
 }
@@ -118,7 +120,7 @@ export function OrderDesk({ openStudy, decision, onDecision }: {
       <div>
         <p className="desk-label">North assembly / Purchasing simulation</p>
         <h1 id="desk-title">Which orders can the agent send?</h1>
-        <p>You lead purchasing. The line needs <strong>24 bearings by Thursday.</strong> A supplier can revise its quote after Finance signs off. Send too soon and the plant could owe a higher price. Wait too long and assembly could stop.</p>
+        <p>Your plant needs <strong>24 bearings by Thursday.</strong> Today a buyer calls Finance when the price changes. Would you let AI place the order? Acting too fast could lock in the wrong price. Waiting could idle the line.</p>
       </div>
       <Bearing/>
     </header>

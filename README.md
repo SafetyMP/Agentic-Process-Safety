@@ -2,7 +2,9 @@
 
 **[Test a purchasing rule](https://safetymp.github.io/Agentic-Process-Safety/)** · [Read the case](https://safetymp.github.io/Agentic-Process-Safety/guide.html) · [Documentation](docs/README.md)
 
-**What must still be true when an AI agent acts?** A plant needs 24 bearings by Thursday. A purchasing agent may commit the plant to a revised quote after Finance approved the original. Holding every order also has a cost. Which rule catches the change and lets valid orders through?
+**How much purchasing authority should a plant give an AI buyer?** Assembly needs 24 bearings by Thursday. A buyer can call Finance when a supplier revises its quote. An agent may hold an approval for the old terms. What has to be true at the instant it commits the plant?
+
+[SafetyMP · The second between permission and purchase](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md) follows the gap between approving an order and getting the parts on time. Price a check in the existing purchasing system first. Compare commitments on unapproved terms and valid orders delayed past the need date with today’s buyer-led process.
 
 APS is a research sandbox for purchasing managers and agent evaluators. Make the buyer’s call before seeing the recommendation. Change the time of release, approval age or prior order evidence. Then test three rules on **the same 11 synthetic orders** and decide what the plant should fund.
 

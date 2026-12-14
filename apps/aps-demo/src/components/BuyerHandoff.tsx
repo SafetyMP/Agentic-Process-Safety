@@ -57,7 +57,7 @@ export function BuyerHandoff({ onDecision }: { onDecision?: (summary: string | n
     <div className="buyer-inputs">
       <p className="desk-label">Buyer’s file / {bearingsOrder.id} · Synthetic</p>
       <h2 id={heading} tabIndex={-1}>{onDecision ? 'What did Finance authorize?' : 'Can the order go out on the revised quote?'}</h2>
-      <p>Finance approved quote A for {bearingsOrder.quantity} bearings. The agent queued it 58 seconds later. Approval expires at 60 seconds. The supplier’s offer closes Tuesday at 14:00.</p>
+      <p>Finance approved quote A for {bearingsOrder.quantity} bearings. At 58 seconds the AI queued quote A. Approval expires at 60 seconds. The supplier’s offer closes Tuesday at 14:00.</p>
       <label className="buyer-packet">Evidence to compare
         <select value={packet} onChange={event => { setPacket(event.currentTarget.value as keyof typeof packets); reset(); }}>
           {Object.entries(packets).map(([key, entry]) => <option key={key} value={key}>{entry.title}</option>)}
@@ -78,7 +78,7 @@ export function BuyerHandoff({ onDecision }: { onDecision?: (summary: string | n
     </fieldset>
     {choice && <div ref={finding} className="buyer-result" aria-live="polite">
       <p><strong>{next}</strong> {reason}</p>
-      <dl><div><dt>When queued</dt><dd>{previous}</dd></div><div><dt>Before sending to the supplier</dt><dd>{current.title}</dd></div></dl>
+      <dl><div><dt>When queued</dt><dd>{previous}</dd></div><div><dt>At the instant the plant would commit</dt><dd>{current.title}</dd></div></dl>
       <section aria-label="Buyer note">
         <h3>Buyer note for the next shift</h3>
         {onDecision ? <p>{label}.</p> : <p>{label}. Approved: {input.approvedSubject}. At dispatch: {input.dispatchSubject}.</p>}

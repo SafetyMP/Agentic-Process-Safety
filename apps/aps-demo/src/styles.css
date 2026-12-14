@@ -1093,3 +1093,5 @@ footer nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font-size:1
 }
 
 @media (max-width:350px) { .desk-edition .case-masthead .brand small { display: none; } }
+
+.desk-plan .case-source a { display: inline-block; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; padding-block: 8px; }

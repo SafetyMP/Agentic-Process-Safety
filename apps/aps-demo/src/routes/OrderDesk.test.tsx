@@ -60,3 +60,17 @@ it('tests a copy without overwriting the original handoff, score, stock or spons
   expect(text('Selected order handoff')).toContain('Stock unconfirmed');
   expect(text('Recomputed decisions')).toContain('prior-effect-recorded');
 });
+
+it('ties the sponsor decision to live purchasing outcomes and keeps the SafetyMP story optional', () => {
+  render(<Session/>);
+  click('Hold for fresh approval');
+  click('Add an ERP rule');
+  const plan = text('Should the plant delegate purchasing to AI?');
+  expect(plan).toContain('protects price and delivery at lower cost');
+  expect(plan).toContain('valid orders held past the need date');
+  expect(plan).toContain('purchasing lead');
+  const link = screen.getByRole('link', { name: /SafetyMP · The second between permission and purchase/ });
+  expect(link.getAttribute('href')).toBe('https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/aps.md');
+  expect(link.getAttribute('target')).toBe('_blank');
+  expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+});
